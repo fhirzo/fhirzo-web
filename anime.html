@@ -84,7 +84,7 @@ body:not(.go) .shell,body:not(.go) .shell *{animation-play-state:paused!importan
 .shell{display:grid;grid-template-columns:minmax(0,1fr) var(--rail)}
 main{border-right:20px solid #000;min-height:100vh}
 .tabs{display:flex;background:#000;height:80px;position:sticky;top:0;z-index:20}
-.tabs a{position:relative;flex:0 1 250px;display:grid;place-items:center;color:#fff;text-decoration:none;font:900 clamp(22px,2.6vw,46px)/1 Barlow;border-right:1px solid #333;overflow:hidden;transform:translateY(-100%);animation:drop .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*.09s + var(--start,0s))}
+.tabs a{position:relative;flex:0 1 230px;display:grid;place-items:center;color:#fff;text-decoration:none;font:900 clamp(22px,2.6vw,46px)/1 Barlow;border-right:1px solid #333;overflow:hidden;transform:translateY(-100%);animation:drop .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*.09s + var(--start,0s))}
 .tabs a span{position:relative;z-index:1}
 .tabs a::before{content:"";position:absolute;inset:0;background:var(--red);transform:scaleY(0);transform-origin:bottom;transition:transform .35s cubic-bezier(.7,0,.2,1)}
 .tabs a:hover::before{transform:scaleY(1)}
@@ -108,6 +108,7 @@ main{border-right:20px solid #000;min-height:100vh}
     <a href="index.html#news" style="--i:1"><span>NEWS</span></a>
     <a href="index.html#album" style="--i:2"><span>ALBUM</span></a>
     <a href="anime.html" class="on" aria-current="page" style="--i:3"><span>ANIME</span></a>
+    <a href="japan.html" style="--i:4"><span>JAPAN</span></a>
     <button class="snd" id="sndBtn" aria-pressed="true" aria-label="Toggle click sounds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>SOUND ON</span></button>
     <button class="burger" id="burger" aria-label="Open menu">MENU</button>
   </nav>
@@ -124,6 +125,7 @@ main{border-right:20px solid #000;min-height:100vh}
 .shead h2{font-size:clamp(48px,6vw,92px);letter-spacing:-.01em}
 .shead .script{font-size:clamp(40px,4vw,64px);position:relative;z-index:1;margin:0 0 .18em -.55em;transform:rotate(-8deg);white-space:nowrap}
 .shead .act{margin-left:auto;display:flex;gap:8px}
+@media(max-width:600px){.shead .script{margin-left:0;margin-top:-.25em}}
 .btn{background:#000;color:#fff;border:0;border-bottom:4px solid var(--red);padding:12px 18px 9px;font:900 16px/1 Barlow;letter-spacing:.04em;min-height:44px;transition:transform .2s,background .2s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
 .btn:hover{background:var(--red);transform:translateY(-3px)}
 .btn.red{background:var(--red)}.btn.red:hover{background:#000}
@@ -249,7 +251,7 @@ main{border-right:20px solid #000;min-height:100vh}
 .rail nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:5px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .3s}
 .rail nav a:hover{transform:translateX(6px);color:var(--red)}
 .rail nav a.on::after,.rail nav a:hover::after{transform:none}
-.rail .soc{position:absolute;left:clamp(24px,3vw,54px);top:330px}
+.rail .soc{position:absolute;left:clamp(24px,3vw,54px);top:370px}
 .soc h3{font-size:clamp(22px,1.7vw,30px);margin-bottom:12px}
 .soc div{display:flex;gap:14px}
 .soc a{display:grid;place-items:center;width:44px;height:44px;transition:transform .3s cubic-bezier(.3,1.8,.5,1),color .2s}
@@ -274,14 +276,14 @@ main{border-right:20px solid #000;min-height:100vh}
  .rail{position:fixed;inset:0 0 0 auto;width:min(380px,88vw);z-index:60;transform:translateX(100%);transition:transform .45s cubic-bezier(.7,0,.2,1);border-left:14px solid #000}
  .rail.open{transform:none;box-shadow:-30px 0 0 rgba(0,0,0,.4)}
  .rail .x{display:grid;place-items:center;position:absolute;left:12px;top:12px;width:44px;height:44px;background:#000;color:#fff;border:0;font:900 22px Barlow;z-index:2}
- .rail nav{top:80px}.rail .soc{top:300px}
+ .rail nav{top:80px}.rail .soc{top:360px}
 }
-@media(max-width:600px){.snd span{display:none}.snd{padding:0 12px}.tabs{height:60px}.tabs a{flex:1;font-size:clamp(14px,4.6vw,20px)}.tabs .burger{padding:0 14px;font-size:16px}.tabs a.on::after{bottom:-12px}}
+@media(max-width:600px){.snd span{display:none}.snd{padding:0 12px}.tabs{height:60px}.tabs a{flex:1;font-size:clamp(16px,5vw,22px)}.tabs a:not(.on){display:none}.tabs .burger{padding:0 14px;font-size:16px}.tabs a.on::after{bottom:-12px}}
 </style>
 <aside class="rail" id="rail" aria-label="Menu">
   <button class="x" id="railX" aria-label="Close menu">×</button>
   <p class="vmenu" aria-hidden="true">MENU<span class="script">Contents</span></p>
-  <nav><a href="index.html">HOME</a><a href="index.html#news">NEWS</a><a href="index.html#album">ALBUM</a><a href="anime.html" class="on" aria-current="page">ANIME</a></nav>
+  <nav><a href="index.html">HOME</a><a href="index.html#news">NEWS</a><a href="index.html#album">ALBUM</a><a href="anime.html" class="on" aria-current="page">ANIME</a><a href="japan.html">JAPAN</a></nav>
   <div class="soc"><h3>SOCIALS</h3><div>
     <a id="ig" href="https://www.instagram.com/fhirzo" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a>
     <a id="xx" href="https://x.com/fhirzo" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 2.5h3.3l-7.2 8.2 8.4 11h-6.6l-5.2-6.8-5.9 6.8H1.3l7.7-8.8L1 2.5h6.8l4.7 6.2 5.3-6.2zm-1.2 17.3h1.8L6.6 4.3H4.6l12 15.5z"/></svg></a>
@@ -315,7 +317,7 @@ footer{background:#000;color:#fff;overflow:hidden}
   <div class="fmq" aria-hidden="true"><div id="fmq"></div></div>
   <div class="fin">
     <img src="logo.png" alt="フィルゾ">
-    <nav aria-label="Footer"><a href="index.html">HOME</a><a href="index.html#news">NEWS</a><a href="index.html#album">ALBUM</a><a href="anime.html">ANIME</a></nav>
+    <nav aria-label="Footer"><a href="index.html">HOME</a><a href="index.html#news">NEWS</a><a href="index.html#album">ALBUM</a><a href="anime.html">ANIME</a><a href="japan.html">JAPAN</a></nav>
     <div class="soc"><div>
       <a id="ig2" href="https://www.instagram.com/fhirzo" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a>
       <a id="xx2" href="https://x.com/fhirzo" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 2.5h3.3l-7.2 8.2 8.4 11h-6.6l-5.2-6.8-5.9 6.8H1.3l7.7-8.8L1 2.5h6.8l4.7 6.2 5.3-6.2zm-1.2 17.3h1.8L6.6 4.3H4.6l12 15.5z"/></svg></a>

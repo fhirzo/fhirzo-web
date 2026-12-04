@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>JAPAN · フィルゾ WEB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700;900&family=Mr+Dafoe&family=Noto+Sans+JP:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loud, playful band-poster energy; a student's personal fan site.
+   IDEA: an anime band's official site — tabbed header, side MENU rail, stamped tags.
+   PICTURE: the profile spread (avatar, name block, tags) + the character on the rail.
+   COLOUR and TYPE: white field, black slabs, #ff3131 accent, #838484 quiet grey; Barlow 900 + a signature script.
+   LAYOUT: main column with black tab bar, sticky right rail with vertical MENU, black footer. */
+@font-face{font-family:'Mistrully';src:url(fonts/Mistrully.ttf) format('truetype');font-display:swap}
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+:root{--red:#ff3131;--ink:#000;--bg:#fff;--grey:#838484;--script:'Mistrully','Mr Dafoe',cursive;--rail:min(380px,26vw)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.b9{font-family:Barlow,sans-serif;font-weight:900;line-height:1.05;margin:0}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+button,input,select,textarea{color:#000}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.script{font-family:var(--script);color:var(--red);font-weight:400;line-height:1}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+body:not(.go) .shell,body:not(.go) .shell *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+#intro{position:fixed;inset:0;z-index:100;background:#000;color:#fff;overflow:hidden;transition:background 0s .5s}
+#intro.clear{background:transparent}
+#intro.clear>:not(.islash){visibility:hidden}
+.istr{position:absolute;inset:26% 0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.istr i{height:2px;background:#2a2a2a;transition:background .3s}
+.istr.hit i{animation:vib .45s ease-out}
+.istr.hit i:nth-child(2n){animation-delay:.04s}
+.istr.red i{background:var(--red)}
+@keyframes vib{20%{transform:translateY(3px) scaleY(2)}45%{transform:translateY(-2px)}70%{transform:translateY(1px)}}
+.ic{position:absolute;margin:0;font:900 14px/1 Barlow;letter-spacing:.25em}
+.ic.tl{top:26px;left:28px}.ic.tr{top:26px;right:28px;color:var(--red)}.ic.br{bottom:26px;right:28px;color:var(--grey)}
+.ilogo{position:absolute;left:50%;top:44%;width:min(70vw,580px);aspect-ratio:949/240;transform:translate(-50%,-50%)}
+.ilogo i{position:absolute;inset:0;background:#fff;-webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat;clip-path:inset(0 calc(100% - var(--p,0%)) 0 0)}
+.ilogo i.r{background:var(--red);opacity:0}
+.ilogo.slam{animation:slamk .5s cubic-bezier(.2,1.6,.4,1)}
+.ilogo.slam i.r{animation:glitch .9s steps(2) 2}
+@keyframes wipe{to{clip-path:inset(0 0 0 0)}}
+@keyframes slamk{0%{transform:translate(-50%,-50%) scale(1.35)}60%{transform:translate(-50%,-50%) scale(.96) rotate(-1deg)}100%{transform:translate(-50%,-50%)}}
+@keyframes glitch{0%{opacity:.9;transform:translate(-8px,4px)}25%{opacity:.9;transform:translate(6px,-3px)}50%{opacity:0}75%{opacity:.8;transform:translate(-3px,-5px)}100%{opacity:0}}
+.inum{position:absolute;left:18px;bottom:-.14em;font:900 clamp(110px,22vw,340px)/1 Barlow;color:transparent;-webkit-text-stroke:2px var(--red);letter-spacing:-.03em;pointer-events:none}
+.ienter{position:absolute;left:50%;top:calc(44% + min(13vw,110px));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:14px}
+#iGo{position:relative;background:var(--red);color:#fff;border:0;font:900 clamp(26px,3vw,38px)/1 Barlow;letter-spacing:.12em;padding:18px 46px 15px;animation:pop .4s}
+#iGo::after{content:"";position:absolute;inset:0;border:3px solid var(--red);animation:ring 1.4s ease-out infinite}
+#iGo:hover{background:#fff;color:#000}
+@keyframes ring{to{inset:-16px;opacity:0}}
+#iMute{background:none;border:0;color:var(--grey);font:700 13px Barlow;letter-spacing:.2em;text-decoration:underline;padding:10px;min-height:44px}
+#iMute:hover{color:#fff}
+.islash{position:absolute;inset:0;pointer-events:none}
+.islash b{position:absolute;top:-20%;bottom:-20%;left:-20%;width:150vw;transform:translateX(-130%) skewX(-18deg)}
+.islash b:nth-child(1){background:var(--red)}.islash b:nth-child(2){background:#fff}.islash b:nth-child(3){background:#000}
+#intro.leave .islash b{animation:sweep .95s cubic-bezier(.7,0,.25,1) forwards}
+#intro.leave .islash b:nth-child(2){animation-delay:.07s}#intro.leave .islash b:nth-child(3){animation-delay:.14s}
+@keyframes sweep{to{transform:translateX(130%) skewX(-18deg)}}
+</style>
+<div id="intro" role="dialog" aria-label="Loading">
+  <div class="istr" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <p class="ic tl">FHIRZO WEB</p><p class="ic tr" id="iStat">LOADING</p><p class="ic br">© @fhirzo</p>
+  <div class="ilogo" aria-hidden="true"><i></i><i class="r"></i></div>
+  <div class="inum" id="iNum" aria-hidden="true">000</div>
+  <div class="ienter" id="iEnter" hidden><button id="iGo">ENTER</button><button id="iMute">ENTER WITHOUT SOUND</button></div>
+  <div class="islash" aria-hidden="true"><b></b><b></b><b></b></div>
+</div>
+
+<style>
+.shell{display:grid;grid-template-columns:minmax(0,1fr) var(--rail)}
+main{border-right:20px solid #000;min-height:100vh}
+.tabs{display:flex;background:#000;height:80px;position:sticky;top:0;z-index:20}
+.tabs a{position:relative;flex:0 1 230px;display:grid;place-items:center;color:#fff;text-decoration:none;font:900 clamp(22px,2.6vw,46px)/1 Barlow;border-right:1px solid #333;overflow:hidden;transform:translateY(-100%);animation:drop .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*.09s + var(--start,0s))}
+.tabs a span{position:relative;z-index:1}
+.tabs a::before{content:"";position:absolute;inset:0;background:var(--red);transform:scaleY(0);transform-origin:bottom;transition:transform .35s cubic-bezier(.7,0,.2,1)}
+.tabs a:hover::before{transform:scaleY(1)}
+.tabs a.on{overflow:visible}
+.tabs a.on::before{transform:none}
+.tabs a.on::after{content:"";position:absolute;bottom:-16px;left:50%;margin-left:-11px;border:11px solid transparent;border-top:9px solid var(--red);border-bottom:0;height:0}
+.snd{margin-left:auto;display:flex;align-items:center;gap:8px;background:#000;color:#fff;border:0;border-left:1px solid #333;padding:0 20px;font:900 14px Barlow;letter-spacing:.08em;transition:background .2s}
+.snd:hover{background:var(--red)}.snd svg{width:22px;height:22px}.snd .w{transition:opacity .2s}.snd.off .w{opacity:0}.snd.off{color:var(--grey)}
+.tabs .burger{display:none;background:var(--red);color:#fff;border:0;padding:0 22px;font:900 20px Barlow}
+@keyframes drop{to{transform:none}}
+.wrap{padding:0 clamp(18px,3vw,56px)}
+.logo{display:flex;align-items:flex-end;gap:10px;padding:38px 0 34px;border-bottom:2px solid var(--grey)}
+.logo img{height:clamp(48px,7vw,86px);width:auto;clip-path:inset(0 100% 0 0);animation:wipe .8s cubic-bezier(.7,0,.2,1) forwards;animation-delay:calc(var(--start,0s) + .3s)}
+.logo b{font:900 clamp(22px,2.6vw,40px)/.9 Barlow;opacity:0;animation:pop .5s forwards;animation-delay:calc(var(--start,0s) + 1s)}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+<div class="shell">
+<main>
+  <nav class="tabs" aria-label="Sections">
+    <a href="index.html" style="--i:0"><span>HOME</span></a>
+    <a href="index.html#news" style="--i:1"><span>NEWS</span></a>
+    <a href="index.html#album" style="--i:2"><span>ALBUM</span></a>
+    <a href="anime.html" style="--i:3"><span>ANIME</span></a>
+    <a href="japan.html" class="on" aria-current="page" style="--i:4"><span>JAPAN</span></a>
+    <button class="snd" id="sndBtn" aria-pressed="true" aria-label="Toggle click sounds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>SOUND ON</span></button>
+    <button class="burger" id="burger" aria-label="Open menu">MENU</button>
+  </nav>
+  <div class="wrap">
+    <header class="logo"><a href="index.html" style="display:contents"><img src="logo.png" alt="フィルゾ" width="949" height="240"><b>WEB</b></a></header>
+  </div>
+<style>
+.marq{background:var(--red);color:#000;overflow:hidden;white-space:nowrap;padding:12px 0;margin-top:clamp(40px,5vw,70px);transform:rotate(-1.2deg) scale(1.03)}
+.marq div{display:inline-block;font:900 clamp(22px,2.4vw,36px)/1 Barlow;animation:mq 26s linear infinite}
+.marq span{-webkit-text-stroke:1.5px #000;color:transparent}
+@keyframes mq{to{transform:translateX(-50%)}}
+.sec{padding:clamp(48px,6vw,96px) 0 0}
+.shead{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;border-bottom:2px solid var(--grey);padding-bottom:16px;position:relative}
+.shead h2{font-size:clamp(48px,6vw,92px);letter-spacing:-.01em}
+.shead .script{font-size:clamp(40px,4vw,64px);position:relative;z-index:1;margin:0 0 .18em -.55em;transform:rotate(-8deg);white-space:nowrap}
+.shead .act{margin-left:auto;display:flex;gap:8px}
+@media(max-width:600px){.shead .script{margin-left:0;margin-top:-.25em}}
+.btn{background:#000;color:#fff;border:0;border-bottom:4px solid var(--red);padding:12px 18px 9px;font:900 16px/1 Barlow;letter-spacing:.04em;min-height:44px;transition:transform .2s,background .2s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{background:var(--red);transform:translateY(-3px)}
+.btn.red{background:var(--red)}.btn.red:hover{background:#000}
+.btn.ghost{background:#fff;color:#000;border:2px solid #000;border-bottom-width:4px}
+.empty{color:var(--grey);padding:28px 0;font-weight:500}
+.owner{display:none}body.isowner .owner{display:inline-flex}
+</style>
+
+<style>
+.ahead{padding-top:clamp(36px,5vw,64px)}
+.ahead .lead{max-width:62ch;margin:18px 0 0;font-weight:400;font-size:clamp(16px,1.3vw,19px)}
+.ahead .lead a{color:var(--red);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:clamp(28px,3vw,44px);border:3px solid #000}
+.stat{padding:18px 18px 14px;border-right:3px solid #000;position:relative;overflow:hidden;transition:background .25s,color .25s}
+.stat:last-child{border-right:0}
+.stat:hover{background:#000;color:#fff}
+.stat b{display:block;font:900 clamp(34px,3.6vw,60px)/1 Barlow;letter-spacing:-.02em}
+.stat span{font:900 13px Barlow;letter-spacing:.12em;color:var(--grey)}
+.stat:first-child b{color:var(--red)}
+.sbar{display:flex;height:16px;margin-top:16px;background:#eee;overflow:hidden}
+.sbar i{display:block;height:100%;transform-origin:left;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.rv.in .sbar i{transform:none}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 0 0;padding:0;list-style:none;font:700 14px Barlow}
+.legend li{display:flex;align-items:center;gap:7px}.legend li::before{content:"";width:12px;height:12px;background:var(--c)}
+.legend small{color:var(--grey);font-weight:500}
+@media(max-width:900px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat:nth-child(3){border-right:0}.stat:nth-child(-n+3){border-bottom:3px solid #000}}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{border-right:3px solid #000!important;border-bottom:3px solid #000}.stat:nth-child(2n){border-right:0!important}.stat:last-child{grid-column:1/-1;border-bottom:0;border-right:0!important}}
+</style>
+
+<style>
+.jhead{padding-top:clamp(36px,5vw,64px)}
+.jp-sub{font:900 clamp(20px,2vw,30px)/1 Barlow;color:var(--grey);margin:14px 0 0;letter-spacing:.08em}
+.route{position:relative;margin-top:clamp(20px,3vw,36px);border:3px solid #000;background:#fff radial-gradient(#e6e6e6 1px,transparent 1.3px) 0 0/14px 14px;overflow:hidden}
+.route .fig{position:relative;height:clamp(190px,22vw,260px)}
+.route svg{position:absolute;inset:0;width:100%;height:100%}
+.ends{position:absolute;inset:auto 0 0 0;display:flex;justify-content:space-between;padding:0 16px 12px;pointer-events:none}
+.ends b{display:block;font:900 clamp(26px,3vw,44px)/1 Barlow}.ends span{font:700 13px Barlow;color:var(--grey);letter-spacing:.1em}
+.ends div:last-child{text-align:right}.ends div:last-child b{color:var(--red)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:3px solid #000}
+.kpi{padding:14px 16px;border-right:3px solid #000}.kpi:last-child{border-right:0}
+.kpi b{display:block;font:900 clamp(28px,3vw,46px)/1 Barlow}.kpi:first-child b{color:var(--red)}
+.kpi span{font:900 12px Barlow;letter-spacing:.12em;color:var(--grey)}
+.kpi em{font-style:normal;font:900 clamp(18px,1.6vw,24px)/1.15 Barlow;display:block}
+.sample{display:inline-block;margin:12px 0 0;font:700 13px Barlow;color:var(--grey);border:1px dashed var(--grey);padding:4px 8px}
+@media(max-width:600px){.kpis{grid-template-columns:1fr 1fr}.kpi:nth-child(2){border-right:0}.kpi:last-child{grid-column:1/-1;border-top:3px solid #000}}
+</style>
+  <div class="wrap">
+    <section class="jhead" id="japan">
+      <div class="shead rv"><h2>ROAD TO JAPAN</h2><span class="script" aria-hidden="true">Journey</span>
+        <div class="act"><button class="btn red owner" data-add="profile">EDIT LEVEL</button></div></div>
+      <p class="jp-sub rv">日本への道 — FROM MALAYSIA TO JAPAN</p>
+      <div class="route rv" style="--d:.1s">
+        <div class="fig" id="routeFig"><svg id="routeSvg" aria-hidden="true"></svg>
+          <div class="ends"><div><b>KUL</b><span>KUALA LUMPUR</span></div><div><b>日本</b><span>JAPAN</span></div></div></div>
+        <div class="kpis"><div class="kpi"><b id="kPct">0%</b><span>OF THE WAY THERE</span></div><div class="kpi"><b id="kDone">0 / 0</b><span>STATIONS PASSED</span></div><div class="kpi"><em id="kNext">–</em><span>NEXT STOP</span></div></div>
+      </div>
+    </section>
+
+<style>
+.board{background:#0b0b0b;color:#fff;margin-top:26px;border-top:8px solid var(--red);padding:6px 0}
+.bhead,.brow{display:grid;grid-template-columns:minmax(0,1.4fr) auto 150px;gap:18px;align-items:center;padding:12px 20px}
+.bhead{font:900 12px Barlow;letter-spacing:.18em;color:var(--grey);border-bottom:1px solid #2a2a2a}
+.brow{border-bottom:1px solid #1d1d1d;transition:background .2s}.brow:last-child{border-bottom:0}
+.brow:hover{background:#151515}
+.bl b{display:block;font:900 clamp(18px,1.6vw,24px)/1.15 Barlow;text-transform:uppercase}
+.bl small{color:var(--grey);font:500 13px Barlow}
+.flaps{display:flex;gap:10px;align-items:flex-end}
+.fu{text-align:center}.fu span{display:block;font:700 10px Barlow;letter-spacing:.15em;color:var(--grey);margin-top:4px}
+.fd{display:flex;gap:2px}
+.fd i{font-style:normal;position:relative;display:grid;place-items:center;width:clamp(22px,2vw,30px);height:clamp(32px,2.8vw,42px);background:#1e1e1e;border-radius:3px;font:900 clamp(18px,1.7vw,26px)/1 Barlow;overflow:hidden}
+.fd i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#000}
+.fd i.flip{animation:flap .35s ease-out}
+@keyframes flap{0%{transform:rotateX(90deg);background:#333}100%{transform:none}}
+.bs{font:900 13px Barlow;letter-spacing:.12em;text-align:right}
+.bs.ok{color:#7dff9b}.bs.soon{color:var(--red);animation:blink 1s steps(2) infinite}.bs.gone{color:var(--grey)}
+@keyframes blink{50%{opacity:.35}}
+.brow.gone{opacity:.5}
+.own{display:none;gap:6px;flex-wrap:wrap}body.isowner .own{display:flex}
+.own button{background:none;border:2px solid currentColor;color:inherit;font:900 11px Barlow;letter-spacing:.06em;padding:6px 9px;min-height:34px}
+.own button:hover{background:var(--red);border-color:var(--red);color:#fff}
+.brow .own{grid-column:1/-1}
+.bempty{padding:22px 20px;color:var(--grey)}
+@media(max-width:700px){.bhead{display:none}.brow{grid-template-columns:1fr;gap:10px}.bs{text-align:left}}
+</style>
+    <section class="sec" id="departures">
+      <div class="shead rv"><h2>DEPARTURES</h2><span class="script" aria-hidden="true">Countdown</span>
+        <div class="act"><button class="btn red owner" data-add="countdown">+ COUNTDOWN</button></div></div>
+      <div class="board rv" role="table" aria-label="Countdowns">
+        <div class="bhead" role="row"><span role="columnheader">DESTINATION</span><span role="columnheader">TIME TO GO</span><span role="columnheader" style="text-align:right">STATUS</span></div>
+        <div id="board"></div>
+      </div>
+    </section>
+
+<style>
+.lineWrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);margin-top:28px;align-items:start}
+.line{list-style:none;margin:0;padding:0;position:relative}
+.line::before{content:"";position:absolute;left:31px;top:20px;bottom:20px;width:10px;background:#e2e2e2}
+.line .fill{position:absolute;left:31px;top:20px;width:10px;background:var(--red);height:0;transition:height 1.4s cubic-bezier(.2,.7,.2,1)}
+.st{position:relative;display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding:10px 0}
+.dot{position:relative;z-index:1;width:72px;height:72px;border-radius:50%;border:8px solid #000;background:#fff;display:grid;place-items:center;font:900 12px/1 Barlow;color:#000;padding:0;cursor:default}
+body.isowner .dot{cursor:pointer}
+.st.done .dot{background:var(--red);border-color:#000;color:#fff}
+.st.current .dot{border-color:var(--red);animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,49,49,.55)}100%{box-shadow:0 0 0 18px rgba(255,49,49,0)}}
+.dot small{display:block;font-size:10px;letter-spacing:.1em}
+.sign{border:3px solid #000;background:#fff;transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s}
+.st:hover .sign{transform:translateX(6px);box-shadow:-6px 6px 0 var(--red)}
+.sign .top{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px 8px}
+.sign h3{font:900 clamp(19px,1.7vw,25px)/1.15 Barlow}
+.sign .tag{flex:none;font:900 11px Barlow;letter-spacing:.12em;padding:4px 7px 3px;background:#000;color:#fff;white-space:nowrap}
+.st.done .tag{background:var(--red)}.st.current .tag{background:#fff;color:var(--red);border:2px solid var(--red)}
+.sign .band{height:8px;background:repeating-linear-gradient(90deg,var(--red) 0 60%,#000 60% 100%)}
+.st.upcoming .band{background:#d6d6d6}
+.sign p{margin:0;padding:8px 14px 12px;font-weight:400;font-size:15px}
+.sign time{display:block;padding:0 14px 10px;font:700 13px Barlow;color:var(--grey)}
+.sign .own{padding:0 14px 12px}
+.ladder{position:sticky;top:110px}
+.steps{display:flex;align-items:flex-end;gap:6px;height:230px;margin-top:6px}
+.step{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px}
+.step i{display:block;width:100%;background:#fff;border:3px solid #000;height:calc(var(--h)*1%);transform:scaleY(0);transform-origin:bottom;transition:transform .9s cubic-bezier(.2,.8,.2,1) var(--dl)}
+.rv.in .step i{transform:none}
+.step.pass i{background:#000}
+.step.target i{background:var(--red);border-color:var(--red);animation:pulse 1.8s ease-out infinite}
+.step b{font:900 18px Barlow}
+.lstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+.lstats div{border:2px solid #000;padding:10px}.lstats b{display:block;font:900 26px/1 Barlow}.lstats span{font:900 11px Barlow;letter-spacing:.1em;color:var(--grey)}
+.lnote{font:700 14px Barlow;margin:12px 0 0;color:var(--grey)}
+.lnote b{color:#000}
+@media(max-width:980px){.lineWrap{grid-template-columns:1fr}.ladder{position:static}}
+@media(max-width:520px){.st{grid-template-columns:56px minmax(0,1fr)}.dot{width:56px;height:56px;border-width:6px}.line::before,.line .fill{left:23px}}
+</style>
+    <section class="sec" id="route">
+      <div class="shead rv"><h2>THE LINE</h2><span class="script" aria-hidden="true">Milestones</span>
+        <div class="act"><button class="btn owner" id="useSample" hidden>USE THIS ROUTE</button><button class="btn red owner" data-add="station">+ STATION</button></div></div>
+      <div class="lineWrap">
+        <div><ol class="line" id="line"><span class="fill" id="lineFill"></span></ol><p id="lineSample"></p></div>
+        <aside class="ladder rv" aria-label="JLPT level">
+          <h3 class="lbl" style="font-size:clamp(22px,2vw,30px)">JLPT LADDER</h3>
+          <div class="steps" id="steps"></div>
+          <p class="lnote" id="lnote"></p>
+          <div class="lstats" id="lstats"></div>
+        </aside>
+      </div>
+    </section>
+
+<style>
+.wod{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;margin-top:28px;border:3px solid #000}
+.wbig{background:var(--red);color:#000;padding:clamp(22px,3vw,40px);display:grid;place-items:center;text-align:center;position:relative;min-height:240px}
+.wbig ruby{font:700 clamp(54px,7vw,110px)/1.1 'Noto Sans JP',system-ui,sans-serif;ruby-position:over}
+.wbig rt{ruby-align:center;font-size:.24em;font-weight:700;letter-spacing:.1em;color:#fff}
+.wbig .day{position:absolute;left:14px;top:12px;font:900 12px Barlow;letter-spacing:.18em;color:#fff}
+.winfo{padding:clamp(20px,2.6vw,34px);display:flex;flex-direction:column;justify-content:center;gap:10px}
+.winfo .rom{font:900 clamp(26px,2.6vw,40px)/1 Barlow}
+.winfo .mean{font:500 clamp(18px,1.6vw,22px)/1.3 Barlow;margin:0}
+.winfo .src{font:700 13px Barlow;color:var(--grey);margin:0}
+.wbtns{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:760px){.wod{grid-template-columns:1fr}}
+</style>
+    <section class="sec" id="word">
+      <div class="shead rv"><h2>WORD OF THE DAY</h2><span class="script" aria-hidden="true">Kotoba</span>
+        <div class="act"><button class="btn red owner" data-add="word">+ WORD</button></div></div>
+      <div class="wod rv" id="wod"></div>
+    </section>
+
+<style>
+.diary{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:14px}
+.entry{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:start;border-left:6px solid #000;padding:6px 0 6px 18px;transition:border-color .2s,transform .25s}
+.entry:hover{border-color:var(--red);transform:translateX(4px)}
+.entry time{font:900 15px Barlow;color:var(--grey);white-space:nowrap;padding-top:2px}
+.entry time b{display:block;font-size:30px;line-height:1;color:#000}
+.entry p{margin:0;white-space:pre-wrap;font-weight:400;max-width:70ch}
+.entry .own{margin-top:8px}
+@media(max-width:520px){.entry{grid-template-columns:1fr;gap:6px}}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:clamp(12px,1.6vw,22px);margin-top:26px}
+.dcard{border:3px solid #000;background:#fff;position:relative;transition:transform .3s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}
+.dcard:hover{transform:translate(-4px,-4px) rotate(-.6deg);box-shadow:8px 8px 0 var(--red)}
+.dcard .ph{aspect-ratio:16/10;background:#111 radial-gradient(#333 1.2px,transparent 1.5px) 0 0/10px 10px;overflow:hidden;display:grid;place-items:center;color:#fff;font:900 40px Barlow}
+.dcard .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.dcard:hover .ph img{transform:scale(1.07)}
+.dcard .bd{padding:12px 14px 14px}
+.dcard h3{font:900 20px/1.15 Barlow}
+.dcard .k{font:700 12px Barlow;letter-spacing:.12em;color:var(--grey)}
+.dcard p{margin:6px 0 0;font-weight:400;font-size:15px}
+.dcard .stt{position:absolute;top:10px;right:-8px;background:#000;color:#fff;font:900 12px Barlow;letter-spacing:.08em;padding:6px 8px 5px;border-bottom:3px solid var(--red);transform:rotate(3deg)}
+.dcard .stt.Accepted,.dcard .stt.Visited{background:var(--red);border-color:#000}
+.dcard .own{margin-top:10px}
+</style>
+    <section class="sec" id="diary">
+      <div class="shead rv"><h2>STUDY DIARY</h2><span class="script" aria-hidden="true">Nikki</span>
+        <div class="act"><button class="btn red owner" data-add="diary">+ ENTRY</button></div></div>
+      <ul class="diary" id="diaryList"></ul>
+      <p class="empty" id="diaryEmpty">No entries yet.</p>
+      <p><button class="btn" id="diaryMore" hidden>SHOW ALL</button></p>
+    </section>
+    <section class="sec" id="places">
+      <div class="shead rv"><h2>DREAM PLACES</h2><span class="script" aria-hidden="true">Someday</span>
+        <div class="act"><button class="btn red owner" data-add="dest">+ PLACE</button></div></div>
+      <div class="dgrid" id="dgrid"></div>
+      <p class="empty" id="destEmpty">No places added yet.</p>
+    </section>
+  </div>
+  <div style="height:clamp(60px,8vw,120px)"></div>
+</main>
+
+<style>
+.rail{position:sticky;top:0;height:100vh;overflow:hidden;background:#fff}
+.rail nav{position:absolute;left:clamp(24px,3vw,54px);top:62px;display:flex;flex-direction:column;gap:14px}
+.rail nav a{font:900 clamp(22px,1.7vw,32px)/1.1 Barlow;text-decoration:none;position:relative;width:max-content;transition:transform .25s,color .2s}
+.rail nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:5px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.rail nav a:hover{transform:translateX(6px);color:var(--red)}
+.rail nav a.on::after,.rail nav a:hover::after{transform:none}
+.rail .soc{position:absolute;left:clamp(24px,3vw,54px);top:370px}
+.soc h3{font-size:clamp(22px,1.7vw,30px);margin-bottom:12px}
+.soc div{display:flex;gap:14px}
+.soc a{display:grid;place-items:center;width:44px;height:44px;transition:transform .3s cubic-bezier(.3,1.8,.5,1),color .2s}
+.soc a:hover{transform:translateY(-4px) rotate(-8deg);color:var(--red)}
+.soc svg{width:40px;height:40px}
+.vmenu{position:absolute;right:0;top:0;writing-mode:vertical-rl;display:flex;align-items:flex-end;font:900 clamp(70px,5.6vw,108px)/.8 Barlow;letter-spacing:-.02em;margin:0;opacity:0;transform:translateY(-40px);animation:pop2 .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--start,0s) + .4s)}
+.vmenu .script{font-family:var(--script);font-weight:400;letter-spacing:0;font-size:clamp(48px,3.6vw,72px);margin-top:-.32em;margin-right:-.12em;transform:rotate(6deg);transform-origin:top center;clip-path:inset(0 -20% 100% -20%);animation:drawv 1.1s cubic-bezier(.6,0,.2,1) forwards;animation-delay:calc(var(--start,0s) + 1.1s)}
+@keyframes drawv{to{clip-path:inset(0 -20% -10% -20%)}}
+@keyframes pop2{to{opacity:1;transform:none}}
+.chara{position:absolute;right:-6%;bottom:-2%;height:66%;max-width:none;transform:translateX(110%);animation:slide 1s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--start,0s) + .6s)}
+.chara img{height:100%;width:auto;display:block;animation:float 6s ease-in-out infinite 2s}
+.chara.none{right:10px;bottom:16px;height:auto;width:calc(100% - 20px)}
+.stamp{border:6px solid #000;padding:18px;text-align:center;background:var(--red);transform:rotate(-4deg)}
+.stamp img{width:100%;filter:invert(0)}
+.stamp p{margin:8px 0 0;font:900 16px Barlow;letter-spacing:.2em}
+@keyframes slide{to{transform:none}}
+@keyframes float{50%{transform:translateY(-12px) rotate(-1deg)}}
+.rail .x{display:none}
+@media(max-width:1100px){
+ .shell{grid-template-columns:1fr}main{border-right:0}
+ .tabs .burger{display:block}
+ .rail{position:fixed;inset:0 0 0 auto;width:min(380px,88vw);z-index:60;transform:translateX(100%);transition:transform .45s cubic-bezier(.7,0,.2,1);border-left:14px solid #000}
+ .rail.open{transform:none;box-shadow:-30px 0 0 rgba(0,0,0,.4)}
+ .rail .x{display:grid;place-items:center;position:absolute;left:12px;top:12px;width:44px;height:44px;background:#000;color:#fff;border:0;font:900 22px Barlow;z-index:2}
+ .rail nav{top:80px}.rail .soc{top:360px}
+}
+@media(max-width:600px){.snd span{display:none}.snd{padding:0 12px}.tabs{height:60px}.tabs a{flex:1;font-size:clamp(16px,5vw,22px)}.tabs a:not(.on){display:none}.tabs .burger{padding:0 14px;font-size:16px}.tabs a.on::after{bottom:-12px}}
+</style>
+<aside class="rail" id="rail" aria-label="Menu">
+  <button class="x" id="railX" aria-label="Close menu">×</button>
+  <p class="vmenu" aria-hidden="true">MENU<span class="script">Contents</span></p>
+  <nav><a href="index.html">HOME</a><a href="index.html#news">NEWS</a><a href="index.html#album">ALBUM</a><a href="anime.html">ANIME</a><a href="japan.html" class="on" aria-current="page">JAPAN</a></nav>
+  <div class="soc"><h3>SOCIALS</h3><div>
+    <a id="ig" href="https://www.instagram.com/fhirzo" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a>
+    <a id="xx" href="https://x.com/fhirzo" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 2.5h3.3l-7.2 8.2 8.4 11h-6.6l-5.2-6.8-5.9 6.8H1.3l7.7-8.8L1 2.5h6.8l4.7 6.2 5.3-6.2zm-1.2 17.3h1.8L6.6 4.3H4.6l12 15.5z"/></svg></a>
+  </div></div>
+  <div class="chara none" id="chara"><div class="stamp"><img src="logo.png" alt=""><p>FHIRZO WEB</p></div></div>
+</aside>
+</div>
+
+<style>
+footer{background:#000;color:#fff;overflow:hidden}
+.fmq{white-space:nowrap;border-bottom:1px solid #333;padding:22px 0}
+.fmq div{display:inline-block;font:900 clamp(48px,7vw,120px)/1 Barlow;animation:mq 40s linear infinite reverse}
+.fmq span{color:transparent;-webkit-text-stroke:2px var(--red)}
+.fin{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.fin img{height:52px;filter:invert(1)}
+.fin nav{display:flex;gap:26px;flex-wrap:wrap;justify-content:center}
+.fin nav a{font:900 20px Barlow;text-decoration:none;transition:color .2s}
+.fin nav a:hover{color:var(--red)}
+.fin .soc a{color:#fff}
+.copy{border-top:1px solid #333;padding:18px max(5vw,16px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--grey);font-size:14px}
+.copy b{color:#fff;font-weight:900}
+.copy button{background:none;border:1px solid #444;color:var(--grey);font:700 12px Barlow;padding:6px 10px;letter-spacing:.1em}
+.copy button:hover{border-color:var(--red);color:var(--red)}
+.copy a.adm{border:1px solid #444;color:var(--grey);font:700 12px Barlow;padding:6px 10px;letter-spacing:.1em;text-decoration:none}.copy a.adm:hover{border-color:var(--red);color:var(--red)}
+#top{position:fixed;right:calc(var(--rail) + 34px);bottom:24px;width:52px;height:52px;background:var(--red);color:#fff;border:0;font:900 22px Barlow;z-index:30;opacity:0;pointer-events:none;transform:translateY(20px);transition:.3s}
+#top.show{opacity:1;pointer-events:auto;transform:none}#top:hover{background:#000}
+@media(max-width:1100px){#top{right:18px}}
+@media(max-width:700px){.fin{grid-template-columns:1fr;justify-items:center;text-align:center}}
+</style>
+<footer>
+  <div class="fmq" aria-hidden="true"><div id="fmq"></div></div>
+  <div class="fin">
+    <img src="logo.png" alt="フィルゾ">
+    <nav aria-label="Footer"><a href="index.html">HOME</a><a href="index.html#news">NEWS</a><a href="index.html#album">ALBUM</a><a href="anime.html">ANIME</a><a href="japan.html">JAPAN</a></nav>
+    <div class="soc"><div>
+      <a id="ig2" href="https://www.instagram.com/fhirzo" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a>
+      <a id="xx2" href="https://x.com/fhirzo" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 2.5h3.3l-7.2 8.2 8.4 11h-6.6l-5.2-6.8-5.9 6.8H1.3l7.7-8.8L1 2.5h6.8l4.7 6.2 5.3-6.2zm-1.2 17.3h1.8L6.6 4.3H4.6l12 15.5z"/></svg></a>
+    </div></div>
+  </div>
+  <div class="copy"><span>© <span id="yr">2026</span> <b>@fhirzo</b>. All rights reserved.</span><button class="adm" data-login>ADMIN</button></div>
+</footer>
+<button id="top" aria-label="Back to top">↑</button>
+
+<style>
+.ov{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:16px}
+.ov.open{display:flex;animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+.panel{position:relative;background:#fff;width:min(620px,100%);max-height:92vh;overflow:auto;border-top:10px solid var(--red)}
+.panel>header{background:#000;color:#fff;padding:18px 70px 16px 22px}
+.panel>header h2{font-size:28px}
+.panel .close{position:absolute;top:0;right:0;background:var(--red);color:#fff;border:0;width:52px;height:52px;font:900 24px Barlow}
+.panel .close:hover{background:#fff;color:#000}
+.pbody{padding:22px}
+.pbody label{display:block;font:900 14px Barlow;letter-spacing:.06em;margin:0 0 14px}
+.pbody input,.pbody select,.pbody textarea{display:block;width:100%;margin-top:6px;font:500 16px Barlow;padding:11px 12px;border:2px solid #000;border-radius:0;background:#fff;color:#000}
+.pbody textarea{min-height:130px;resize:vertical}
+.pbody input:focus,.pbody select:focus,.pbody textarea:focus{outline:none;border-color:var(--red);box-shadow:4px 4px 0 var(--red)}
+.msg{font:700 15px Barlow;margin:12px 0 0;min-height:1.4em}.msg.err{color:var(--red)}
+.copy button.adm{background:none;border:1px solid #444;color:var(--grey);font:700 12px Barlow;padding:6px 10px;letter-spacing:.1em}
+.copy button.adm:hover{border-color:var(--red);color:var(--red)}
+</style>
+<div class="ov" id="formOv" role="dialog" aria-modal="true" aria-labelledby="fTitle">
+  <form class="panel" id="form" novalidate>
+    <button type="button" class="close" data-x aria-label="Close">×</button>
+    <header><h2 id="fTitle">EDIT</h2></header>
+    <div class="pbody"><div id="fFields"></div>
+      <button class="btn red" type="submit">SAVE</button> <button class="btn ghost" type="button" data-x>CANCEL</button>
+      <p class="msg" id="fMsg"></p></div>
+  </form>
+</div>
+<div class="ov" id="loginOv" role="dialog" aria-modal="true" aria-label="Owner login">
+  <form class="panel" id="login">
+    <button type="button" class="close" data-x aria-label="Close">×</button>
+    <header><h2>ADMIN</h2></header>
+    <div class="pbody" id="loginBody">
+      <label>EMAIL<input name="em" type="email" autocomplete="username" required></label>
+      <label>PASSWORD<input name="pw" type="password" autocomplete="current-password" required></label>
+      <button class="btn red" type="submit">LOG IN</button>
+      <p class="msg" id="lMsg"></p>
+    </div>
+    <div class="pbody" id="loggedBody" hidden>
+      <p style="margin:0 0 16px">You're logged in. Use the red buttons on this page to add or edit things.</p>
+      <button class="btn" type="button" id="logout">LOG OUT</button> <button class="btn ghost" type="button" data-x>CLOSE</button>
+    </div>
+  </form>
+</div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmt=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?m[1]+'.'+m[2]+'.'+m[3]:''};
+const safeUrl=u=>/^https:\/\//.test(u||'')?u:null;
+$('#yr').textContent=new Date().getFullYear();
+const mq='FHIRZO WEB　<span>フィルゾ</span>　MUSIC　<span>ANIME</span>　CODING　<span>CULTURE</span>　JAPAN　<span>AVIATION</span>　';
+if($('#mq'))$('#mq').innerHTML=mq.repeat(4);$('#fmq').innerHTML=('FHIRZO <span>WEB</span>　フィルゾ　').repeat(6);
+
+/* ---------- sound: synthesized rock-band clicks (guitar plucks, power chords, drums) ---------- */
+const snd={on:true,ctx:null,ks:{}};
+try{snd.on=localStorage.getItem('fz-snd')!=='0'}catch(e){}
+function ac(){
+  if(!snd.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
+    try{snd.ctx=new C()}catch(e){return null}
+    const c=snd.ctx;snd.out=c.createGain();snd.out.gain.value=.4;snd.out.connect(c.destination);
+    snd.dist=c.createWaveShaper();const n=2048,cu=new Float32Array(n),k=60;
+    for(let i=0;i<n;i++){const x=i*2/n-1;cu[i]=(1+k)*x/(1+k*Math.abs(x))}
+    snd.dist.curve=cu;snd.dist.oversample='4x';
+    const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2800;const dg=c.createGain();dg.gain.value=.32;
+    snd.dist.connect(lp).connect(dg).connect(snd.out);
+    const nb=c.createBuffer(1,c.sampleRate*.3,c.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;snd.nb=nb}
+  if(snd.ctx.state==='suspended')snd.ctx.resume().catch(()=>{});
+  return snd.ctx}
+function ksBuf(f){const c=snd.ctx,key=Math.round(f*10);if(snd.ks[key])return snd.ks[key];
+  const sr=c.sampleRate,len=Math.floor(sr*1.6),b=c.createBuffer(1,len,sr),d=b.getChannelData(0),N=Math.max(2,Math.round(sr/f));
+  for(let i=0;i<N;i++)d[i]=Math.random()*2-1;d[N]=d[0];
+  for(let i=N+1;i<len;i++)d[i]=.4985*(d[i-N]+d[i-N-1]);
+  return snd.ks[key]=b}
+function pluck(f,{t=0,g=.5,dur=.7,dist=true}={}){const c=ac();if(!c)return;const now=c.currentTime+t;
+  const s=c.createBufferSource();s.buffer=ksBuf(f);const v=c.createGain();v.gain.setValueAtTime(g,now);v.gain.exponentialRampToValueAtTime(.001,now+dur);
+  s.connect(v).connect(dist?snd.dist:snd.out);s.start(now);s.stop(now+dur+.05)}
+const NOTES=[329.63,392,440,493.88,587.33,659.25,783.99];
+const pick=i=>pluck(NOTES[i??Math.floor(Math.random()*NOTES.length)],{g:.9,dur:.55});
+function strum(){const r=[82.41,110,98,73.42][Math.floor(Math.random()*4)];[r,r*1.4983,r*2].forEach((f,i)=>pluck(f,{t:i*.016,g:1,dur:1.5}))}
+function noise(t,hpF,g,dur){const c=snd.ctx,n=c.createBufferSource();n.buffer=snd.nb;const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=hpF;
+  const v=c.createGain();v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.001,t+dur);n.connect(hp).connect(v).connect(snd.out);n.start(t);n.stop(t+dur+.02)}
+function tone(t,type,f1,f2,g,dur){const c=snd.ctx,o=c.createOscillator();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur*.6);
+  const v=c.createGain();v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(v).connect(snd.out);o.start(t);o.stop(t+dur+.02)}
+function snare(){const c=ac();if(!c)return;const t=c.currentTime;noise(t,1500,.7,.17);tone(t,'triangle',210,120,.6,.1)}
+function kick(d=0){const c=ac();if(!c)return;tone(c.currentTime+d,'sine',150,42,1.2,.38)}
+function hat(){const c=ac();if(!c)return;noise(c.currentTime,7500,.35,.05)}
+document.addEventListener('click',e=>{
+  if(!snd.on)return;const el=e.target.closest('a,button,.tags li,.nbox,.avatar,select,input[type=file]');
+  if(!el||el.closest('#intro')||el.id==='sndBtn')return;
+  if(el.closest('.tabs a,.rail nav a,.fin nav a,#top'))snare();
+  else if(el.matches('.tags li'))pick((+el.style.getPropertyValue('--i')||0)%NOTES.length);
+  else if(el.matches('.nbox,.ph-card,[data-open],[type=submit],.btn.red,#iGo'))strum();
+  else if(el.matches('.avatar')){kick();setTimeout(snare,190)}
+  else if(el.closest('.cats')){hat();pick()}
+  else pick();
+},true);
+const sndB=$('#sndBtn');
+const paintSnd=()=>{sndB.setAttribute('aria-pressed',String(snd.on));sndB.querySelector('span').textContent=snd.on?'SOUND ON':'SOUND OFF';sndB.classList.toggle('off',!snd.on)};
+const setSnd=v=>{snd.on=v;try{localStorage.setItem('fz-snd',v?'1':'0')}catch(e){}paintSnd()};
+sndB.onclick=()=>{setSnd(!snd.on);if(snd.on)strum()};paintSnd();
+
+/* ---------- reveal + nav ---------- */
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.12});
+const watchRv=()=>$$('.rv:not(.in),.watch:not(.in),.fgrid:not(.in)').forEach(el=>ro.observe(el));
+addEventListener('scroll',()=>$('#top').classList.toggle('show',scrollY>600),{passive:true});
+$('#top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const rail=$('#rail');$('#burger').onclick=()=>rail.classList.add('open');$('#railX').onclick=()=>rail.classList.remove('open');
+addEventListener('keydown',e=>{if(e.key==='Escape')rail.classList.remove('open')});
+let started=false;const go=()=>{started=true;document.body.classList.add('go');watchRv()};
+/* ---------- intro ---------- */
+{
+const intro=$('#intro');let seen=null;try{seen=sessionStorage.getItem('fz-intro')}catch(e){}
+if(seen||matchMedia('(prefers-reduced-motion:reduce)').matches){intro.remove();go()}
+else{
+  document.documentElement.style.overflow='hidden';
+  let target=12,shown=0,band=0,done=false;const t0=performance.now();
+  const bump=v=>{target=Math.max(target,v)};
+  if(document.fonts)document.fonts.ready.then(()=>bump(70));
+  const li=new Image();li.onload=li.onerror=()=>bump(85);li.src='logo.png';
+  if(document.readyState==='complete')bump(100);else addEventListener('load',()=>bump(100));
+  setTimeout(()=>bump(100),4500);
+  const strs=$('.istr'),num=$('#iNum');
+  const ready=()=>{strs.classList.add('red');$('.ilogo').classList.add('slam');$('#iStat').textContent='READY';$('#iEnter').hidden=false;
+    try{$('#iGo').focus({preventScroll:true})}catch(e){}};
+  const tick=now=>{const goal=Math.min(target,(now-t0)/2200*100,100);shown=Math.min(goal,shown+Math.max(.35,(goal-shown)*.07));
+    const v=Math.floor(shown);num.textContent=String(v).padStart(3,'0');intro.style.setProperty('--p',shown+'%');
+    if(Math.floor(v/20)!==band){band=Math.floor(v/20);strs.classList.remove('hit');void strs.offsetWidth;strs.classList.add('hit')}
+    if(v>=100&&!done){done=true;ready();return}requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
+  const leave=withSound=>{try{sessionStorage.setItem('fz-intro','1')}catch(e){}
+    setSnd(withSound);if(withSound){strum();kick();kick(.36)}
+    intro.classList.add('leave');setTimeout(()=>intro.classList.add('clear'),520);
+    setTimeout(()=>{document.documentElement.style.overflow='';go()},560);setTimeout(()=>intro.remove(),1400)};
+  $('#iGo').onclick=()=>leave(true);$('#iMute').onclick=()=>leave(false);
+}
+}
+
+
+/* ---------- Road to Japan ---------- */
+const FZC=window.FZ_CONFIG||{};
+let sb=null,owner=false,items=[],prof={},loaded=false;
+const pub=p=>sb&&p?sb.storage.from('media').getPublicUrl(p).data.publicUrl:'';
+const chk=r=>{if(r&&r.error)throw r.error;return r&&r.data};
+const say=(el,t,err)=>{el.textContent=t;el.classList.toggle('err',!!err)};
+const errTxt=e=>'Something went wrong ('+((e&&(e.message||e.code))||'error')+'). Try again.';
+const LEVELS=['N5','N4','N3','N2','N1'];
+const SAMPLE_ROUTE=[
+  {title:'Start learning Japanese',status:'done',note:'Hiragana, katakana and my first words.'},
+  {title:'JLPT N5',status:'current',note:'The first official JLPT level.'},
+  {title:'SPM 2026',status:'upcoming',note:'Finish secondary school strong.'},
+  {title:'JLPT N4',status:'upcoming',note:'Everyday conversation and more kanji.'},
+  {title:'Scholarship & university applications',status:'upcoming',note:'Find the right school and apply.'},
+  {title:'Arrive in Japan',status:'upcoming',note:'Final stop. 到着！'}];
+const STARTER=[['日本','にほん','nihon','Japan'],['学校','がっこう','gakkou','school'],['先生','せんせい','sensei','teacher'],['学生','がくせい','gakusei','student'],
+ ['友達','ともだち','tomodachi','friend'],['電車','でんしゃ','densha','train'],['飛行機','ひこうき','hikouki','airplane'],['空港','くうこう','kuukou','airport'],
+ ['音楽','おんがく','ongaku','music'],['映画','えいが','eiga','movie'],['勉強','べんきょう','benkyou','study'],['時間','じかん','jikan','time'],
+ ['天気','てんき','tenki','weather'],['毎日','まいにち','mainichi','every day'],['夢','ゆめ','yume','dream'],['旅行','りょこう','ryokou','travel, trip'],
+ ['写真','しゃしん','shashin','photo'],['新しい','あたらしい','atarashii','new'],['楽しい','たのしい','tanoshii','fun, enjoyable'],['好き','すき','suki','to like'],
+ ['歌','うた','uta','song'],['駅','えき','eki','station'],['道','みち','michi','road, way'],['言葉','ことば','kotoba','word, language'],
+ ['大学','だいがく','daigaku','university'],['外国','がいこく','gaikoku','foreign country'],['空','そら','sora','sky'],['雨','あめ','ame','rain'],
+ ['猫','ねこ','neko','cat'],['本','ほん','hon','book'],['食べる','たべる','taberu','to eat'],['飲む','のむ','nomu','to drink'],
+ ['行く','いく','iku','to go'],['来る','くる','kuru','to come'],['見る','みる','miru','to see, to watch'],['聞く','きく','kiku','to listen, to ask'],
+ ['話す','はなす','hanasu','to speak'],['書く','かく','kaku','to write'],['読む','よむ','yomu','to read'],['頑張る','がんばる','ganbaru','to do your best']]
+ .map(([word,reading,romaji,meaning])=>({word,reading,romaji,meaning}));
+const K=k=>items.filter(i=>i.kind===k).sort((a,b)=>num(a.ord)-num(b.ord)||num(a.ts)-num(b.ts));
+const num=v=>{const n=Number(v);return Number.isFinite(n)?n:0};
+const D=i=>i.data||{};
+const ownBtns=(id,extra='')=>`<div class="own">${extra}<button data-act="edit" data-id="${esc(id)}">EDIT</button><button data-act="del" data-id="${esc(id)}">DELETE</button></div>`;
+const parseDay=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],+m[2]-1,+m[3]):null};
+
+/* route + stations */
+function stations(){const r=K('station');return r.length?r:SAMPLE_ROUTE.map((d,i)=>({id:'sample'+i,kind:'station',data:d,ord:i,sample:true}))}
+function progress(){const s=stations();if(!s.length)return 0;return s.reduce((a,x)=>a+(D(x).status==='done'?1:D(x).status==='current'?.5:0),0)/s.length}
+let routeP=0,routeShown=0,routeAnim=0;
+const rsvg=$('#routeSvg'),rfig=$('#routeFig');
+function drawRoute(){
+  const W=rfig.clientWidth,H=rfig.clientHeight;if(!W||!H)return;
+  const x0=Math.min(70,W*.1),x1=W-Math.min(70,W*.1),y0=H*.62,y1=H*.34;
+  const d=`M${x0},${y0} C${W*.35},${-H*.15} ${W*.62},${H*.95} ${x1},${y1}`;
+  rsvg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  rsvg.innerHTML=`<path d="${d}" fill="none" stroke="#000" stroke-width="3" stroke-dasharray="10 9" opacity=".35"/>
+   <path id="rDone" d="${d}" fill="none" stroke="#ff3131" stroke-width="6" stroke-linecap="round"/>
+   <circle cx="${x0}" cy="${y0}" r="11" fill="#000"/><circle cx="${x1}" cy="${y1}" r="11" fill="#fff" stroke="#ff3131" stroke-width="5"/>
+   <g id="plane"><path d="M-16,-3 L6,-3 L14,0 L6,3 L-16,3 Z M-4,-3 L-10,-15 L-5,-15 L5,-3 Z M-4,3 L-10,15 L-5,15 L5,3 Z M-15,-2 L-19,-8 L-16,-8 L-11,-2 Z M-15,2 L-19,8 L-16,8 L-11,2 Z" fill="#000"/></g>`;
+  placePlane(routeShown);
+}
+function placePlane(p){
+  const path=$('#rDone'),pl=$('#plane');if(!path||!pl)return;
+  const L=path.getTotalLength(),at=Math.max(.001,Math.min(.999,p))*L;
+  path.style.strokeDasharray=`${at} ${L}`;
+  const a=path.getPointAtLength(at),b=path.getPointAtLength(Math.min(L,at+1));
+  pl.setAttribute('transform',`translate(${a.x},${a.y}) rotate(${Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI}) scale(1.25)`);
+}
+function animateRoute(){cancelAnimationFrame(routeAnim);const from=routeShown,t0=performance.now();
+  const step=now=>{const k=Math.min(1,(now-t0)/1600),e=1-Math.pow(1-k,3);routeShown=from+(routeP-from)*e;placePlane(routeShown);
+    $('#kPct').textContent=Math.round(routeShown*100)+'%';if(k<1)routeAnim=requestAnimationFrame(step)};routeAnim=requestAnimationFrame(step)}
+const rro=new ResizeObserver(drawRoute);rro.observe(rfig);
+let routeSeen=false;const tryRoute=()=>{if(!started){setTimeout(tryRoute,250);return}animateRoute()};
+const routeIO=new IntersectionObserver(es=>{if(es[0].isIntersecting){routeSeen=true;routeIO.disconnect();tryRoute()}},{threshold:.3});
+
+function renderRoute(){
+  const s=stations();routeP=progress();
+  const done=s.filter(x=>D(x).status==='done').length,next=s.find(x=>D(x).status!=='done');
+  $('#kDone').textContent=done+' / '+s.length;$('#kNext').textContent=next?D(next).title:'Arrived! 🎌';
+  placePlane(routeShown);
+  if(routeSeen)tryRoute();else routeIO.observe(rfig);
+}
+function renderLine(){
+  const s=stations(),sample=s.length&&s[0].sample;
+  $('#line').innerHTML='<span class="fill" id="lineFill"></span>'+s.map((x,i)=>{const d=D(x),st=['done','current','upcoming'].includes(d.status)?d.status:'upcoming';
+    const code='FZ '+String(i+1).padStart(2,'0');
+    return `<li class="st ${st}"><button class="dot" data-act="tick" data-id="${esc(x.id)}" aria-label="${esc(d.title)}: ${st}${owner?' (click to change)':''}" ${owner&&!x.sample?'':'tabindex="-1"'}>FZ<small>${String(i+1).padStart(2,'0')}</small></button>
+     <div class="sign"><div class="top"><h3>${esc(d.title)}</h3><span class="tag">${st==='done'?'PASSED':st==='current'?'NEXT STOP':'UPCOMING'}</span></div><div class="band"></div>
+     ${d.note?`<p>${esc(d.note)}</p>`:''}${d.date?`<time>${esc(fmt(d.date))}</time>`:''}
+     ${x.sample?'':ownBtns(x.id,`<button data-act="up" data-id="${esc(x.id)}" aria-label="Move up">↑</button><button data-act="down" data-id="${esc(x.id)}" aria-label="Move down">↓</button>`)}</div></li>`}).join('');
+  $('#lineSample').innerHTML=sample?'<span class="sample">Sample route — Fhirzo hasn’t set up his own stations yet.</span>':'';
+  $('#useSample').hidden=!(owner&&sample);
+  requestAnimationFrame(()=>{const li=$$('#line .st');let lastIdx=-1;li.forEach((el,i)=>{if(!el.classList.contains('upcoming'))lastIdx=i});
+    const f=$('#lineFill');if(lastIdx<0||!li.length){f.style.height='0';return}
+    const top=li[0].offsetTop+li[0].querySelector('.dot').offsetHeight/2,el=li[lastIdx],y=el.offsetTop+el.querySelector('.dot').offsetHeight/2;
+    f.style.top=top+'px';f.style.height=Math.max(0,y-top)+'px'});
+}
+
+/* ladder */
+function renderLadder(){
+  const p=prof||{},passed=LEVELS.includes(p.passed)?p.passed:'',target=LEVELS.includes(p.target)?p.target:'N5';
+  const pi=passed?LEVELS.indexOf(passed):-1;
+  $('#steps').innerHTML=LEVELS.map((l,i)=>`<div class="step ${i<=pi?'pass':''} ${l===target&&i>pi?'target':''}"><i style="--h:${30+i*17.5};--dl:${i*.1}s"></i><b>${l}</b></div>`).join('');
+  $('#lnote').innerHTML=`Passed: <b>${esc(passed||'none yet')}</b> · Next target: <b>${esc(target)}</b>`;
+  const days=(()=>{const d=parseDay(p.started);return d?Math.max(0,Math.floor((Date.now()-d)/864e5)):null})();
+  $('#lstats').innerHTML=[[p.kanji,'KANJI'],[p.words,'WORDS'],[days,'DAYS LEARNING']].map(([v,l])=>`<div><b>${v!=null&&v!==''?esc(Number(v).toLocaleString('en')):'–'}</b><span>${l}</span></div>`).join('');
+}
+
+/* departures board */
+let boardTimer=0;
+function cds(){return K('countdown').map(x=>{const d=D(x),day=parseDay(d.date);if(!day)return null;
+  const m=/^(\d{2}):(\d{2})$/.exec(d.time||'');if(m)day.setHours(+m[1],+m[2]);return {x,d,t:day.getTime()}}).filter(Boolean)
+  .sort((a,b)=>{const now=Date.now(),ga=a.t<now,gb=b.t<now;return ga!==gb?(ga?1:-1):(ga?b.t-a.t:a.t-b.t)})}
+function renderBoard(){
+  const c=cds();
+  if(!c.length){$('#board').innerHTML=`<div class="bempty">${loaded?'No departures scheduled yet.':'Loading the board…'}</div>`;return}
+  $('#board').innerHTML=c.map(({x,d,t})=>`<div class="brow" data-t="${t}" role="row"><div class="bl" role="cell"><b>${esc(d.label)}</b><small>${esc(fmt(d.date))}${d.time?' · '+esc(d.time):''}${d.note?' · '+esc(d.note):''}</small></div>
+    <div class="flaps" role="cell">${['DAYS','HRS','MIN','SEC'].map(u=>`<div class="fu"><div class="fd" data-u="${u}"></div><span>${u}</span></div>`).join('')}</div>
+    <div class="bs" role="cell"></div>${ownBtns(x.id)}</div>`).join('');
+  tickBoard();clearInterval(boardTimer);boardTimer=setInterval(tickBoard,1000);
+}
+function setDigits(el,str){const cur=[...el.children];if(cur.length!==str.length){el.innerHTML=[...str].map(ch=>`<i>${ch}</i>`).join('');return}
+  cur.forEach((i,k)=>{if(i.textContent!==str[k]){i.textContent=str[k];i.classList.remove('flip');void i.offsetWidth;i.classList.add('flip')}})}
+function tickBoard(){const now=Date.now();
+  $$('#board .brow').forEach(r=>{let ms=+r.dataset.t-now;const gone=ms<=0;ms=Math.max(0,ms);
+    const dd=Math.floor(ms/864e5),hh=Math.floor(ms/36e5)%24,mm=Math.floor(ms/6e4)%60,ss=Math.floor(ms/1e3)%60;
+    const v={DAYS:String(dd).padStart(3,'0'),HRS:String(hh).padStart(2,'0'),MIN:String(mm).padStart(2,'0'),SEC:String(ss).padStart(2,'0')};
+    r.querySelectorAll('.fd').forEach(f=>setDigits(f,v[f.dataset.u]));
+    const s=r.querySelector('.bs');r.classList.toggle('gone',gone);
+    const [txt,cl]=gone?['DEPARTED','gone']:dd<7?['BOARDING SOON','soon']:['ON TIME','ok'];
+    if(s.textContent!==txt){s.textContent=txt;s.className='bs '+cl}});
+}
+
+/* word of the day */
+let wOffset=0;
+function wordList(){const w=K('word').map(x=>({...D(x),id:x.id,mine:true}));return w.length?w:STARTER}
+function renderWord(){
+  const list=wordList(),day=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+  const w=list[(((day+wOffset)%list.length)+list.length)%list.length]||{};
+  const ruby=w.reading&&w.reading!==w.word?`<ruby>${esc(w.word)}<rt>${esc(w.reading)}</rt></ruby>`:`<ruby>${esc(w.word)}</ruby>`;
+  $('#wod').innerHTML=`<div class="wbig"><span class="day">${wOffset?'BONUS WORD':'TODAY · '+esc(fmt(today()))}</span>${ruby}</div>
+   <div class="winfo"><span class="rom">${esc(w.romaji||'')}</span><p class="mean">${esc(w.meaning||'')}</p>
+   <div class="wbtns">${'speechSynthesis' in window?'<button class="btn red" id="speak">🔊 LISTEN</button>':''}<button class="btn ghost" id="nextWord">ANOTHER WORD →</button></div>
+   <p class="src">${w.mine?'From Fhirzo’s own word list':'From the starter word list'} · ${list.length} words</p>${w.mine?ownBtns(w.id):''}</div>`;
+  const sp=$('#speak');if(sp)sp.onclick=()=>speak(w.word,w.reading);
+  $('#nextWord').onclick=()=>{wOffset++;renderWord()};
+}
+function speak(word,reading){try{const u=new SpeechSynthesisUtterance(reading||word);u.lang='ja-JP';u.rate=.85;
+  const v=speechSynthesis.getVoices().find(v=>/^ja/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+
+/* diary + places */
+let allDiary=false;
+function renderDiary(){
+  const d=K('diary').sort((a,b)=>String(D(b).date).localeCompare(String(D(a).date))||num(b.ts)-num(a.ts)),list=allDiary?d:d.slice(0,5);
+  $('#diaryList').innerHTML=list.map(x=>{const v=D(x),day=parseDay(v.date);
+    return `<li class="entry"><time>${day?`<b>${day.getDate()}</b>${day.toLocaleString('en',{month:'short'}).toUpperCase()} ${day.getFullYear()}`:''}</time><div><p>${esc(v.body)}</p>${ownBtns(x.id)}</div></li>`}).join('');
+  $('#diaryEmpty').hidden=d.length>0;$('#diaryEmpty').textContent=loaded?'No entries yet.':'Loading…';
+  $('#diaryMore').hidden=d.length<=5;$('#diaryMore').textContent=allDiary?'SHOW LESS':'SHOW ALL '+d.length;
+}
+$('#diaryMore').onclick=()=>{allDiary=!allDiary;renderDiary()};
+const STATUSES=['Researching','Applying','Accepted','Visited'];
+function renderDest(){
+  const d=K('dest');
+  $('#dgrid').innerHTML=d.map(x=>{const v=D(x),st=STATUSES.includes(v.status)?v.status:'Researching';
+    return `<article class="dcard"><div class="ph">${v.img?`<img src="${esc(pub(v.img))}" alt="" loading="lazy">`:'日本'}</div><span class="stt ${st}">${st.toUpperCase()}</span>
+     <div class="bd"><span class="k">${esc(String(v.kind||'').toUpperCase())}</span><h3>${esc(v.name)}</h3>${v.note?`<p>${esc(v.note)}</p>`:''}${ownBtns(x.id)}</div></article>`}).join('');
+  $('#destEmpty').hidden=d.length>0;$('#destEmpty').textContent=loaded?'No places added yet.':'Loading…';
+}
+function renderAll(){renderRoute();renderLine();renderLadder();renderBoard();renderWord();renderDiary();renderDest();if(started)watchRv()}
+
+/* ---------- editing (owner only) ---------- */
+const FIELDS={
+  station:['STATION',[['title','Station name','text',1],['status','Status','select',0,['upcoming','current','done']],['date','Date reached (optional)','date'],['note','Note (optional)','textarea']]],
+  countdown:['COUNTDOWN',[['label','What are you counting down to?','text',1],['date','Date','date',1],['time','Time (optional)','time'],['note','Note (optional)','text']]],
+  word:['WORD',[['word','Word (kanji or kana)','text',1],['reading','Reading in hiragana','text'],['romaji','Romaji','text'],['meaning','Meaning','text',1]]],
+  diary:['DIARY ENTRY',[['date','Date','date',1],['body','What happened?','textarea',1]]],
+  dest:['DREAM PLACE',[['name','Name','text',1],['kind','Type','select',0,['University','City','Programme','Place']],['status','Status','select',0,STATUSES],['note','Note (optional)','textarea'],['img','Photo (optional)','file']]],
+  profile:['JLPT LEVEL',[['passed','Highest JLPT level passed','select',0,['','N5','N4','N3','N2','N1']],['target','Next target','select',0,LEVELS],['kanji','Kanji learned','number'],['words','Words known','number'],['started','Started learning Japanese on','date']]]
+};
+let editing=null;
+function openForm(kind,item){
+  const [title,fields]=FIELDS[kind],v=kind==='profile'?(prof||{}):(item?D(item):{});
+  editing={kind,item};$('#fTitle').textContent=(item||kind==='profile'?'EDIT ':'ADD ')+title;say($('#fMsg'),'');
+  $('#fFields').innerHTML=fields.map(([k,l,t,req,opts])=>{const val=v[k]??(t==='date'&&kind!=='profile'&&kind!=='countdown'&&kind!=='station'?today():'');
+    const a=`name="${k}" ${req?'required':''}`;
+    const input=t==='select'?`<select ${a}>${opts.map(o=>`<option value="${esc(o)}" ${String(val)===o?'selected':''}>${esc(o||'None yet')}</option>`).join('')}</select>`
+      :t==='textarea'?`<textarea ${a} maxlength="4000">${esc(val)}</textarea>`
+      :t==='file'?`<input type="file" name="${k}" accept="image/*">${val?'<small style="font-weight:500;color:var(--grey)">Current photo kept unless you choose a new one.</small>':''}`
+      :`<input type="${t}" ${a} value="${esc(val)}" ${t==='number'?'min="0" step="1" inputmode="numeric"':'maxlength="200"'}>`;
+    return `<label>${esc(l.toUpperCase())}${input}</label>`}).join('');
+  $('#formOv').classList.add('open');setTimeout(()=>{const f=$('#fFields input:not([type=file]),#fFields select,#fFields textarea');if(f)f.focus()},50);
+}
+async function upImg(file){
+  let b=file;try{const bm=await createImageBitmap(file),k=Math.min(1,1600/Math.max(bm.width,bm.height));
+    if(k<1||file.size>1.5e6){const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);b=await new Promise(r=>c.toBlob(x=>r(x||file),'image/jpeg',.88))}}catch(e){}
+  const path='japan/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.jpg';
+  chk(await sb.storage.from('media').upload(path,b,{contentType:b.type||'image/jpeg',upsert:false}));return path}
+$('#form').addEventListener('submit',async e=>{e.preventDefault();const m=$('#fMsg');if(!sb||!editing)return;
+  const {kind,item}=editing,[,fields]=FIELDS[kind],f=e.target,data=kind==='profile'?{...(prof||{})}:item?{...D(item)}:{};
+  for(const [k,l,t,req] of fields){const el=f.elements[k];if(t==='file'){continue}
+    let v=el.value.trim();if(req&&!v){say(m,l+' is required.',1);el.focus();return}
+    data[k]=t==='number'?(v===''?'':Math.max(0,Math.round(+v)||0)):v}
+  say(m,'Saving…');
+  try{
+    const fileEl=f.elements.img;if(fileEl&&fileEl.files&&fileEl.files[0])data.img=await upImg(fileEl.files[0]);
+    if(kind==='station'&&data.status==='done'&&!data.date)data.date=today();
+    if(kind==='profile')chk(await sb.from('site').upsert({id:2,data}));
+    else if(item)chk(await sb.from('jp_items').update({data}).eq('id',item.id));
+    else{const max=K(kind).reduce((a,x)=>Math.max(a,num(x.ord)),0);chk(await sb.from('jp_items').insert({kind,data,ord:max+1,ts:Date.now()}))}
+    $('#formOv').classList.remove('open');if(kind==='station'&&data.status==='done')chime();await load()}catch(err){say(m,errTxt(err),1)}});
+$$('[data-add]').forEach(b=>b.addEventListener('click',()=>openForm(b.dataset.add)));
+$$('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-x]'))o.classList.remove('open')}));
+addEventListener('keydown',e=>{if(e.key==='Escape')$$('.ov').forEach(o=>o.classList.remove('open'))});
+
+function chime(){const c=ac();if(!c)return;const t=c.currentTime;[659.25,830.61,987.77,1318.5].forEach((f,i)=>tone(t+i*.14,'sine',f,f*1.002,.32,.55))}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-act]');if(!b||!owner||!sb)return;
+  const id=b.dataset.id,item=items.find(i=>String(i.id)===id),act=b.dataset.act;
+  if(act==='tick'){if(!item)return;const d={...D(item)},order=['upcoming','current','done'];d.status=order[(order.indexOf(d.status)+1)%3];
+    if(d.status==='done'&&!d.date)d.date=today();if(d.status!=='done')d.date='';
+    try{chk(await sb.from('jp_items').update({data:d}).eq('id',id));if(d.status==='done')chime();await load()}catch(err){}}
+  else if(act==='edit'&&item)openForm(item.kind,item);
+  else if(act==='del'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='SURE?';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='DELETE'}},3000);return}
+    try{chk(await sb.from('jp_items').delete().eq('id',id));if(item&&D(item).img)sb.storage.from('media').remove([D(item).img]);await load()}catch(err){b.textContent='FAILED'}}
+  else if((act==='up'||act==='down')&&item){const list=K(item.kind),i=list.indexOf(item),j=act==='up'?i-1:i+1;if(j<0||j>=list.length)return;
+    const other=list[j];let a=num(item.ord),o=num(other.ord);if(a===o){o=a+(act==='up'?-1:1)}
+    try{chk(await sb.from('jp_items').update({ord:o}).eq('id',item.id));chk(await sb.from('jp_items').update({ord:a}).eq('id',other.id));await load()}catch(err){}}
+});
+$('#useSample').onclick=async()=>{if(!sb)return;try{chk(await sb.from('jp_items').insert(SAMPLE_ROUTE.map((d,i)=>({kind:'station',data:d,ord:i+1,ts:Date.now()+i}))));await load()}catch(err){}};
+
+/* ---------- login ---------- */
+const openLogin=()=>{$('#loginBody').hidden=owner;$('#loggedBody').hidden=!owner;say($('#lMsg'),sb?'':'The site’s database isn’t connected yet.');$('#loginOv').classList.add('open');
+  if(!owner)setTimeout(()=>{try{$('#login').em.focus()}catch(e){}},50)};
+$$('[data-login]').forEach(b=>b.addEventListener('click',openLogin));
+async function refreshAuth(){let em='';try{const r=await sb.auth.getSession();em=(r.data.session&&r.data.session.user.email)||''}catch(e){}
+  const was=owner;owner=!!em&&!!FZC.OWNER_EMAIL&&em.toLowerCase()===String(FZC.OWNER_EMAIL).trim().toLowerCase();
+  document.body.classList.toggle('isowner',owner);if(was!==owner)renderAll()}
+$('#login').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=$('#lMsg');if(!sb)return;
+  say(m,'Logging in…');const r=await sb.auth.signInWithPassword({email:f.em.value.trim(),password:f.pw.value});
+  if(r.error)return say(m,'Wrong email or password.',1);f.pw.value='';await refreshAuth();
+  if(!owner){say(m,'This account is not the site owner.',1);await sb.auth.signOut()}else{say(m,'');$('#loginOv').classList.remove('open')}});
+$('#logout').onclick=async()=>{if(sb)await sb.auth.signOut();await refreshAuth();$('#loginOv').classList.remove('open')};
+
+/* ---------- load ---------- */
+async function load(){
+  const [a,b]=await Promise.all([sb.from('jp_items').select('*'),sb.from('site').select('id,data').in('id',[1,2])]);
+  items=(chk(a)||[]).filter(i=>i&&i.kind&&i.data&&typeof i.data==='object');
+  const rows=chk(b)||[];prof=(rows.find(r=>r.id===2)||{}).data||{};const cfg=(rows.find(r=>r.id===1)||{}).data||{};
+  if(cfg.chara){const ch=$('#chara');ch.className='chara';ch.innerHTML=`<img src="${esc(pub(cfg.chara))}" alt="">`}
+  const ig=safeUrl(cfg.ig),x=safeUrl(cfg.x);if(ig){$('#ig').href=ig;$('#ig2').href=ig}if(x){$('#xx').href=x;$('#xx2').href=x}
+  loaded=true;renderAll();
+}
+renderAll();
+(async()=>{
+  if(!FZC.SUPABASE_URL||!FZC.SUPABASE_KEY||!window.supabase){loaded=true;renderAll();return}
+  try{sb=window.supabase.createClient(FZC.SUPABASE_URL,FZC.SUPABASE_KEY)}catch(e){loaded=true;renderAll();return}
+  sb.auth.onAuthStateChange(()=>{refreshAuth()});await refreshAuth();
+  try{await load()}catch(e){loaded=true;renderAll()}
+})();
+}
+</script>
+</body>
+</html>
