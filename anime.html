@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>ANIME · フィルゾ WEB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700;900&family=Mr+Dafoe&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loud, playful band-poster energy; a student's personal fan site.
+   IDEA: an anime band's official site — tabbed header, side MENU rail, stamped tags.
+   PICTURE: the profile spread (avatar, name block, tags) + the character on the rail.
+   COLOUR and TYPE: white field, black slabs, #ff3131 accent, #838484 quiet grey; Barlow 900 + a signature script.
+   LAYOUT: main column with black tab bar, sticky right rail with vertical MENU, black footer. */
+@font-face{font-family:'Mistrully';src:url(fonts/Mistrully.ttf) format('truetype');font-display:swap}
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+:root{--red:#ff3131;--ink:#000;--bg:#fff;--grey:#838484;--script:'Mistrully','Mr Dafoe',cursive;--rail:min(380px,26vw)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.b9{font-family:Barlow,sans-serif;font-weight:900;line-height:1.05;margin:0}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+button,input,select,textarea{color:#000}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.script{font-family:var(--script);color:var(--red);font-weight:400;line-height:1}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+body:not(.go) .shell,body:not(.go) .shell *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+#intro{position:fixed;inset:0;z-index:100;background:#000;color:#fff;overflow:hidden;transition:background 0s .5s}
+#intro.clear{background:transparent}
+#intro.clear>:not(.islash){visibility:hidden}
+.istr{position:absolute;inset:26% 0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.istr i{height:2px;background:#2a2a2a;transition:background .3s}
+.istr.hit i{animation:vib .45s ease-out}
+.istr.hit i:nth-child(2n){animation-delay:.04s}
+.istr.red i{background:var(--red)}
+@keyframes vib{20%{transform:translateY(3px) scaleY(2)}45%{transform:translateY(-2px)}70%{transform:translateY(1px)}}
+.ic{position:absolute;margin:0;font:900 14px/1 Barlow;letter-spacing:.25em}
+.ic.tl{top:26px;left:28px}.ic.tr{top:26px;right:28px;color:var(--red)}.ic.br{bottom:26px;right:28px;color:var(--grey)}
+.ilogo{position:absolute;left:50%;top:44%;width:min(70vw,580px);aspect-ratio:949/240;transform:translate(-50%,-50%)}
+.ilogo i{position:absolute;inset:0;background:#fff;-webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat;clip-path:inset(0 calc(100% - var(--p,0%)) 0 0)}
+.ilogo i.r{background:var(--red);opacity:0}
+.ilogo.slam{animation:slamk .5s cubic-bezier(.2,1.6,.4,1)}
+.ilogo.slam i.r{animation:glitch .9s steps(2) 2}
+@keyframes wipe{to{clip-path:inset(0 0 0 0)}}
+@keyframes slamk{0%{transform:translate(-50%,-50%) scale(1.35)}60%{transform:translate(-50%,-50%) scale(.96) rotate(-1deg)}100%{transform:translate(-50%,-50%)}}
+@keyframes glitch{0%{opacity:.9;transform:translate(-8px,4px)}25%{opacity:.9;transform:translate(6px,-3px)}50%{opacity:0}75%{opacity:.8;transform:translate(-3px,-5px)}100%{opacity:0}}
+.inum{position:absolute;left:18px;bottom:-.14em;font:900 clamp(110px,22vw,340px)/1 Barlow;color:transparent;-webkit-text-stroke:2px var(--red);letter-spacing:-.03em;pointer-events:none}
+.ienter{position:absolute;left:50%;top:calc(44% + min(13vw,110px));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:14px}
+#iGo{position:relative;background:var(--red);color:#fff;border:0;font:900 clamp(26px,3vw,38px)/1 Barlow;letter-spacing:.12em;padding:18px 46px 15px;animation:pop .4s}
+#iGo::after{content:"";position:absolute;inset:0;border:3px solid var(--red);animation:ring 1.4s ease-out infinite}
+#iGo:hover{background:#fff;color:#000}
+@keyframes ring{to{inset:-16px;opacity:0}}
+#iMute{background:none;border:0;color:var(--grey);font:700 13px Barlow;letter-spacing:.2em;text-decoration:underline;padding:10px;min-height:44px}
+#iMute:hover{color:#fff}
+.islash{position:absolute;inset:0;pointer-events:none}
+.islash b{position:absolute;top:-20%;bottom:-20%;left:-20%;width:150vw;transform:translateX(-130%) skewX(-18deg)}
+.islash b:nth-child(1){background:var(--red)}.islash b:nth-child(2){background:#fff}.islash b:nth-child(3){background:#000}
+#intro.leave .islash b{animation:sweep .95s cubic-bezier(.7,0,.25,1) forwards}
+#intro.leave .islash b:nth-child(2){animation-delay:.07s}#intro.leave .islash b:nth-child(3){animation-delay:.14s}
+@keyframes sweep{to{transform:translateX(130%) skewX(-18deg)}}
+</style>
+<div id="intro" role="dialog" aria-label="Loading">
+  <div class="istr" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <p class="ic tl">FHIRZO WEB</p><p class="ic tr" id="iStat">LOADING</p><p class="ic br">© @fhirzo</p>
+  <div class="ilogo" aria-hidden="true"><i></i><i class="r"></i></div>
+  <div class="inum" id="iNum" aria-hidden="true">000</div>
+  <div class="ienter" id="iEnter" hidden><button id="iGo">ENTER</button><button id="iMute">ENTER WITHOUT SOUND</button></div>
+  <div class="islash" aria-hidden="true"><b></b><b></b><b></b></div>
+</div>
+
+<style>
+.shell{display:grid;grid-template-columns:minmax(0,1fr) var(--rail)}
+main{border-right:20px solid #000;min-height:100vh}
+.tabs{display:flex;background:#000;height:80px;position:sticky;top:0;z-index:20}
+.tabs a{position:relative;flex:0 1 250px;display:grid;place-items:center;color:#fff;text-decoration:none;font:900 clamp(22px,2.6vw,46px)/1 Barlow;border-right:1px solid #333;overflow:hidden;transform:translateY(-100%);animation:drop .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*.09s + var(--start,0s))}
+.tabs a span{position:relative;z-index:1}
+.tabs a::before{content:"";position:absolute;inset:0;background:var(--red);transform:scaleY(0);transform-origin:bottom;transition:transform .35s cubic-bezier(.7,0,.2,1)}
+.tabs a:hover::before{transform:scaleY(1)}
+.tabs a.on{overflow:visible}
+.tabs a.on::before{transform:none}
+.tabs a.on::after{content:"";position:absolute;bottom:-16px;left:50%;margin-left:-11px;border:11px solid transparent;border-top:9px solid var(--red);border-bottom:0;height:0}
+.snd{margin-left:auto;display:flex;align-items:center;gap:8px;background:#000;color:#fff;border:0;border-left:1px solid #333;padding:0 20px;font:900 14px Barlow;letter-spacing:.08em;transition:background .2s}
+.snd:hover{background:var(--red)}.snd svg{width:22px;height:22px}.snd .w{transition:opacity .2s}.snd.off .w{opacity:0}.snd.off{color:var(--grey)}
+.tabs .burger{display:none;background:var(--red);color:#fff;border:0;padding:0 22px;font:900 20px Barlow}
+@keyframes drop{to{transform:none}}
+.wrap{padding:0 clamp(18px,3vw,56px)}
+.logo{display:flex;align-items:flex-end;gap:10px;padding:38px 0 34px;border-bottom:2px solid var(--grey)}
+.logo img{height:clamp(48px,7vw,86px);width:auto;clip-path:inset(0 100% 0 0);animation:wipe .8s cubic-bezier(.7,0,.2,1) forwards;animation-delay:calc(var(--start,0s) + .3s)}
+.logo b{font:900 clamp(22px,2.6vw,40px)/.9 Barlow;opacity:0;animation:pop .5s forwards;animation-delay:calc(var(--start,0s) + 1s)}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+<div class="shell">
+<main>
+  <nav class="tabs" aria-label="Sections">
+    <a href="index.html" style="--i:0"><span>HOME</span></a>
+    <a href="index.html#news" style="--i:1"><span>NEWS</span></a>
+    <a href="index.html#album" style="--i:2"><span>ALBUM</span></a>
+    <a href="anime.html" class="on" aria-current="page" style="--i:3"><span>ANIME</span></a>
+    <button class="snd" id="sndBtn" aria-pressed="true" aria-label="Toggle click sounds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>SOUND ON</span></button>
+    <button class="burger" id="burger" aria-label="Open menu">MENU</button>
+  </nav>
+  <div class="wrap">
+    <header class="logo"><a href="index.html" style="display:contents"><img src="logo.png" alt="フィルゾ" width="949" height="240"><b>WEB</b></a></header>
+  </div>
+<style>
+.marq{background:var(--red);color:#000;overflow:hidden;white-space:nowrap;padding:12px 0;margin-top:clamp(40px,5vw,70px);transform:rotate(-1.2deg) scale(1.03)}
+.marq div{display:inline-block;font:900 clamp(22px,2.4vw,36px)/1 Barlow;animation:mq 26s linear infinite}
+.marq span{-webkit-text-stroke:1.5px #000;color:transparent}
+@keyframes mq{to{transform:translateX(-50%)}}
+.sec{padding:clamp(48px,6vw,96px) 0 0}
+.shead{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;border-bottom:2px solid var(--grey);padding-bottom:16px;position:relative}
+.shead h2{font-size:clamp(48px,6vw,92px);letter-spacing:-.01em}
+.shead .script{font-size:clamp(40px,4vw,64px);position:relative;z-index:1;margin:0 0 .18em -.55em;transform:rotate(-8deg);white-space:nowrap}
+.shead .act{margin-left:auto;display:flex;gap:8px}
+.btn{background:#000;color:#fff;border:0;border-bottom:4px solid var(--red);padding:12px 18px 9px;font:900 16px/1 Barlow;letter-spacing:.04em;min-height:44px;transition:transform .2s,background .2s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{background:var(--red);transform:translateY(-3px)}
+.btn.red{background:var(--red)}.btn.red:hover{background:#000}
+.btn.ghost{background:#fff;color:#000;border:2px solid #000;border-bottom-width:4px}
+.empty{color:var(--grey);padding:28px 0;font-weight:500}
+.owner{display:none}body.isowner .owner{display:inline-flex}
+</style>
+
+<style>
+.ahead{padding-top:clamp(36px,5vw,64px)}
+.ahead .lead{max-width:62ch;margin:18px 0 0;font-weight:400;font-size:clamp(16px,1.3vw,19px)}
+.ahead .lead a{color:var(--red);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:clamp(28px,3vw,44px);border:3px solid #000}
+.stat{padding:18px 18px 14px;border-right:3px solid #000;position:relative;overflow:hidden;transition:background .25s,color .25s}
+.stat:last-child{border-right:0}
+.stat:hover{background:#000;color:#fff}
+.stat b{display:block;font:900 clamp(34px,3.6vw,60px)/1 Barlow;letter-spacing:-.02em}
+.stat span{font:900 13px Barlow;letter-spacing:.12em;color:var(--grey)}
+.stat:first-child b{color:var(--red)}
+.sbar{display:flex;height:16px;margin-top:16px;background:#eee;overflow:hidden}
+.sbar i{display:block;height:100%;transform-origin:left;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.rv.in .sbar i{transform:none}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 0 0;padding:0;list-style:none;font:700 14px Barlow}
+.legend li{display:flex;align-items:center;gap:7px}.legend li::before{content:"";width:12px;height:12px;background:var(--c)}
+.legend small{color:var(--grey);font-weight:500}
+@media(max-width:900px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat:nth-child(3){border-right:0}.stat:nth-child(-n+3){border-bottom:3px solid #000}}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{border-right:3px solid #000!important;border-bottom:3px solid #000}.stat:nth-child(2n){border-right:0!important}.stat:last-child{grid-column:1/-1;border-bottom:0;border-right:0!important}}
+</style>
+  <div class="wrap">
+    <section class="ahead" id="anime">
+      <div class="shead rv"><h2>ANIME</h2><span class="script" aria-hidden="true">My list</span>
+        <div class="act"><a class="btn red" id="malLink" href="https://myanimelist.net/profile/fhirzo">VIEW ON MAL ↗</a></div></div>
+      <p class="lead rv">What I'm watching right now, the shows I love most, and the scores I've given them. Synced automatically from my <a href="https://myanimelist.net/animelist/fhirzo">MyAnimeList</a>.</p>
+      <div class="rv" style="--d:.1s">
+        <div class="stats" id="stats">
+          <div class="stat"><b>–</b><span>WATCHING</span></div><div class="stat"><b>–</b><span>COMPLETED</span></div>
+          <div class="stat"><b>–</b><span>EPISODES</span></div><div class="stat"><b>–</b><span>DAYS</span></div><div class="stat"><b>–</b><span>MEAN SCORE</span></div>
+        </div>
+        <div class="sbar" id="sbar" aria-hidden="true"></div>
+        <ul class="legend" id="legend"></ul>
+      </div>
+    </section>
+
+<style>
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin:22px 0 0}
+.tools button{background:#fff;color:#000;border:2px solid #000;font:900 14px/1 Barlow;padding:10px 14px 8px;min-height:44px;letter-spacing:.05em;transition:transform .2s cubic-bezier(.3,1.8,.5,1),background .2s,color .2s}
+.tools button:hover{transform:translateY(-3px);background:var(--red);border-color:var(--red);color:#fff}
+.tools button.on{background:#000;color:#fff;box-shadow:0 4px 0 var(--red)}
+.watch{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:clamp(12px,1.4vw,20px);margin-top:24px}
+.wcard{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:12px;border:2px solid #000;background:#fff;text-decoration:none;color:#000;position:relative;transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s}
+.wcard:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--red)}
+.wcard .pos{aspect-ratio:3/4.25;overflow:hidden;background:#111}
+.wcard img,.fcard img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.wcard:hover img,.fcard:hover img{transform:scale(1.08)}
+.wcard h3{font:900 18px/1.15 Barlow;margin:2px 0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wcard .meta{font:500 13px/1.3 Barlow;color:var(--grey);margin:0 0 10px}
+.air{display:inline-block;background:var(--red);color:#fff;font:900 11px/1 Barlow;letter-spacing:.1em;padding:4px 6px 3px;margin-right:6px;vertical-align:1px}
+.prog{display:flex;justify-content:space-between;align-items:baseline;font:900 14px Barlow;margin-bottom:5px}
+.prog em{font-style:normal;font-size:22px;color:var(--red)}
+.prog small{color:var(--grey);font-weight:700}
+.bar{height:10px;background:#e8e8e8;overflow:hidden;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.7,.2,1) var(--dl,0s)}
+.bar.unk i{width:100%;background:repeating-linear-gradient(-45deg,var(--red) 0 8px,#ff8a8a 8px 16px);opacity:.5}
+.watch.in .bar i,.grid-in .bar i{transform:none}
+.score{position:absolute;top:-10px;right:-10px;background:#000;color:#fff;font:900 15px/1 Barlow;padding:8px 9px 6px;border-bottom:3px solid var(--red);transform:rotate(4deg);transition:transform .25s}
+.score.none{background:#fff;color:var(--grey);border:2px solid #000;border-bottom-width:3px}
+.wcard:hover .score{transform:rotate(-4deg) scale(1.1)}
+</style>
+    <section class="sec" id="watching">
+      <div class="shead rv"><h2>NOW WATCHING</h2><span class="script" aria-hidden="true">Currently</span></div>
+      <div class="tools" role="toolbar" aria-label="Sort currently watching">
+        <button data-s="recent" class="on" aria-pressed="true">RECENTLY UPDATED</button><button data-s="progress" aria-pressed="false">MOST PROGRESS</button><button data-s="title" aria-pressed="false">A – Z</button>
+      </div>
+      <div class="watch" id="watch"></div>
+      <p class="empty" id="watchEmpty">Loading my list…</p>
+      <p><button class="btn" id="watchMore" hidden>SHOW ALL</button></p>
+    </section>
+
+<style>
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(44%,190px),1fr));gap:clamp(12px,1.6vw,22px);margin-top:28px}
+.fcard{text-decoration:none;color:#000;display:block;position:relative;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.fcard:hover{transform:translateY(-6px) rotate(-1.2deg)}
+.fcard .pos{aspect-ratio:3/4.25;overflow:hidden;background:#111;border:3px solid #000;position:relative}
+.fcard .pos::after{content:"";position:absolute;inset:0;border:0 solid var(--red);transition:border-width .25s}
+.fcard:hover .pos::after{border-width:6px}
+.fcard h3{font:900 16px/1.2 Barlow;margin:10px 0 2px}
+.fcard p{margin:0;color:var(--grey);font:500 13px Barlow}
+.fcard .rank{position:absolute;left:-6px;top:-18px;z-index:2;font:900 clamp(44px,4vw,64px)/1 Barlow;color:#fff;-webkit-text-stroke:2.5px #000;paint-order:stroke;text-shadow:4px 4px 0 var(--red)}
+.fcard .score{top:auto;bottom:62px;right:-8px}
+.chars{display:flex;flex-wrap:wrap;gap:clamp(14px,2vw,28px);margin-top:30px}
+.char{text-decoration:none;color:#000;text-align:center;width:112px;transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
+.char:hover{transform:translateY(-6px) rotate(3deg)}
+.char span{display:block;width:104px;height:104px;margin:0 auto 8px;border-radius:50%;overflow:hidden;border:5px solid #000;box-shadow:0 0 0 0 var(--red);transition:box-shadow .3s}
+.char:hover span{box-shadow:0 0 0 5px var(--red)}
+.char img{width:100%;height:100%;object-fit:cover;object-position:top}
+.char b{font:900 14px/1.15 Barlow}
+.sub{font:900 clamp(22px,2vw,30px)/1 Barlow;margin:clamp(36px,4vw,56px) 0 0}
+.note{margin:40px 0 0;color:var(--grey);font-size:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.note b{color:#000}
+</style>
+    <section class="sec" id="favourites">
+      <div class="shead rv"><h2>FAVOURITES</h2><span class="script" aria-hidden="true">All-time</span></div>
+      <div class="fgrid" id="favs"></div>
+      <p class="empty" id="favEmpty">Loading favourites…</p>
+      <h3 class="sub rv" id="charHead" hidden>FAVOURITE CHARACTERS</h3>
+      <div class="chars" id="chars"></div>
+    </section>
+
+    <section class="sec" id="toprated">
+      <div class="shead rv"><h2>TOP RATED</h2><span class="script" aria-hidden="true">Best of</span></div>
+      <div class="fgrid" id="topRated"></div>
+      <p class="empty" id="topEmpty">Loading scores…</p>
+      <p class="note" id="note"></p>
+    </section>
+  </div>
+  <div style="height:clamp(60px,8vw,120px)"></div>
+</main>
+
+<style>
+.rail{position:sticky;top:0;height:100vh;overflow:hidden;background:#fff}
+.rail nav{position:absolute;left:clamp(24px,3vw,54px);top:62px;display:flex;flex-direction:column;gap:14px}
+.rail nav a{font:900 clamp(22px,1.7vw,32px)/1.1 Barlow;text-decoration:none;position:relative;width:max-content;transition:transform .25s,color .2s}
+.rail nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:5px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.rail nav a:hover{transform:translateX(6px);color:var(--red)}
+.rail nav a.on::after,.rail nav a:hover::after{transform:none}
+.rail .soc{position:absolute;left:clamp(24px,3vw,54px);top:330px}
+.soc h3{font-size:clamp(22px,1.7vw,30px);margin-bottom:12px}
+.soc div{display:flex;gap:14px}
+.soc a{display:grid;place-items:center;width:44px;height:44px;transition:transform .3s cubic-bezier(.3,1.8,.5,1),color .2s}
+.soc a:hover{transform:translateY(-4px) rotate(-8deg);color:var(--red)}
+.soc svg{width:40px;height:40px}
+.vmenu{position:absolute;right:0;top:0;writing-mode:vertical-rl;display:flex;align-items:flex-end;font:900 clamp(70px,5.6vw,108px)/.8 Barlow;letter-spacing:-.02em;margin:0;opacity:0;transform:translateY(-40px);animation:pop2 .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--start,0s) + .4s)}
+.vmenu .script{font-family:var(--script);font-weight:400;letter-spacing:0;font-size:clamp(48px,3.6vw,72px);margin-top:-.32em;margin-right:-.12em;transform:rotate(6deg);transform-origin:top center;clip-path:inset(0 -20% 100% -20%);animation:drawv 1.1s cubic-bezier(.6,0,.2,1) forwards;animation-delay:calc(var(--start,0s) + 1.1s)}
+@keyframes drawv{to{clip-path:inset(0 -20% -10% -20%)}}
+@keyframes pop2{to{opacity:1;transform:none}}
+.chara{position:absolute;right:-6%;bottom:-2%;height:66%;max-width:none;transform:translateX(110%);animation:slide 1s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--start,0s) + .6s)}
+.chara img{height:100%;width:auto;display:block;animation:float 6s ease-in-out infinite 2s}
+.chara.none{right:10px;bottom:16px;height:auto;width:calc(100% - 20px)}
+.stamp{border:6px solid #000;padding:18px;text-align:center;background:var(--red);transform:rotate(-4deg)}
+.stamp img{width:100%;filter:invert(0)}
+.stamp p{margin:8px 0 0;font:900 16px Barlow;letter-spacing:.2em}
+@keyframes slide{to{transform:none}}
+@keyframes float{50%{transform:translateY(-12px) rotate(-1deg)}}
+.rail .x{display:none}
+@media(max-width:1100px){
+ .shell{grid-template-columns:1fr}main{border-right:0}
+ .tabs .burger{display:block}
+ .rail{position:fixed;inset:0 0 0 auto;width:min(380px,88vw);z-index:60;transform:translateX(100%);transition:transform .45s cubic-bezier(.7,0,.2,1);border-left:14px solid #000}
+ .rail.open{transform:none;box-shadow:-30px 0 0 rgba(0,0,0,.4)}
+ .rail .x{display:grid;place-items:center;position:absolute;left:12px;top:12px;width:44px;height:44px;background:#000;color:#fff;border:0;font:900 22px Barlow;z-index:2}
+ .rail nav{top:80px}.rail .soc{top:300px}
+}
+@media(max-width:600px){.snd span{display:none}.snd{padding:0 12px}.tabs{height:60px}.tabs a{flex:1;font-size:clamp(14px,4.6vw,20px)}.tabs .burger{padding:0 14px;font-size:16px}.tabs a.on::after{bottom:-12px}}
+</style>
+<aside class="rail" id="rail" aria-label="Menu">
+  <button class="x" id="railX" aria-label="Close menu">×</button>
+  <p class="vmenu" aria-hidden="true">MENU<span class="script">Contents</span></p>
+  <nav><a href="index.html">HOME</a><a href="index.html#news">NEWS</a><a href="index.html#album">ALBUM</a><a href="anime.html" class="on" aria-current="page">ANIME</a></nav>
+  <div class="soc"><h3>SOCIALS</h3><div>
+    <a id="ig" href="https://www.instagram.com/fhirzo" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a>
+    <a id="xx" href="https://x.com/fhirzo" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 2.5h3.3l-7.2 8.2 8.4 11h-6.6l-5.2-6.8-5.9 6.8H1.3l7.7-8.8L1 2.5h6.8l4.7 6.2 5.3-6.2zm-1.2 17.3h1.8L6.6 4.3H4.6l12 15.5z"/></svg></a>
+  </div></div>
+  <div class="chara none" id="chara"><div class="stamp"><img src="logo.png" alt=""><p>FHIRZO WEB</p></div></div>
+</aside>
+</div>
+
+<style>
+footer{background:#000;color:#fff;overflow:hidden}
+.fmq{white-space:nowrap;border-bottom:1px solid #333;padding:22px 0}
+.fmq div{display:inline-block;font:900 clamp(48px,7vw,120px)/1 Barlow;animation:mq 40s linear infinite reverse}
+.fmq span{color:transparent;-webkit-text-stroke:2px var(--red)}
+.fin{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.fin img{height:52px;filter:invert(1)}
+.fin nav{display:flex;gap:26px;flex-wrap:wrap;justify-content:center}
+.fin nav a{font:900 20px Barlow;text-decoration:none;transition:color .2s}
+.fin nav a:hover{color:var(--red)}
+.fin .soc a{color:#fff}
+.copy{border-top:1px solid #333;padding:18px max(5vw,16px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--grey);font-size:14px}
+.copy b{color:#fff;font-weight:900}
+.copy button{background:none;border:1px solid #444;color:var(--grey);font:700 12px Barlow;padding:6px 10px;letter-spacing:.1em}
+.copy button:hover{border-color:var(--red);color:var(--red)}
+.copy a.adm{border:1px solid #444;color:var(--grey);font:700 12px Barlow;padding:6px 10px;letter-spacing:.1em;text-decoration:none}.copy a.adm:hover{border-color:var(--red);color:var(--red)}
+#top{position:fixed;right:calc(var(--rail) + 34px);bottom:24px;width:52px;height:52px;background:var(--red);color:#fff;border:0;font:900 22px Barlow;z-index:30;opacity:0;pointer-events:none;transform:translateY(20px);transition:.3s}
+#top.show{opacity:1;pointer-events:auto;transform:none}#top:hover{background:#000}
+@media(max-width:1100px){#top{right:18px}}
+@media(max-width:700px){.fin{grid-template-columns:1fr;justify-items:center;text-align:center}}
+</style>
+<footer>
+  <div class="fmq" aria-hidden="true"><div id="fmq"></div></div>
+  <div class="fin">
+    <img src="logo.png" alt="フィルゾ">
+    <nav aria-label="Footer"><a href="index.html">HOME</a><a href="index.html#news">NEWS</a><a href="index.html#album">ALBUM</a><a href="anime.html">ANIME</a></nav>
+    <div class="soc"><div>
+      <a id="ig2" href="https://www.instagram.com/fhirzo" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a>
+      <a id="xx2" href="https://x.com/fhirzo" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 2.5h3.3l-7.2 8.2 8.4 11h-6.6l-5.2-6.8-5.9 6.8H1.3l7.7-8.8L1 2.5h6.8l4.7 6.2 5.3-6.2zm-1.2 17.3h1.8L6.6 4.3H4.6l12 15.5z"/></svg></a>
+    </div></div>
+  </div>
+  <div class="copy"><span>© <span id="yr">2026</span> <b>@fhirzo</b>. All rights reserved.</span><a class="adm" href="index.html#admin">ADMIN</a></div>
+</footer>
+<button id="top" aria-label="Back to top">↑</button>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmt=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?m[1]+'.'+m[2]+'.'+m[3]:''};
+const safeUrl=u=>/^https:\/\//.test(u||'')?u:null;
+$('#yr').textContent=new Date().getFullYear();
+const mq='FHIRZO WEB　<span>フィルゾ</span>　MUSIC　<span>ANIME</span>　CODING　<span>CULTURE</span>　JAPAN　<span>AVIATION</span>　';
+if($('#mq'))$('#mq').innerHTML=mq.repeat(4);$('#fmq').innerHTML=('FHIRZO <span>WEB</span>　フィルゾ　').repeat(6);
+
+/* ---------- sound: synthesized rock-band clicks (guitar plucks, power chords, drums) ---------- */
+const snd={on:true,ctx:null,ks:{}};
+try{snd.on=localStorage.getItem('fz-snd')!=='0'}catch(e){}
+function ac(){
+  if(!snd.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
+    try{snd.ctx=new C()}catch(e){return null}
+    const c=snd.ctx;snd.out=c.createGain();snd.out.gain.value=.4;snd.out.connect(c.destination);
+    snd.dist=c.createWaveShaper();const n=2048,cu=new Float32Array(n),k=60;
+    for(let i=0;i<n;i++){const x=i*2/n-1;cu[i]=(1+k)*x/(1+k*Math.abs(x))}
+    snd.dist.curve=cu;snd.dist.oversample='4x';
+    const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2800;const dg=c.createGain();dg.gain.value=.32;
+    snd.dist.connect(lp).connect(dg).connect(snd.out);
+    const nb=c.createBuffer(1,c.sampleRate*.3,c.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;snd.nb=nb}
+  if(snd.ctx.state==='suspended')snd.ctx.resume().catch(()=>{});
+  return snd.ctx}
+function ksBuf(f){const c=snd.ctx,key=Math.round(f*10);if(snd.ks[key])return snd.ks[key];
+  const sr=c.sampleRate,len=Math.floor(sr*1.6),b=c.createBuffer(1,len,sr),d=b.getChannelData(0),N=Math.max(2,Math.round(sr/f));
+  for(let i=0;i<N;i++)d[i]=Math.random()*2-1;d[N]=d[0];
+  for(let i=N+1;i<len;i++)d[i]=.4985*(d[i-N]+d[i-N-1]);
+  return snd.ks[key]=b}
+function pluck(f,{t=0,g=.5,dur=.7,dist=true}={}){const c=ac();if(!c)return;const now=c.currentTime+t;
+  const s=c.createBufferSource();s.buffer=ksBuf(f);const v=c.createGain();v.gain.setValueAtTime(g,now);v.gain.exponentialRampToValueAtTime(.001,now+dur);
+  s.connect(v).connect(dist?snd.dist:snd.out);s.start(now);s.stop(now+dur+.05)}
+const NOTES=[329.63,392,440,493.88,587.33,659.25,783.99];
+const pick=i=>pluck(NOTES[i??Math.floor(Math.random()*NOTES.length)],{g:.9,dur:.55});
+function strum(){const r=[82.41,110,98,73.42][Math.floor(Math.random()*4)];[r,r*1.4983,r*2].forEach((f,i)=>pluck(f,{t:i*.016,g:1,dur:1.5}))}
+function noise(t,hpF,g,dur){const c=snd.ctx,n=c.createBufferSource();n.buffer=snd.nb;const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=hpF;
+  const v=c.createGain();v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.001,t+dur);n.connect(hp).connect(v).connect(snd.out);n.start(t);n.stop(t+dur+.02)}
+function tone(t,type,f1,f2,g,dur){const c=snd.ctx,o=c.createOscillator();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur*.6);
+  const v=c.createGain();v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(v).connect(snd.out);o.start(t);o.stop(t+dur+.02)}
+function snare(){const c=ac();if(!c)return;const t=c.currentTime;noise(t,1500,.7,.17);tone(t,'triangle',210,120,.6,.1)}
+function kick(d=0){const c=ac();if(!c)return;tone(c.currentTime+d,'sine',150,42,1.2,.38)}
+function hat(){const c=ac();if(!c)return;noise(c.currentTime,7500,.35,.05)}
+document.addEventListener('click',e=>{
+  if(!snd.on)return;const el=e.target.closest('a,button,.tags li,.nbox,.avatar,select,input[type=file]');
+  if(!el||el.closest('#intro')||el.id==='sndBtn')return;
+  if(el.closest('.tabs a,.rail nav a,.fin nav a,#top'))snare();
+  else if(el.matches('.tags li'))pick((+el.style.getPropertyValue('--i')||0)%NOTES.length);
+  else if(el.matches('.nbox,.ph-card,[data-open],[type=submit],.btn.red,#iGo'))strum();
+  else if(el.matches('.avatar')){kick();setTimeout(snare,190)}
+  else if(el.closest('.cats')){hat();pick()}
+  else pick();
+},true);
+const sndB=$('#sndBtn');
+const paintSnd=()=>{sndB.setAttribute('aria-pressed',String(snd.on));sndB.querySelector('span').textContent=snd.on?'SOUND ON':'SOUND OFF';sndB.classList.toggle('off',!snd.on)};
+const setSnd=v=>{snd.on=v;try{localStorage.setItem('fz-snd',v?'1':'0')}catch(e){}paintSnd()};
+sndB.onclick=()=>{setSnd(!snd.on);if(snd.on)strum()};paintSnd();
+
+/* ---------- reveal + nav ---------- */
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.12});
+const watchRv=()=>$$('.rv:not(.in),.watch:not(.in),.fgrid:not(.in)').forEach(el=>ro.observe(el));
+addEventListener('scroll',()=>$('#top').classList.toggle('show',scrollY>600),{passive:true});
+$('#top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const rail=$('#rail');$('#burger').onclick=()=>rail.classList.add('open');$('#railX').onclick=()=>rail.classList.remove('open');
+addEventListener('keydown',e=>{if(e.key==='Escape')rail.classList.remove('open')});
+let started=false;const go=()=>{started=true;document.body.classList.add('go');watchRv()};
+/* ---------- intro ---------- */
+{
+const intro=$('#intro');let seen=null;try{seen=sessionStorage.getItem('fz-intro')}catch(e){}
+if(seen||matchMedia('(prefers-reduced-motion:reduce)').matches){intro.remove();go()}
+else{
+  document.documentElement.style.overflow='hidden';
+  let target=12,shown=0,band=0,done=false;const t0=performance.now();
+  const bump=v=>{target=Math.max(target,v)};
+  if(document.fonts)document.fonts.ready.then(()=>bump(70));
+  const li=new Image();li.onload=li.onerror=()=>bump(85);li.src='logo.png';
+  if(document.readyState==='complete')bump(100);else addEventListener('load',()=>bump(100));
+  setTimeout(()=>bump(100),4500);
+  const strs=$('.istr'),num=$('#iNum');
+  const ready=()=>{strs.classList.add('red');$('.ilogo').classList.add('slam');$('#iStat').textContent='READY';$('#iEnter').hidden=false;
+    try{$('#iGo').focus({preventScroll:true})}catch(e){}};
+  const tick=now=>{const goal=Math.min(target,(now-t0)/2200*100,100);shown=Math.min(goal,shown+Math.max(.35,(goal-shown)*.07));
+    const v=Math.floor(shown);num.textContent=String(v).padStart(3,'0');intro.style.setProperty('--p',shown+'%');
+    if(Math.floor(v/20)!==band){band=Math.floor(v/20);strs.classList.remove('hit');void strs.offsetWidth;strs.classList.add('hit')}
+    if(v>=100&&!done){done=true;ready();return}requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
+  const leave=withSound=>{try{sessionStorage.setItem('fz-intro','1')}catch(e){}
+    setSnd(withSound);if(withSound){strum();kick();kick(.36)}
+    intro.classList.add('leave');setTimeout(()=>intro.classList.add('clear'),520);
+    setTimeout(()=>{document.documentElement.style.overflow='';go()},560);setTimeout(()=>intro.remove(),1400)};
+  $('#iGo').onclick=()=>leave(true);$('#iMute').onclick=()=>leave(false);
+}
+}
+
+
+/* ---------- rail character + socials from the site settings (read only) ---------- */
+(async()=>{try{
+  const C=window.FZ_CONFIG||{};if(!C.SUPABASE_URL||!C.SUPABASE_KEY||!window.supabase)return;
+  const sb=window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_KEY);
+  const r=await sb.from('site').select('data').eq('id',1).maybeSingle();const cfg=(r.data&&r.data.data)||{};
+  const pub=p=>sb.storage.from('media').getPublicUrl(p).data.publicUrl;
+  if(cfg.chara){const ch=$('#chara');ch.className='chara';ch.innerHTML=`<img src="${esc(pub(cfg.chara))}" alt="">`}
+  const ig=safeUrl(cfg.ig),x=safeUrl(cfg.x);if(ig){$('#ig').href=ig;$('#ig2').href=ig}if(x){$('#xx').href=x;$('#xx2').href=x}
+}catch(e){}})();
+
+/* ---------- MyAnimeList data (data/anime.json, kept fresh by a GitHub Action) ---------- */
+const SOURCES=['https://raw.githubusercontent.com/fhirzo/fhirzo-web/main/data/anime.json','data/anime.json'];
+const malUrl=u=>/^https:\/\/(myanimelist\.net|cdn\.myanimelist\.net)\//.test(u||'')?u:'https://myanimelist.net/profile/fhirzo';
+const imgUrl=u=>/^https:\/\/(cdn\.myanimelist\.net|myanimelist\.cdn-dena\.com)\//.test(u||'')?u:'';
+const num=v=>{const n=Number(v);return Number.isFinite(n)?n:0};
+const nf=new Intl.NumberFormat('en');
+const ago=iso=>{const t=Date.parse(iso);if(!t)return '';const s=(Date.now()-t)/1000;
+  if(s<90)return 'just now';if(s<3600)return Math.round(s/60)+' min ago';if(s<86400)return Math.round(s/3600)+' h ago';return Math.round(s/86400)+' days ago'};
+const scoreChip=s=>num(s)>0?`<span class="score" title="My score">★ ${num(s)}</span>`:`<span class="score none" title="Not scored yet">–</span>`;
+const poster=(a,alt)=>{const u=imgUrl(a.img);return u?`<img src="${esc(u)}" alt="${esc(alt||'')}" loading="lazy" referrerpolicy="no-referrer">`:''};
+let D=null,sortBy='recent',allW=false;
+
+function renderStats(){
+  const s=D.stats||{},el=$$('#stats .stat b');
+  const vals=[nf.format(num(s.watching)),nf.format(num(s.completed)),nf.format(num(s.episodes)),s.days!=null?num(s.days).toFixed(1):'–',num(s.mean)?num(s.mean).toFixed(2):'–'];
+  el.forEach((b,i)=>b.textContent=vals[i]);
+  const parts=[['Watching',s.watching,'#ff3131'],['Completed',s.completed,'#000'],['On hold',s.on_hold,'#838484'],['Dropped',s.dropped,'#5a1414'],['Plan to watch',s.plan,'#c9c9c9']];
+  const tot=parts.reduce((a,p)=>a+num(p[1]),0)||1;
+  $('#sbar').innerHTML=parts.map((p,i)=>`<i style="width:${num(p[1])/tot*100}%;background:${p[2]};transition-delay:${i*.12}s"></i>`).join('');
+  $('#legend').innerHTML=parts.map(p=>`<li style="--c:${p[2]}">${p[0]} <small>${nf.format(num(p[1]))}</small></li>`).join('');
+}
+function renderWatch(){
+  const w=[...(D.watching||[])];
+  if(sortBy==='recent')w.sort((a,b)=>num(b.updated)-num(a.updated));
+  else if(sortBy==='progress')w.sort((a,b)=>(num(b.watched)/(num(b.total)||num(b.watched)+12))-(num(a.watched)/(num(a.total)||num(a.watched)+12)));
+  else w.sort((a,b)=>String(a.title).localeCompare(String(b.title)));
+  const list=allW?w:w.slice(0,9);
+  $('#watch').innerHTML=list.map((a,i)=>{const t=num(a.total),wd=num(a.watched),pct=t?Math.min(100,wd/t*100):0;
+    return `<a class="wcard" href="${esc(malUrl(a.url))}" target="_blank" rel="noopener">
+      <div class="pos">${poster(a,a.title)}</div>
+      <div><h3>${esc(a.title)}</h3>
+        <p class="meta">${a.airing?'<span class="air">AIRING</span>':''}${esc([a.type,a.season].filter(Boolean).join(' · '))}</p>
+        <div class="prog"><span>EP <em>${wd}</em> / ${t||'?'}</span><small>${t?Math.round(pct)+'%':'ongoing'}</small></div>
+        <div class="bar${t?'':' unk'}" role="progressbar" aria-label="Episodes watched" aria-valuemin="0" aria-valuemax="${t||wd}" aria-valuenow="${wd}"><i style="--w:${t?pct:100}%;--dl:${(i%9)*.06}s"></i></div>
+      </div>${scoreChip(a.score)}</a>`}).join('');
+  $('#watchEmpty').hidden=w.length>0;if(!w.length)$('#watchEmpty').textContent='Not watching anything right now.';
+  $('#watchMore').hidden=w.length<=9;$('#watchMore').textContent=allW?'SHOW LESS':'SHOW ALL '+w.length;
+}
+const fcards=(arr,ranked)=>arr.map((a,i)=>`<a class="fcard" href="${esc(malUrl(a.url))}" target="_blank" rel="noopener">${ranked?`<span class="rank">${String(i+1).padStart(2,'0')}</span>`:''}
+  <div class="pos">${poster(a,a.title)}</div>${scoreChip(a.score)}<h3>${esc(a.title)}</h3><p>${esc([a.type,a.year].filter(Boolean).join(' · '))}</p></a>`).join('');
+function renderFavs(){
+  const f=D.favorites||[];$('#favs').innerHTML=fcards(f,true);
+  $('#favEmpty').hidden=f.length>0;if(!f.length)$('#favEmpty').textContent='No favourites yet.';
+  const c=D.characters||[];$('#charHead').hidden=!c.length;
+  $('#chars').innerHTML=c.map(ch=>{const u=imgUrl(ch.img);return `<a class="char" href="${esc(malUrl(ch.url))}" target="_blank" rel="noopener"><span>${u?`<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}</span><b>${esc(String(ch.name||'').includes(', ')?String(ch.name).split(', ').reverse().join(' '):ch.name)}</b></a>`}).join('');
+  const t=D.top||[];$('#topRated').innerHTML=fcards(t,false);
+  $('#topEmpty').hidden=t.length>0;if(!t.length)$('#topEmpty').textContent='No scored shows yet.';
+  $('#note').innerHTML=`<span>Synced from <b>MyAnimeList</b></span>${D.updated_at?`<span>· last change ${esc(ago(D.updated_at))}</span>`:''}${D.checked_at?`<span>· checked ${esc(ago(D.checked_at))}</span>`:''}`;
+}
+$$('.tools button').forEach(b=>b.addEventListener('click',()=>{sortBy=b.dataset.s;$$('.tools button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',String(x===b))});
+  renderWatch();$('#watch').classList.add('in')}));
+$('#watchMore').onclick=()=>{allW=!allW;renderWatch();$('#watch').classList.add('in')};
+
+(async()=>{
+  for(const u of SOURCES){try{const r=await fetch(u+(u.startsWith('http')?'?t='+Date.now():''),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&typeof j==='object'){D=j;break}}}catch(e){}}
+  if(!D){['#watchEmpty','#favEmpty','#topEmpty'].forEach(s=>$(s).textContent='My anime list hasn’t synced yet — check back soon.');return}
+  renderStats();renderWatch();renderFavs();if(started)watchRv();
+})();
+}
+</script>
+</body>
+</html>

@@ -107,6 +107,7 @@ main{border-right:20px solid #000;min-height:100vh}
     <a href="#home" class="on" style="--i:0"><span>HOME</span></a>
     <a href="#news" style="--i:1"><span>NEWS</span></a>
     <a href="#album" style="--i:2"><span>ALBUM</span></a>
+    <a href="anime.html" style="--i:3"><span>ANIME</span></a>
     <button class="snd" id="sndBtn" aria-pressed="true" aria-label="Toggle click sounds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>SOUND ON</span></button>
     <button class="burger" id="burger" aria-label="Open menu">MENU</button>
   </nav>
@@ -270,12 +271,12 @@ main{border-right:20px solid #000;min-height:100vh}
  .rail .x{display:grid;place-items:center;position:absolute;left:12px;top:12px;width:44px;height:44px;background:#000;color:#fff;border:0;font:900 22px Barlow;z-index:2}
  .rail nav{top:80px}.rail .soc{top:300px}
 }
-@media(max-width:600px){.snd span{display:none}.snd{padding:0 12px}.tabs{height:60px}.tabs a{flex:1}.tabs .burger{padding:0 14px;font-size:16px}.tabs a.on::after{bottom:-12px}}
+@media(max-width:600px){.snd span{display:none}.snd{padding:0 12px}.tabs{height:60px}.tabs a{flex:1;font-size:clamp(14px,4.6vw,20px)}.tabs .burger{padding:0 14px;font-size:16px}.tabs a.on::after{bottom:-12px}}
 </style>
 <aside class="rail" id="rail" aria-label="Menu">
   <button class="x" id="railX" aria-label="Close menu">×</button>
   <p class="vmenu" aria-hidden="true">MENU<span class="script">Contents</span></p>
-  <nav><a href="#home" class="on">HOME</a><a href="#news">NEWS</a><a href="#album">ALBUM</a></nav>
+  <nav><a href="#home" class="on">HOME</a><a href="#news">NEWS</a><a href="#album">ALBUM</a><a href="anime.html">ANIME</a></nav>
   <div class="soc"><h3>SOCIALS</h3><div>
     <a id="ig" href="https://www.instagram.com/fhirzo" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a>
     <a id="xx" href="https://x.com/fhirzo" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 2.5h3.3l-7.2 8.2 8.4 11h-6.6l-5.2-6.8-5.9 6.8H1.3l7.7-8.8L1 2.5h6.8l4.7 6.2 5.3-6.2zm-1.2 17.3h1.8L6.6 4.3H4.6l12 15.5z"/></svg></a>
@@ -308,7 +309,7 @@ footer{background:#000;color:#fff;overflow:hidden}
   <div class="fmq" aria-hidden="true"><div id="fmq"></div></div>
   <div class="fin">
     <img src="logo.png" alt="フィルゾ">
-    <nav aria-label="Footer"><a href="#home">HOME</a><a href="#news">NEWS</a><a href="#album">ALBUM</a></nav>
+    <nav aria-label="Footer"><a href="#home">HOME</a><a href="#news">NEWS</a><a href="#album">ALBUM</a><a href="anime.html">ANIME</a></nav>
     <div class="soc"><div>
       <a id="ig2" href="https://www.instagram.com/fhirzo" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a>
       <a id="xx2" href="https://x.com/fhirzo" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 2.5h3.3l-7.2 8.2 8.4 11h-6.6l-5.2-6.8-5.9 6.8H1.3l7.7-8.8L1 2.5h6.8l4.7 6.2 5.3-6.2zm-1.2 17.3h1.8L6.6 4.3H4.6l12 15.5z"/></svg></a>
@@ -403,6 +404,7 @@ footer{background:#000;color:#fff;overflow:hidden}
   </div>
 </div>
 
+<script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 {
@@ -413,7 +415,7 @@ const fmt=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?m[1]+'.'+
 const safeUrl=u=>/^https:\/\//.test(u||'')?u:null;
 $('#yr').textContent=new Date().getFullYear();
 const mq='FHIRZO WEB　<span>フィルゾ</span>　MUSIC　<span>ANIME</span>　CODING　<span>CULTURE</span>　JAPAN　<span>AVIATION</span>　';
-$('#mq').innerHTML=mq.repeat(4);$('#fmq').innerHTML=('FHIRZO <span>WEB</span>　フィルゾ　').repeat(6);
+if($('#mq'))$('#mq').innerHTML=mq.repeat(4);$('#fmq').innerHTML=('FHIRZO <span>WEB</span>　フィルゾ　').repeat(6);
 
 /* ---------- sound: synthesized rock-band clicks (guitar plucks, power chords, drums) ---------- */
 const snd={on:true,ctx:null,ks:{}};
@@ -509,9 +511,8 @@ else{
 }
 
 /* ---------- Supabase settings: fill these three in ---------- */
-const SUPABASE_URL='https://jsftpnqdlvmwduibmcci.supabase.co';   // Project URL, e.g. https://abcdefgh.supabase.co
-const SUPABASE_KEY='sb_publishable_6430bun6nSuttliOXwl8zA_vhQ9v5Ay';   // the "anon public" (or "publishable") key
-const OWNER_EMAIL='mrfoniec@gmail.com';    // the email you log in with
+const FZC=window.FZ_CONFIG||{};   // your keys live in config.js
+const SUPABASE_URL=FZC.SUPABASE_URL||'',SUPABASE_KEY=FZC.SUPABASE_KEY||'',OWNER_EMAIL=FZC.OWNER_EMAIL||'';
 
 /* ---------- state ---------- */
 let sb=null,owner=false,news=[],photos=[],cats=[],cfg={},allNews=false,allPh=false,lbI=0,curCat='all';
