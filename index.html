@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>フィルゾ WEB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700;900&family=Mr+Dafoe&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loud, playful band-poster energy; a student's personal fan site.
+   IDEA: an anime band's official site — tabbed header, side MENU rail, stamped tags.
+   PICTURE: the profile spread (avatar, name block, tags) + the character on the rail.
+   COLOUR and TYPE: white field, black slabs, #ff3131 accent, #838484 quiet grey; Barlow 900 + a signature script.
+   LAYOUT: main column with black tab bar, sticky right rail with vertical MENU, black footer. */
+@font-face{font-family:'Mistrully';src:url(fonts/Mistrully.ttf) format('truetype');font-display:swap}
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+:root{--red:#ff3131;--ink:#000;--bg:#fff;--grey:#838484;--script:'Mistrully','Mr Dafoe',cursive;--rail:min(380px,26vw)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.b9{font-family:Barlow,sans-serif;font-weight:900;line-height:1.05;margin:0}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+button,input,select,textarea{color:#000}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.script{font-family:var(--script);color:var(--red);font-weight:400;line-height:1}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+body:not(.go) .shell,body:not(.go) .shell *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+#intro{position:fixed;inset:0;z-index:100;background:#000;color:#fff;overflow:hidden;transition:background 0s .5s}
+#intro.clear{background:transparent}
+#intro.clear>:not(.islash){visibility:hidden}
+.istr{position:absolute;inset:26% 0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.istr i{height:2px;background:#2a2a2a;transition:background .3s}
+.istr.hit i{animation:vib .45s ease-out}
+.istr.hit i:nth-child(2n){animation-delay:.04s}
+.istr.red i{background:var(--red)}
+@keyframes vib{20%{transform:translateY(3px) scaleY(2)}45%{transform:translateY(-2px)}70%{transform:translateY(1px)}}
+.ic{position:absolute;margin:0;font:900 14px/1 Barlow;letter-spacing:.25em}
+.ic.tl{top:26px;left:28px}.ic.tr{top:26px;right:28px;color:var(--red)}.ic.br{bottom:26px;right:28px;color:var(--grey)}
+.ilogo{position:absolute;left:50%;top:44%;width:min(70vw,580px);aspect-ratio:949/240;transform:translate(-50%,-50%)}
+.ilogo i{position:absolute;inset:0;background:#fff;-webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat;clip-path:inset(0 calc(100% - var(--p,0%)) 0 0)}
+.ilogo i.r{background:var(--red);opacity:0}
+.ilogo.slam{animation:slamk .5s cubic-bezier(.2,1.6,.4,1)}
+.ilogo.slam i.r{animation:glitch .9s steps(2) 2}
+@keyframes wipe{to{clip-path:inset(0 0 0 0)}}
+@keyframes slamk{0%{transform:translate(-50%,-50%) scale(1.35)}60%{transform:translate(-50%,-50%) scale(.96) rotate(-1deg)}100%{transform:translate(-50%,-50%)}}
+@keyframes glitch{0%{opacity:.9;transform:translate(-8px,4px)}25%{opacity:.9;transform:translate(6px,-3px)}50%{opacity:0}75%{opacity:.8;transform:translate(-3px,-5px)}100%{opacity:0}}
+.inum{position:absolute;left:18px;bottom:-.14em;font:900 clamp(110px,22vw,340px)/1 Barlow;color:transparent;-webkit-text-stroke:2px var(--red);letter-spacing:-.03em;pointer-events:none}
+.ienter{position:absolute;left:50%;top:calc(44% + min(13vw,110px));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:14px}
+#iGo{position:relative;background:var(--red);color:#fff;border:0;font:900 clamp(26px,3vw,38px)/1 Barlow;letter-spacing:.12em;padding:18px 46px 15px;animation:pop .4s}
+#iGo::after{content:"";position:absolute;inset:0;border:3px solid var(--red);animation:ring 1.4s ease-out infinite}
+#iGo:hover{background:#fff;color:#000}
+@keyframes ring{to{inset:-16px;opacity:0}}
+#iMute{background:none;border:0;color:var(--grey);font:700 13px Barlow;letter-spacing:.2em;text-decoration:underline;padding:10px;min-height:44px}
+#iMute:hover{color:#fff}
+.islash{position:absolute;inset:0;pointer-events:none}
+.islash b{position:absolute;top:-20%;bottom:-20%;left:-20%;width:150vw;transform:translateX(-130%) skewX(-18deg)}
+.islash b:nth-child(1){background:var(--red)}.islash b:nth-child(2){background:#fff}.islash b:nth-child(3){background:#000}
+#intro.leave .islash b{animation:sweep .95s cubic-bezier(.7,0,.25,1) forwards}
+#intro.leave .islash b:nth-child(2){animation-delay:.07s}#intro.leave .islash b:nth-child(3){animation-delay:.14s}
+@keyframes sweep{to{transform:translateX(130%) skewX(-18deg)}}
+</style>
+<div id="intro" role="dialog" aria-label="Loading">
+  <div class="istr" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <p class="ic tl">FHIRZO WEB</p><p class="ic tr" id="iStat">LOADING</p><p class="ic br">© @fhirzo</p>
+  <div class="ilogo" aria-hidden="true"><i></i><i class="r"></i></div>
+  <div class="inum" id="iNum" aria-hidden="true">000</div>
+  <div class="ienter" id="iEnter" hidden><button id="iGo">ENTER</button><button id="iMute">ENTER WITHOUT SOUND</button></div>
+  <div class="islash" aria-hidden="true"><b></b><b></b><b></b></div>
+</div>
+
+<style>
+.shell{display:grid;grid-template-columns:minmax(0,1fr) var(--rail)}
+main{border-right:20px solid #000;min-height:100vh}
+.tabs{display:flex;background:#000;height:80px;position:sticky;top:0;z-index:20}
+.tabs a{position:relative;flex:0 1 250px;display:grid;place-items:center;color:#fff;text-decoration:none;font:900 clamp(22px,2.6vw,46px)/1 Barlow;border-right:1px solid #333;overflow:hidden;transform:translateY(-100%);animation:drop .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*.09s + var(--start,0s))}
+.tabs a span{position:relative;z-index:1}
+.tabs a::before{content:"";position:absolute;inset:0;background:var(--red);transform:scaleY(0);transform-origin:bottom;transition:transform .35s cubic-bezier(.7,0,.2,1)}
+.tabs a:hover::before{transform:scaleY(1)}
+.tabs a.on{overflow:visible}
+.tabs a.on::before{transform:none}
+.tabs a.on::after{content:"";position:absolute;bottom:-16px;left:50%;margin-left:-11px;border:11px solid transparent;border-top:9px solid var(--red);border-bottom:0;height:0}
+.snd{margin-left:auto;display:flex;align-items:center;gap:8px;background:#000;color:#fff;border:0;border-left:1px solid #333;padding:0 20px;font:900 14px Barlow;letter-spacing:.08em;transition:background .2s}
+.snd:hover{background:var(--red)}.snd svg{width:22px;height:22px}.snd .w{transition:opacity .2s}.snd.off .w{opacity:0}.snd.off{color:var(--grey)}
+.tabs .burger{display:none;background:var(--red);color:#fff;border:0;padding:0 22px;font:900 20px Barlow}
+@keyframes drop{to{transform:none}}
+.wrap{padding:0 clamp(18px,3vw,56px)}
+.logo{display:flex;align-items:flex-end;gap:10px;padding:38px 0 34px;border-bottom:2px solid var(--grey)}
+.logo img{height:clamp(48px,7vw,86px);width:auto;clip-path:inset(0 100% 0 0);animation:wipe .8s cubic-bezier(.7,0,.2,1) forwards;animation-delay:calc(var(--start,0s) + .3s)}
+.logo b{font:900 clamp(22px,2.6vw,40px)/.9 Barlow;opacity:0;animation:pop .5s forwards;animation-delay:calc(var(--start,0s) + 1s)}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+<div class="shell">
+<main>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#home" class="on" style="--i:0"><span>HOME</span></a>
+    <a href="#news" style="--i:1"><span>NEWS</span></a>
+    <a href="#album" style="--i:2"><span>ALBUM</span></a>
+    <button class="snd" id="sndBtn" aria-pressed="true" aria-label="Toggle click sounds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>SOUND ON</span></button>
+    <button class="burger" id="burger" aria-label="Open menu">MENU</button>
+  </nav>
+  <div class="wrap">
+    <header class="logo" id="home"><img src="logo.png" alt="フィルゾ" width="949" height="240"><b>WEB</b></header>
+
+<style>
+.profile{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.15fr) minmax(0,1.2fr);gap:clamp(20px,3vw,56px);align-items:center;padding:clamp(36px,5vw,72px) 0;border-bottom:2px solid var(--grey)}
+.avatar{aspect-ratio:1;border:10px solid #000;border-radius:50%;overflow:hidden;position:relative;background:#fff radial-gradient(#000 1.3px,transparent 1.6px) 0 0/9px 9px;display:grid;place-items:center;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.avatar:hover{transform:rotate(-6deg) scale(1.03)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar .ph{background:#fff;padding:14px 18px;border:4px solid #000;width:62%}
+.avatar .ph img{height:auto}
+.lbl{font:900 clamp(22px,2vw,32px)/1 Barlow;margin:0 0 6px}
+.name{position:relative;padding-left:34px}
+.name .script{position:absolute;left:-10px;top:30px;writing-mode:vertical-rl;font-size:46px}
+.nbox{display:inline-block;background:#000;color:#fff;border-bottom:5px solid var(--red);padding:18px clamp(28px,4vw,74px) 14px;text-align:center;transition:transform .3s,box-shadow .3s}
+.nbox:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--red)}
+.nbox h1{font-size:clamp(34px,3.6vw,54px)}
+.nbox small{display:block;color:var(--grey);font-size:19px;letter-spacing:.12em}
+.tags{display:flex;flex-wrap:wrap;gap:8px 10px;margin:0 0 26px;padding:0;list-style:none}
+.tags li{background:#000;color:#fff;font:900 clamp(17px,1.6vw,27px)/1 Barlow;padding:10px 12px 8px;border-bottom:4px solid var(--red);transition:transform .25s cubic-bezier(.3,1.8,.5,1),background .2s;opacity:0;animation:pop .45s forwards;animation-delay:calc(var(--start,0s) + 1.1s + var(--i)*.06s)}
+.tags li:hover{transform:translateY(-5px) rotate(-2deg);background:var(--red);border-color:#000}
+.welcome .script{font-size:clamp(40px,3.9vw,66px);white-space:nowrap;text-align:right;margin:0 0 .3em;clip-path:inset(-20% 100% -20% 0);transition:clip-path 1.4s cubic-bezier(.6,0,.2,1) .3s}
+.welcome.in .script{clip-path:inset(-20% -5% -20% 0)}
+.welcome p{margin:0 0 1.2em;text-align:justify;font-weight:400;font-size:clamp(16px,1.35vw,21px);letter-spacing:.02em}
+@media(max-width:1180px){.profile{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.welcome{grid-column:1/-1}}
+@media(max-width:600px){.profile{grid-template-columns:1fr;justify-items:start}.avatar{width:min(68vw,280px);justify-self:center}.welcome .script{text-align:left}}
+</style>
+    <section class="profile" aria-label="Profile">
+      <div class="avatar rv" id="avatar"><div class="ph"><img src="logo.png" alt="フィルゾ avatar"></div></div>
+      <div class="rv" style="--d:.1s">
+        <div class="name"><span class="script" aria-hidden="true">Name</span>
+          <p class="lbl">NAME</p>
+          <div class="nbox"><h1>FHIRZO</h1><small>フィルゾ</small></div>
+        </div>
+        <p class="lbl" style="margin-top:30px">PROFILE</p>
+        <ul class="tags"><li style="--i:0">17</li><li style="--i:1">6 JAN</li><li style="--i:2">166cm</li><li style="--i:3">MALAYSIA</li></ul>
+        <p class="lbl">HOBBY</p>
+        <ul class="tags"><li style="--i:4">MUSIC</li><li style="--i:5">ANIME</li><li style="--i:6">CODING</li><li style="--i:7">CULTURE</li></ul>
+      </div>
+      <div class="welcome rv" style="--d:.2s">
+        <p class="script">Welcome to my web!</p>
+        <p>Hi! Welcome to my little web. People call me fhirzo, a Malaysian student currently working towards SPM 2026. I'm interested in technology, aviation, Japan, Japanese language &amp; culture, and of course anime.</p>
+        <p>I'm currently learning Japanese and hope to continue my studies in Japan in the future.</p>
+      </div>
+    </section>
+  </div>
+
+<style>
+.marq{background:var(--red);color:#000;overflow:hidden;white-space:nowrap;padding:12px 0;margin-top:clamp(40px,5vw,70px);transform:rotate(-1.2deg) scale(1.03)}
+.marq div{display:inline-block;font:900 clamp(22px,2.4vw,36px)/1 Barlow;animation:mq 26s linear infinite}
+.marq span{-webkit-text-stroke:1.5px #000;color:transparent}
+@keyframes mq{to{transform:translateX(-50%)}}
+.sec{padding:clamp(48px,6vw,96px) 0 0}
+.shead{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;border-bottom:2px solid var(--grey);padding-bottom:16px;position:relative}
+.shead h2{font-size:clamp(48px,6vw,92px);letter-spacing:-.01em}
+.shead .script{font-size:clamp(40px,4vw,64px);position:relative;z-index:1;margin:0 0 .18em -.55em;transform:rotate(-8deg);white-space:nowrap}
+.shead .act{margin-left:auto;display:flex;gap:8px}
+.btn{background:#000;color:#fff;border:0;border-bottom:4px solid var(--red);padding:12px 18px 9px;font:900 16px/1 Barlow;letter-spacing:.04em;min-height:44px;transition:transform .2s,background .2s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{background:var(--red);transform:translateY(-3px)}
+.btn.red{background:var(--red)}.btn.red:hover{background:#000}
+.btn.ghost{background:#fff;color:#000;border:2px solid #000;border-bottom-width:4px}
+.empty{color:var(--grey);padding:28px 0;font-weight:500}
+.owner{display:none}body.isowner .owner{display:inline-flex}
+</style>
+  <div class="marq" aria-hidden="true"><div id="mq"></div></div>
+
+<style>
+.news{list-style:none;margin:0;padding:0}
+.news li{border-bottom:1px solid #d6d6d6;position:relative}
+.news li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--red);transform:scaleY(0);transition:transform .3s;transform-origin:top}
+.news li:hover::before,.news li.open::before{transform:none}
+.nrow{color:#000;width:100%;display:grid;grid-template-columns:130px auto minmax(0,1fr) 28px;gap:18px;align-items:center;background:none;border:0;text-align:left;padding:20px 8px 20px 22px;transition:padding .3s}
+.news li:hover .nrow{padding-left:30px}
+.nrow time{font:900 18px Barlow;color:var(--grey);white-space:nowrap}
+.chip{background:#000;color:#fff;font:900 13px/1 Barlow;padding:6px 9px 5px;letter-spacing:.06em;border-bottom:3px solid var(--red)}
+.nrow strong{font:700 clamp(17px,1.5vw,21px)/1.35 Barlow}
+.nrow i{font-style:normal;font:900 26px Barlow;transition:transform .3s;color:var(--red)}
+.news li.open .nrow i{transform:rotate(45deg)}
+.nbody{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s}
+.news li.open .nbody{grid-template-rows:1fr}
+.nbody>div{overflow:hidden;padding:0 22px 0 170px}
+.nbody p{margin:0 0 18px;white-space:pre-wrap;font-weight:400;max-width:70ch}
+.nbody img{max-width:min(100%,520px);display:block;margin:0 0 18px;border:4px solid #000}
+.mini{display:flex;gap:8px;margin:0 0 18px}
+.mini button{background:none;border:2px solid #000;font:900 13px Barlow;padding:6px 10px;min-height:36px}
+.mini button:hover{background:#000;color:#fff}
+.mini .del:hover{background:var(--red);border-color:var(--red)}
+@media(max-width:700px){.nrow{grid-template-columns:auto minmax(0,1fr) 24px;gap:6px 12px}.nrow time{grid-column:1}.nrow .chip{grid-column:2;justify-self:start}.nrow strong{grid-column:1/3}.nrow i{grid-row:1/3;grid-column:3}.nbody>div{padding:0 12px 0 22px}}
+</style>
+  <div class="wrap">
+    <section class="sec" id="news">
+      <div class="shead rv"><h2>NEWS</h2><span class="script" aria-hidden="true">Information</span>
+        <div class="act"><button class="btn red owner" data-open="news">+ POST</button></div></div>
+      <ul class="news" id="newsList"></ul>
+      <p class="empty" id="newsEmpty">Loading news…</p>
+      <p><button class="btn" id="newsMore" hidden>VIEW ALL NEWS</button></p>
+    </section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,44%),1fr));gap:clamp(10px,1.4vw,18px);margin-top:28px}
+.ph-card{position:relative;aspect-ratio:1;overflow:hidden;background:#000;border:0;padding:0;display:block;width:100%}
+.ph-card img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transform:scale(1.02);transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .5s}
+.ph-card:hover img,.ph-card:focus-visible img{filter:none;transform:scale(1.1)}
+.ph-card span{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;font:900 15px/1.2 Barlow;text-align:left;padding:26px 12px 10px;transform:translateY(100%);transition:transform .35s}
+.ph-card:hover span,.ph-card:focus-visible span{transform:none}
+.ph-card::after{content:"";position:absolute;inset:0;border:0 solid var(--red);transition:border-width .25s}
+.ph-card:hover::after{border-width:6px}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.cats button{background:#fff;color:#000;border:2px solid #000;font:900 15px/1 Barlow;text-transform:uppercase;padding:10px 14px 8px;min-height:44px;letter-spacing:.04em;transition:transform .2s cubic-bezier(.3,1.8,.5,1),background .2s,color .2s}
+.cats button:hover{transform:translateY(-3px) rotate(-1.5deg);background:var(--red);color:#fff;border-color:var(--red)}
+.cats button.on{background:#000;color:#fff;box-shadow:0 4px 0 var(--red)}
+.cats small{font-size:12px;color:var(--red);margin-left:7px}
+.ph-card em{display:block;font-style:normal;color:var(--red);font-size:12px;letter-spacing:.12em;margin-bottom:2px}
+.grid .slot{aspect-ratio:1;background:repeating-linear-gradient(-45deg,#f1f1f1 0 10px,#fff 10px 20px);border:2px dashed #cfcfcf}
+</style>
+    <section class="sec" id="album">
+      <div class="shead rv"><h2>ALBUM</h2><span class="script" aria-hidden="true">Photographs</span>
+        <div class="act"><button class="btn red owner" data-open="photos">+ PHOTOS</button></div></div>
+      <div class="cats" id="cats" role="toolbar" aria-label="Album categories" hidden></div>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="albumEmpty">Loading album…</p>
+      <p><button class="btn" id="albumMore" hidden>VIEW FULL ALBUM</button></p>
+    </section>
+  </div>
+  <div style="height:clamp(60px,8vw,120px)"></div>
+</main>
+
+<style>
+.rail{position:sticky;top:0;height:100vh;overflow:hidden;background:#fff}
+.rail nav{position:absolute;left:clamp(24px,3vw,54px);top:62px;display:flex;flex-direction:column;gap:14px}
+.rail nav a{font:900 clamp(22px,1.7vw,32px)/1.1 Barlow;text-decoration:none;position:relative;width:max-content;transition:transform .25s,color .2s}
+.rail nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:5px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.rail nav a:hover{transform:translateX(6px);color:var(--red)}
+.rail nav a.on::after,.rail nav a:hover::after{transform:none}
+.rail .soc{position:absolute;left:clamp(24px,3vw,54px);top:330px}
+.soc h3{font-size:clamp(22px,1.7vw,30px);margin-bottom:12px}
+.soc div{display:flex;gap:14px}
+.soc a{display:grid;place-items:center;width:44px;height:44px;transition:transform .3s cubic-bezier(.3,1.8,.5,1),color .2s}
+.soc a:hover{transform:translateY(-4px) rotate(-8deg);color:var(--red)}
+.soc svg{width:40px;height:40px}
+.vmenu{position:absolute;right:0;top:0;writing-mode:vertical-rl;display:flex;align-items:flex-end;font:900 clamp(70px,5.6vw,108px)/.8 Barlow;letter-spacing:-.02em;margin:0;opacity:0;transform:translateY(-40px);animation:pop2 .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--start,0s) + .4s)}
+.vmenu .script{font-family:var(--script);font-weight:400;letter-spacing:0;font-size:clamp(48px,3.6vw,72px);margin-top:-.32em;margin-right:-.12em;transform:rotate(6deg);transform-origin:top center;clip-path:inset(0 -20% 100% -20%);animation:drawv 1.1s cubic-bezier(.6,0,.2,1) forwards;animation-delay:calc(var(--start,0s) + 1.1s)}
+@keyframes drawv{to{clip-path:inset(0 -20% -10% -20%)}}
+@keyframes pop2{to{opacity:1;transform:none}}
+.chara{position:absolute;right:-6%;bottom:-2%;height:66%;max-width:none;transform:translateX(110%);animation:slide 1s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--start,0s) + .6s)}
+.chara img{height:100%;width:auto;display:block;animation:float 6s ease-in-out infinite 2s}
+.chara.none{right:10px;bottom:16px;height:auto;width:calc(100% - 20px)}
+.stamp{border:6px solid #000;padding:18px;text-align:center;background:var(--red);transform:rotate(-4deg)}
+.stamp img{width:100%;filter:invert(0)}
+.stamp p{margin:8px 0 0;font:900 16px Barlow;letter-spacing:.2em}
+@keyframes slide{to{transform:none}}
+@keyframes float{50%{transform:translateY(-12px) rotate(-1deg)}}
+.rail .x{display:none}
+@media(max-width:1100px){
+ .shell{grid-template-columns:1fr}main{border-right:0}
+ .tabs .burger{display:block}
+ .rail{position:fixed;inset:0 0 0 auto;width:min(380px,88vw);z-index:60;transform:translateX(100%);transition:transform .45s cubic-bezier(.7,0,.2,1);border-left:14px solid #000}
+ .rail.open{transform:none;box-shadow:-30px 0 0 rgba(0,0,0,.4)}
+ .rail .x{display:grid;place-items:center;position:absolute;left:12px;top:12px;width:44px;height:44px;background:#000;color:#fff;border:0;font:900 22px Barlow;z-index:2}
+ .rail nav{top:80px}.rail .soc{top:300px}
+}
+@media(max-width:600px){.snd span{display:none}.snd{padding:0 12px}.tabs{height:60px}.tabs a{flex:1}.tabs .burger{padding:0 14px;font-size:16px}.tabs a.on::after{bottom:-12px}}
+</style>
+<aside class="rail" id="rail" aria-label="Menu">
+  <button class="x" id="railX" aria-label="Close menu">×</button>
+  <p class="vmenu" aria-hidden="true">MENU<span class="script">Contents</span></p>
+  <nav><a href="#home" class="on">HOME</a><a href="#news">NEWS</a><a href="#album">ALBUM</a></nav>
+  <div class="soc"><h3>SOCIALS</h3><div>
+    <a id="ig" href="https://www.instagram.com/fhirzo" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a>
+    <a id="xx" href="https://x.com/fhirzo" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 2.5h3.3l-7.2 8.2 8.4 11h-6.6l-5.2-6.8-5.9 6.8H1.3l7.7-8.8L1 2.5h6.8l4.7 6.2 5.3-6.2zm-1.2 17.3h1.8L6.6 4.3H4.6l12 15.5z"/></svg></a>
+  </div></div>
+  <div class="chara none" id="chara"><div class="stamp"><img src="logo.png" alt=""><p>FHIRZO WEB</p></div></div>
+</aside>
+</div>
+
+<style>
+footer{background:#000;color:#fff;overflow:hidden}
+.fmq{white-space:nowrap;border-bottom:1px solid #333;padding:22px 0}
+.fmq div{display:inline-block;font:900 clamp(48px,7vw,120px)/1 Barlow;animation:mq 40s linear infinite reverse}
+.fmq span{color:transparent;-webkit-text-stroke:2px var(--red)}
+.fin{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.fin img{height:52px;filter:invert(1)}
+.fin nav{display:flex;gap:26px;flex-wrap:wrap;justify-content:center}
+.fin nav a{font:900 20px Barlow;text-decoration:none;transition:color .2s}
+.fin nav a:hover{color:var(--red)}
+.fin .soc a{color:#fff}
+.copy{border-top:1px solid #333;padding:18px max(5vw,16px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--grey);font-size:14px}
+.copy b{color:#fff;font-weight:900}
+.copy button{background:none;border:1px solid #444;color:var(--grey);font:700 12px Barlow;padding:6px 10px;letter-spacing:.1em}
+.copy button:hover{border-color:var(--red);color:var(--red)}
+#top{position:fixed;right:calc(var(--rail) + 34px);bottom:24px;width:52px;height:52px;background:var(--red);color:#fff;border:0;font:900 22px Barlow;z-index:30;opacity:0;pointer-events:none;transform:translateY(20px);transition:.3s}
+#top.show{opacity:1;pointer-events:auto;transform:none}#top:hover{background:#000}
+@media(max-width:1100px){#top{right:18px}}
+@media(max-width:700px){.fin{grid-template-columns:1fr;justify-items:center;text-align:center}}
+</style>
+<footer>
+  <div class="fmq" aria-hidden="true"><div id="fmq"></div></div>
+  <div class="fin">
+    <img src="logo.png" alt="フィルゾ">
+    <nav aria-label="Footer"><a href="#home">HOME</a><a href="#news">NEWS</a><a href="#album">ALBUM</a></nav>
+    <div class="soc"><div>
+      <a id="ig2" href="https://www.instagram.com/fhirzo" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a>
+      <a id="xx2" href="https://x.com/fhirzo" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 2.5h3.3l-7.2 8.2 8.4 11h-6.6l-5.2-6.8-5.9 6.8H1.3l7.7-8.8L1 2.5h6.8l4.7 6.2 5.3-6.2zm-1.2 17.3h1.8L6.6 4.3H4.6l12 15.5z"/></svg></a>
+    </div></div>
+  </div>
+  <div class="copy"><span>© <span id="yr">2026</span> <b>@fhirzo</b>. All rights reserved.</span><button class="owner" data-open="news">ADMIN</button></div>
+</footer>
+<button id="top" aria-label="Back to top">↑</button>
+
+<style>
+.ov{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:16px}
+.ov.open{display:flex;animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+.lb figure{margin:0;max-width:min(1100px,92vw);text-align:center}
+.lb img{max-width:100%;max-height:78vh;border:6px solid #fff;animation:zoom .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes zoom{from{transform:scale(.94);opacity:0}}
+.lb select{margin-left:10px;font:700 14px Barlow;padding:6px 8px;border:2px solid #fff;background:#000;color:#fff;border-radius:0}
+.lb figcaption{color:#fff;font:700 18px Barlow;margin-top:12px}
+.lb button,.panel .close{position:absolute;background:var(--red);color:#fff;border:0;width:52px;height:52px;font:900 24px Barlow}
+.lb button:hover,.panel .close:hover{background:#fff;color:#000}
+.lb .close{top:16px;right:16px}.lb .pv{left:16px;top:50%}.lb .nx{right:16px;top:50%}
+.panel{position:relative;background:#fff;width:min(720px,100%);max-height:92vh;overflow:auto;border-top:10px solid var(--red)}
+.panel .close{top:0;right:0}
+.panel header{background:#000;color:#fff;padding:18px 70px 0 22px}
+.panel header h2{font-size:30px;margin-bottom:14px}
+.ptabs{display:flex;gap:4px;flex-wrap:wrap}
+.ptabs button{background:#222;color:#fff;border:0;font:900 15px Barlow;padding:12px 16px;min-height:44px}
+.ptabs button.on{background:var(--red)}
+.pane{padding:22px;display:none}.pane.on{display:block}
+.pane label{display:block;font:900 14px Barlow;letter-spacing:.06em;margin:0 0 14px}
+.pane input,.pane select,.pane textarea{display:block;width:100%;margin-top:6px;font:500 16px Barlow;padding:11px 12px;border:2px solid #000;border-radius:0;background:#fff}
+.pane textarea{min-height:150px;resize:vertical}
+.pane input:focus,.pane select:focus,.pane textarea:focus{outline:none;border-color:var(--red);box-shadow:4px 4px 0 var(--red)}
+.catman{border:2px solid #000;padding:14px;margin:0 0 20px;background:#fafafa}
+.catman .h{font:900 14px Barlow;letter-spacing:.06em;margin:0 0 8px}
+.addrow{display:flex;gap:8px}.addrow input{margin:0;flex:1}
+#catList{list-style:none;margin:12px 0 10px;padding:0;display:flex;flex-direction:column;gap:6px}
+#catList li{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #ddd;padding:6px 6px 6px 12px}
+#catList li span{font:900 16px Barlow;text-transform:uppercase}#catList li small{color:var(--grey);margin-right:auto}
+#catList .cdel{background:none;border:2px solid #000;font:900 12px Barlow;padding:6px 10px;min-height:36px}#catList .cdel:hover{background:var(--red);border-color:var(--red);color:#fff}
+.pane input,.pane select,.pane textarea{color:#000}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hint{color:var(--grey);font-size:14px;margin:-6px 0 14px}
+.msg{font:700 15px Barlow;margin:12px 0 0;min-height:1.4em}.msg.err{color:var(--red)}
+.prev{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 14px}.prev img{width:72px;height:72px;object-fit:cover;border:2px solid #000}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
+</style>
+<div class="ov lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="close" data-x aria-label="Close">×</button><button class="pv" aria-label="Previous">‹</button><button class="nx" aria-label="Next">›</button>
+  <figure><img id="lbImg" alt=""><figcaption><span id="lbCap"></span> <select id="lbCat" class="catSel owner" aria-label="Photo category"></select></figcaption></figure>
+</div>
+
+<div class="ov" id="admin" role="dialog" aria-modal="true" aria-label="Admin">
+  <div class="panel">
+    <button class="close" data-x aria-label="Close">×</button>
+    <header><h2>ADMIN</h2><div class="ptabs"><button data-p="news" class="on">NEWS</button><button data-p="photos">PHOTOS</button><button data-p="site">SITE</button></div></header>
+    <form class="pane on" id="pNews">
+      <input type="hidden" name="eid">
+      <label>TITLE<input name="ttl" required maxlength="140"></label>
+      <div class="row2"><label>TAG<select name="tag"><option>NEWS</option><option>UPDATE</option><option>INFO</option><option>EVENT</option></select></label>
+      <label>DATE<input type="date" name="date" required></label></div>
+      <label>MESSAGE<textarea name="body" maxlength="6000"></textarea></label>
+      <label>IMAGE (optional)<input type="file" name="img" accept="image/*"></label>
+      <button class="btn red" type="submit" id="nSave">PUBLISH</button> <button class="btn ghost" type="reset">CLEAR</button>
+      <p class="msg" id="nMsg"></p>
+    </form>
+    <form class="pane" id="pPhotos">
+      <div class="catman"><p class="h">CATEGORIES</p><div class="addrow"><input id="newCat" maxlength="40" placeholder="e.g. Cars, Planes, Japan trip" aria-label="New category name"><button type="button" class="btn" id="addCat">+ ADD</button></div><ul id="catList"></ul><p class="hint">Deleting a category keeps its photos; they move to “Other”.</p></div>
+      <label>PHOTOS<input type="file" name="files" accept="image/*" multiple required></label>
+      <div class="prev" id="pPrev"></div>
+      <label>CATEGORY<select name="cat" class="catSel"></select></label>
+      <label>CAPTION (applies to each)<input name="cap" maxlength="120"></label>
+      <p class="hint">Large photos are resized to 2000px before upload.</p>
+      <button class="btn red" type="submit">UPLOAD</button>
+      <p class="msg" id="pMsg"></p>
+    </form>
+    <form class="pane" id="pSite">
+      <label>PROFILE PICTURE<input type="file" name="avatar" accept="image/*"></label>
+      <label>RAIL CHARACTER IMAGE (transparent PNG works best)<input type="file" name="chara" accept="image/png,image/webp,image/*"></label>
+      <label>MISTRULLY FONT FILE (.ttf / .otf / .woff)<input type="file" name="font" accept=".ttf,.otf,.woff,.woff2"></label>
+      <p class="hint">Mistrully isn't on Google Fonts, so a similar script shows until you upload it.</p>
+      <div class="row2"><label>INSTAGRAM URL<input name="ig" type="url" placeholder="https://www.instagram.com/fhirzo"></label>
+      <label>X URL<input name="x" type="url" placeholder="https://x.com/fhirzo"></label></div>
+      <button class="btn red" type="submit">SAVE SITE</button> <button class="btn ghost" type="button" id="clrChara">REMOVE CHARACTER</button>
+      <p class="msg" id="sMsg"></p>
+    </form>
+  </div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmt=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?m[1]+'.'+m[2]+'.'+m[3]:''};
+const blob=id=>'/_blob/'+encodeURIComponent(id);
+const safeUrl=u=>/^https:\/\//.test(u||'')?u:null;
+$('#yr').textContent=new Date().getFullYear();
+const mq='FHIRZO WEB　<span>フィルゾ</span>　MUSIC　<span>ANIME</span>　CODING　<span>CULTURE</span>　JAPAN　<span>AVIATION</span>　';
+$('#mq').innerHTML=mq.repeat(4);$('#fmq').innerHTML=('FHIRZO <span>WEB</span>　フィルゾ　').repeat(6);
+
+/* ---------- sound: synthesized rock-band clicks (guitar plucks, power chords, drums) ---------- */
+const snd={on:true,ctx:null,ks:{}};
+try{snd.on=localStorage.getItem('fz-snd')!=='0'}catch(e){}
+function ac(){
+  if(!snd.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
+    try{snd.ctx=new C()}catch(e){return null}
+    const c=snd.ctx;snd.out=c.createGain();snd.out.gain.value=.4;snd.out.connect(c.destination);
+    snd.dist=c.createWaveShaper();const n=2048,cu=new Float32Array(n),k=60;
+    for(let i=0;i<n;i++){const x=i*2/n-1;cu[i]=(1+k)*x/(1+k*Math.abs(x))}
+    snd.dist.curve=cu;snd.dist.oversample='4x';
+    const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2800;const dg=c.createGain();dg.gain.value=.32;
+    snd.dist.connect(lp).connect(dg).connect(snd.out);
+    const nb=c.createBuffer(1,c.sampleRate*.3,c.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;snd.nb=nb}
+  if(snd.ctx.state==='suspended')snd.ctx.resume().catch(()=>{});
+  return snd.ctx}
+function ksBuf(f){const c=snd.ctx,key=Math.round(f*10);if(snd.ks[key])return snd.ks[key];
+  const sr=c.sampleRate,len=Math.floor(sr*1.6),b=c.createBuffer(1,len,sr),d=b.getChannelData(0),N=Math.max(2,Math.round(sr/f));
+  for(let i=0;i<N;i++)d[i]=Math.random()*2-1;d[N]=d[0];
+  for(let i=N+1;i<len;i++)d[i]=.4985*(d[i-N]+d[i-N-1]);
+  return snd.ks[key]=b}
+function pluck(f,{t=0,g=.5,dur=.7,dist=true}={}){const c=ac();if(!c)return;const now=c.currentTime+t;
+  const s=c.createBufferSource();s.buffer=ksBuf(f);const v=c.createGain();v.gain.setValueAtTime(g,now);v.gain.exponentialRampToValueAtTime(.001,now+dur);
+  s.connect(v).connect(dist?snd.dist:snd.out);s.start(now);s.stop(now+dur+.05)}
+const NOTES=[329.63,392,440,493.88,587.33,659.25,783.99];
+const pick=i=>pluck(NOTES[i??Math.floor(Math.random()*NOTES.length)],{g:.9,dur:.55});
+function strum(){const r=[82.41,110,98,73.42][Math.floor(Math.random()*4)];[r,r*1.4983,r*2].forEach((f,i)=>pluck(f,{t:i*.016,g:1,dur:1.5}))}
+function noise(t,hpF,g,dur){const c=snd.ctx,n=c.createBufferSource();n.buffer=snd.nb;const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=hpF;
+  const v=c.createGain();v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.001,t+dur);n.connect(hp).connect(v).connect(snd.out);n.start(t);n.stop(t+dur+.02)}
+function tone(t,type,f1,f2,g,dur){const c=snd.ctx,o=c.createOscillator();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur*.6);
+  const v=c.createGain();v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(v).connect(snd.out);o.start(t);o.stop(t+dur+.02)}
+function snare(){const c=ac();if(!c)return;const t=c.currentTime;noise(t,1500,.7,.17);tone(t,'triangle',210,120,.6,.1)}
+function kick(d=0){const c=ac();if(!c)return;tone(c.currentTime+d,'sine',150,42,1.2,.38)}
+function hat(){const c=ac();if(!c)return;noise(c.currentTime,7500,.35,.05)}
+document.addEventListener('click',e=>{
+  if(!snd.on)return;const el=e.target.closest('a,button,.tags li,.nbox,.avatar,select,input[type=file]');
+  if(!el||el.closest('#intro')||el.id==='sndBtn')return;
+  if(el.closest('.tabs a,.rail nav a,.fin nav a,#top'))snare();
+  else if(el.matches('.tags li'))pick((+el.style.getPropertyValue('--i')||0)%NOTES.length);
+  else if(el.matches('.nbox,.ph-card,[data-open],[type=submit],.btn.red,#iGo'))strum();
+  else if(el.matches('.avatar')){kick();setTimeout(snare,190)}
+  else if(el.closest('.cats')){hat();pick()}
+  else pick();
+},true);
+const sb=$('#sndBtn');
+const paintSnd=()=>{sb.setAttribute('aria-pressed',String(snd.on));sb.querySelector('span').textContent=snd.on?'SOUND ON':'SOUND OFF';sb.classList.toggle('off',!snd.on)};
+const setSnd=v=>{snd.on=v;try{localStorage.setItem('fz-snd',v?'1':'0')}catch(e){}paintSnd()};
+sb.onclick=()=>{setSnd(!snd.on);if(snd.on)strum()};paintSnd();
+
+/* ---------- reveal, nav, welcome fit ---------- */
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.15});
+const watchRv=()=>$$('.rv:not(.in)').forEach(el=>ro.observe(el));
+const wel=$('.welcome .script');
+const fitWelcome=()=>{wel.style.fontSize='';let fs=parseFloat(getComputedStyle(wel).fontSize),n=0;
+  while(wel.scrollWidth>wel.clientWidth+1&&fs>16&&n++<80){fs-=1;wel.style.fontSize=fs+'px'}};
+let rzf;addEventListener('resize',()=>{cancelAnimationFrame(rzf);rzf=requestAnimationFrame(fitWelcome)});
+if(document.fonts)document.fonts.ready.then(fitWelcome);fitWelcome();
+const secs=['home','news','album'].map(id=>document.getElementById(id));
+const setOn=id=>$$('.tabs a,.rail nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
+const onScroll=()=>{let cur='home';for(const s of secs)if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id;setOn(cur);$('#top').classList.toggle('show',scrollY>600)};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+$('#top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const rail=$('#rail');$('#burger').onclick=()=>rail.classList.add('open');$('#railX').onclick=()=>rail.classList.remove('open');
+$$('.rail nav a').forEach(a=>a.addEventListener('click',()=>rail.classList.remove('open')));
+const go=()=>{document.body.classList.add('go');watchRv();fitWelcome()};
+
+/* ---------- intro ---------- */
+{
+const intro=$('#intro');let seen=null;try{seen=sessionStorage.getItem('fz-intro')}catch(e){}
+if(seen||matchMedia('(prefers-reduced-motion:reduce)').matches){intro.remove();go()}
+else{
+  document.documentElement.style.overflow='hidden';
+  let target=12,shown=0,band=0,done=false;const t0=performance.now();
+  const bump=v=>{target=Math.max(target,v)};
+  if(document.fonts)document.fonts.ready.then(()=>bump(70));
+  const li=new Image();li.onload=li.onerror=()=>bump(85);li.src='logo.png';
+  if(document.readyState==='complete')bump(100);else addEventListener('load',()=>bump(100));
+  setTimeout(()=>bump(100),4500);
+  const strs=$('.istr'),num=$('#iNum');
+  const ready=()=>{strs.classList.add('red');$('.ilogo').classList.add('slam');$('#iStat').textContent='READY';$('#iEnter').hidden=false;
+    try{$('#iGo').focus({preventScroll:true})}catch(e){}};
+  const tick=now=>{const goal=Math.min(target,(now-t0)/2200*100,100);shown=Math.min(goal,shown+Math.max(.35,(goal-shown)*.07));
+    const v=Math.floor(shown);num.textContent=String(v).padStart(3,'0');intro.style.setProperty('--p',shown+'%');
+    if(Math.floor(v/20)!==band){band=Math.floor(v/20);strs.classList.remove('hit');void strs.offsetWidth;strs.classList.add('hit')}
+    if(v>=100&&!done){done=true;ready();return}requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
+  const leave=withSound=>{try{sessionStorage.setItem('fz-intro','1')}catch(e){}
+    setSnd(withSound);if(withSound){strum();kick();kick(.36)}
+    intro.classList.add('leave');setTimeout(()=>intro.classList.add('clear'),520);
+    setTimeout(()=>{document.documentElement.style.overflow='';go()},560);setTimeout(()=>intro.remove(),1400)};
+  $('#iGo').onclick=()=>leave(true);$('#iMute').onclick=()=>leave(false);
+}
+}
+
+/* ---------- state ---------- */
+let db=null,assets=null,owner=false,news=[],photos=[],cats=[],cfg={},allNews=false,allPh=false,lbI=0,curCat='all';
+let albumMsg='Loading album…';
+const catName=id=>(cats.find(c=>c.id===id)||{}).name||'';
+const view=()=>curCat==='all'?photos:curCat==='__other'?photos.filter(p=>!catName(p.cat)):photos.filter(p=>p.cat===curCat);
+
+function renderNews(){
+  const list=allNews?news:news.slice(0,5);
+  $('#newsList').innerHTML=list.map(n=>`<li data-id="${esc(n.id)}"><button class="nrow" aria-expanded="false"><time>${esc(fmt(n.date))}</time><span class="chip">${esc(n.tag||'NEWS')}</span><strong>${esc(n.title)}</strong><i aria-hidden="true">+</i></button>
+   <div class="nbody"><div>${n.img?`<img src="${blob(n.img)}" alt="">`:''}<p>${esc(n.body)}</p>${owner?`<div class="mini"><button class="ed">EDIT</button><button class="del">DELETE</button></div>`:''}</div></div></li>`).join('');
+  $('#newsEmpty').hidden=news.length>0;
+  $('#newsMore').hidden=news.length<=5;$('#newsMore').textContent=allNews?'SHOW LESS':'VIEW ALL NEWS ('+news.length+')';
+}
+function renderCats(){
+  if(curCat!=='all'&&curCat!=='__other'&&!catName(curCat))curCat='all';
+  const cnt=id=>photos.filter(p=>p.cat===id).length,other=photos.filter(p=>!catName(p.cat)).length;
+  if(curCat==='__other'&&!other)curCat='all';
+  const chips=[['all','All',photos.length],...cats.map(c=>[c.id,c.name,cnt(c.id)])];
+  if(cats.length&&other)chips.push(['__other','Other',other]);
+  const box=$('#cats');box.hidden=!cats.length;
+  box.innerHTML=chips.map(([id,n,k])=>`<button data-c="${esc(id)}" class="${id===curCat?'on':''}" aria-pressed="${id===curCat}">${esc(n)}<small>${k}</small></button>`).join('');
+  const opts='<option value="">No category</option>'+cats.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+  $$('.catSel').forEach(s=>{const v=s.value;s.innerHTML=opts;s.value=catName(v)?v:''});
+  $('#catList').innerHTML=cats.length?cats.map(c=>`<li data-id="${esc(c.id)}"><span>${esc(c.name)}</span><small>${cnt(c.id)} photo${cnt(c.id)===1?'':'s'}</small><button type="button" class="cdel">DELETE</button></li>`).join(''):'<li class="hint">No categories yet. Add one above.</li>';
+}
+function renderAlbum(){
+  const v=view(),list=allPh?v:v.slice(0,8);
+  $('#grid').innerHTML=list.map((p,i)=>{const cn=catName(p.cat);return `<button class="ph-card" data-i="${i}"><img src="${blob(p.asset)}" alt="${esc(p.caption||cn||'Photo')}" loading="lazy">${p.caption||cn?`<span>${cn?`<em>${esc(cn)}</em>`:''}${esc(p.caption||'')}</span>`:''}</button>`}).join('')
+    +(photos.length===0?'<div class="slot"></div>'.repeat(4):'');
+  const ae=$('#albumEmpty');ae.hidden=v.length>0;ae.textContent=photos.length?'Nothing in this category yet.':albumMsg;
+  $('#albumMore').hidden=v.length<=8;$('#albumMore').textContent=allPh?'SHOW LESS':'VIEW FULL ALBUM ('+v.length+')';
+}
+$('#newsMore').onclick=()=>{allNews=!allNews;renderNews()};
+$('#albumMore').onclick=()=>{allPh=!allPh;renderAlbum()};
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;curCat=b.dataset.c;allPh=false;renderCats();renderAlbum()});
+
+$('#newsList').addEventListener('click',async e=>{
+  const li=e.target.closest('li');if(!li)return;const n=news.find(x=>x.id===li.dataset.id);
+  if(e.target.closest('.nrow')){const o=li.classList.toggle('open');li.querySelector('.nrow').setAttribute('aria-expanded',o)}
+  else if(e.target.closest('.ed')&&n){openAdmin('news');const f=$('#pNews');f.eid.value=n.id;f.ttl.value=n.title||'';f.tag.value=n.tag||'NEWS';f.date.value=n.date||today();f.body.value=n.body||'';$('#nSave').textContent='SAVE CHANGES'}
+  else if(e.target.closest('.del')){const b=e.target.closest('.del');
+    if(b.dataset.sure){b.textContent='DELETING…';try{await db.doc('news/'+li.dataset.id).delete()}catch(err){b.textContent='FAILED'}}
+    else{b.dataset.sure=1;b.textContent='CLICK AGAIN TO DELETE';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='DELETE'}},3000)}}
+});
+
+/* ---------- lightbox ---------- */
+const lb=$('#lb');
+const showLb=i=>{const v=view();if(!v.length)return;lbI=(i+v.length)%v.length;const p=v[lbI];const im=$('#lbImg');im.src=blob(p.asset);im.alt=p.caption||'Photo';
+  const cn=catName(p.cat);$('#lbCap').textContent=(cn?cn.toUpperCase()+'  ·  ':'')+(p.caption?p.caption+'  ·  ':'')+(lbI+1)+' / '+v.length;
+  $('#lbCat').value=cn?p.cat:'';im.style.animation='none';void im.offsetWidth;im.style.animation='';
+  let d=lb.querySelector('.del');if(owner){if(!d){d=document.createElement('button');d.className='del';d.setAttribute('aria-label','Delete photo');d.style.cssText='top:16px;left:16px;font-size:14px';lb.append(d)}d.textContent='DEL';delete d.dataset.sure}};
+$('#grid').addEventListener('click',e=>{const c=e.target.closest('.ph-card');if(c){showLb(+c.dataset.i);lb.classList.add('open')}});
+lb.addEventListener('click',async e=>{
+  if(e.target===lb||e.target.closest('[data-x]'))lb.classList.remove('open');
+  else if(e.target.closest('.pv'))showLb(lbI-1);else if(e.target.closest('.nx'))showLb(lbI+1);
+  else if(e.target.closest('.del')){const d=e.target.closest('.del');if(!d.dataset.sure){d.dataset.sure=1;d.textContent='SURE?';return}
+    const p=view()[lbI];lb.classList.remove('open');if(!p)return;try{await db.doc('album/'+p.id).delete();if(assets)assets.delete(p.asset).catch(()=>{})}catch(err){}}
+});
+$('#lbCat').addEventListener('change',async e=>{const p=view()[lbI];if(!p||!db)return;try{await db.doc('album/'+p.id).update({cat:e.target.value})}catch(err){}});
+addEventListener('keydown',e=>{if(lb.classList.contains('open')){if(e.key==='ArrowLeft')showLb(lbI-1);if(e.key==='ArrowRight')showLb(lbI+1);if(e.key==='Escape')lb.classList.remove('open')}
+  else if(e.key==='Escape'){$('#admin').classList.remove('open');rail.classList.remove('open')}});
+
+/* ---------- site config ---------- */
+let fontLoaded='';
+function applyCfg(){
+  const av=$('#avatar');
+  if(cfg.avatar)av.innerHTML=`<img src="${blob(cfg.avatar)}" alt="Fhirzo">`;
+  const ch=$('#chara');
+  if(cfg.chara){ch.className='chara';ch.innerHTML=`<img src="${blob(cfg.chara)}" alt="">`}
+  else{ch.className='chara none';ch.innerHTML='<div class="stamp"><img src="logo.png" alt=""><p>FHIRZO WEB</p></div>'}
+  const ig=safeUrl(cfg.ig),x=safeUrl(cfg.x);
+  if(ig){$('#ig').href=ig;$('#ig2').href=ig}if(x){$('#xx').href=x;$('#xx2').href=x}
+  if(cfg.font&&cfg.font!==fontLoaded){fontLoaded=cfg.font;
+    fetch(blob(cfg.font)).then(r=>r.arrayBuffer()).then(b=>new FontFace('Mistrully',b).load()).then(f=>{document.fonts.add(f);fitWelcome()}).catch(()=>{})}
+}
+
+/* ---------- admin panel ---------- */
+const adm=$('#admin');
+function openAdmin(p){adm.classList.add('open');$$('.ptabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+  $('#pNews').classList.toggle('on',p==='news');$('#pPhotos').classList.toggle('on',p==='photos');$('#pSite').classList.toggle('on',p==='site');
+  if(p==='news'&&!$('#pNews').date.value)$('#pNews').date.value=today();
+  if(p==='photos'&&curCat!=='all'&&curCat!=='__other')$('#pPhotos').cat.value=curCat;
+  if(p==='site'){$('#pSite').ig.value=cfg.ig||'';$('#pSite').x.value=cfg.x||''}}
+$$('[data-open]').forEach(b=>b.addEventListener('click',()=>openAdmin(b.dataset.open)));
+$$('.ptabs button').forEach(b=>b.addEventListener('click',()=>openAdmin(b.dataset.p)));
+adm.addEventListener('click',e=>{if(e.target===adm||e.target.closest('[data-x]'))adm.classList.remove('open')});
+$('#pNews').addEventListener('reset',()=>{setTimeout(()=>{$('#pNews').eid.value='';$('#pNews').date.value=today();$('#nSave').textContent='PUBLISH'})});
+
+async function shrink(file,max,type){
+  if(!/^image\/(jpeg|png|webp)$/.test(file.type))return file;
+  try{const bm=await createImageBitmap(file);const k=Math.min(1,max/Math.max(bm.width,bm.height));if(k===1&&file.size<1.5e6)return file;
+    const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+    return await new Promise(r=>c.toBlob(b=>r(b||file),type,.88))}catch(e){return file}}
+const up=async(file,max=2000,type='image/jpeg')=>(await assets.upload(await shrink(file,max,type))).id;
+const say=(el,t,err)=>{el.textContent=t;el.classList.toggle('err',!!err)};
+const errTxt=e=>e&&e.code==='quota_exceeded'?'Storage is full — delete some old items first.':'Something went wrong ('+(e&&e.code||e&&e.message||'error')+'). Try again.';
+
+$('#pNews').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=$('#nMsg');if(!db)return say(m,'Database not available here.',1);
+  say(m,'Saving…');try{
+    const id=f.eid.value,old=news.find(n=>n.id===id)||{};
+    const d={title:f.ttl.value.trim(),tag:f.tag.value,date:f.date.value,body:f.body.value.trim(),img:old.img||'',ts:old.ts||Date.now()};
+    if(f.img.files[0]){if(!assets)throw{message:'uploads unavailable'};d.img=await up(f.img.files[0])}
+    await (id?db.doc('news/'+id).set(d):db.collection('news').add(d));
+    f.reset();say(m,id?'Updated.':'Published! It is live for everyone.')}catch(err){say(m,errTxt(err),1)}});
+
+async function addCat(){const i=$('#newCat'),m=$('#pMsg'),n=i.value.trim().slice(0,40);if(!n)return i.focus();
+  if(cats.some(c=>c.name.toLowerCase()===n.toLowerCase()))return say(m,'That category already exists.',1);
+  if(!db)return say(m,'Database not available here.',1);
+  try{const ref=await db.collection('cats').add({name:n,ts:Date.now()});i.value='';say(m,'Category “'+n+'” added.');
+    setTimeout(()=>{$('#pPhotos').cat.value=ref.id},50)}catch(err){say(m,errTxt(err),1)}}
+$('#addCat').onclick=addCat;
+$('#newCat').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addCat()}});
+$('#catList').addEventListener('click',async e=>{const b=e.target.closest('.cdel');if(!b)return;
+  if(!b.dataset.sure){b.dataset.sure=1;b.textContent='SURE?';return}
+  b.textContent='…';try{await db.doc('cats/'+b.closest('li').dataset.id).delete()}catch(err){say($('#pMsg'),errTxt(err),1)}});
+
+$('#pPhotos').files.addEventListener('change',e=>{$('#pPrev').innerHTML='';[...e.target.files].slice(0,24).forEach(f=>{const i=new Image();i.src=URL.createObjectURL(f);$('#pPrev').append(i)})});
+$('#pPhotos').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=$('#pMsg');if(!db||!assets)return say(m,'Uploads are not available in this view.',1);
+  const fs=[...f.files.files],cat=f.cat.value;let n=0;try{for(const file of fs){say(m,'Uploading '+(++n)+' of '+fs.length+'…');
+    const id=await up(file);await db.collection('album').add({asset:id,caption:f.cap.value.trim(),cat,ts:Date.now()})}
+    f.files.value='';f.cap.value='';$('#pPrev').innerHTML='';say(m,'Added '+fs.length+' photo'+(fs.length>1?'s':'')+(catName(cat)?' to '+catName(cat):'')+'.')}catch(err){say(m,errTxt(err),1)}});
+
+async function saveCfg(patch,m){const next={...cfg,...patch};await db.doc('site/config').set(next);cfg=next;applyCfg();say(m,'Saved.')}
+$('#pSite').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=$('#sMsg');if(!db)return say(m,'Database not available here.',1);
+  say(m,'Saving…');try{const p={ig:safeUrl(f.ig.value.trim())||'',x:safeUrl(f.x.value.trim())||''};
+    if((f.avatar.files[0]||f.chara.files[0]||f.font.files[0])&&!assets)throw{message:'uploads unavailable'};
+    if(f.avatar.files[0])p.avatar=await up(f.avatar.files[0],900);
+    if(f.chara.files[0])p.chara=await up(f.chara.files[0],1800,'image/png');
+    if(f.font.files[0])p.font=(await assets.upload(f.font.files[0])).id;
+    await saveCfg(p,m);f.avatar.value=f.chara.value=f.font.value=''}catch(err){say(m,errTxt(err),1)}});
+$('#clrChara').onclick=async()=>{const m=$('#sMsg');if(!db)return;try{await saveCfg({chara:''},m)}catch(err){say(m,errTxt(err),1)}};
+
+/* ---------- data ---------- */
+renderNews();renderCats();renderAlbum();
+(async()=>{
+  const fail=()=>{$('#newsEmpty').textContent='No news yet — check back soon.';albumMsg='No photos yet.';renderAlbum()};
+  if(!(window.claude&&window.claude.use)){fail();return}
+  db=await claude.use('db');const user=await claude.use('user');
+  owner=!!(user&&(await user.isOwner()));
+  if(owner){assets=await claude.use('assets');document.body.classList.add('isowner');renderNews()}
+  if(!db){fail();return}
+  const t1=setTimeout(()=>{if(!news.length)$('#newsEmpty').textContent='News can’t be reached right now.'},10000);
+  const t2=setTimeout(()=>{if(!photos.length){albumMsg='Album can’t be reached right now.';renderAlbum()}},10000);
+  db.collection('news').orderBy('ts','desc').onSnapshot(s=>{clearTimeout(t1);
+    news=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||b.ts-a.ts);
+    if(!news.length)$('#newsEmpty').textContent='No news yet — check back soon.';renderNews()},()=>{clearTimeout(t1);fail()});
+  db.collection('album').orderBy('ts','desc').onSnapshot(s=>{clearTimeout(t2);
+    photos=s.docs.map(d=>({id:d.id,...d.data()})).filter(p=>typeof p.asset==='string'&&p.asset);
+    albumMsg='No photos yet.';renderCats();renderAlbum()},()=>{clearTimeout(t2);fail()});
+  db.collection('cats').orderBy('ts','asc').onSnapshot(s=>{
+    cats=s.docs.map(d=>({id:d.id,...d.data()})).filter(c=>typeof c.name==='string'&&c.name);renderCats();renderAlbum()},()=>{});
+  db.doc('site/config').onSnapshot(s=>{cfg=s.exists?{...s.data()}:{};applyCfg()},()=>{});
+})().catch(()=>{});
+}
+</script>
+</body>
+</html>
