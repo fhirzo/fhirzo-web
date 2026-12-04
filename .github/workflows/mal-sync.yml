@@ -2,7 +2,7 @@ name: Sync MyAnimeList
 
 on:
   schedule:
-    - cron: '23 */3 * * *'   # every 3 hours
+    - cron: '*/5 * * * *'   # every 5 minutes (GitHub's fastest; busy times can delay a run)
   workflow_dispatch:          # lets you run it by hand from the Actions tab
 
 permissions:
