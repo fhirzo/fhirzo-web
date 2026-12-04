@@ -2,13 +2,13 @@
  "user": "fhirzo",
  "profile": "https://myanimelist.net/profile/fhirzo",
  "stats": {
-  "watching": 17,
+  "watching": 7,
   "completed": 166,
-  "on_hold": 97,
+  "on_hold": 106,
   "dropped": 13,
-  "plan": 104,
+  "plan": 105,
   "total": 397,
-  "episodes": 2071,
+  "episodes": 2070,
   "mean": 7.5,
   "days": 36.1
  },
@@ -27,111 +27,6 @@
    "score": 0,
    "airing": false,
    "updated": 1789822192
-  },
-  {
-   "id": 56653,
-   "title": "Ave Mujica: The Die is Cast",
-   "title_jp": "BanG Dream! Ave Mujica",
-   "url": "https://myanimelist.net/anime/56653/BanG_Dream_Ave_Mujica",
-   "img": "https://cdn.myanimelist.net/images/anime/1181/148235.jpg",
-   "type": "TV",
-   "season": "",
-   "year": 2025,
-   "watched": 3,
-   "total": 13,
-   "score": 0,
-   "airing": false,
-   "updated": 1790769495
-  },
-  {
-   "id": 59517,
-   "title": "Chitose Is in the Ramune Bottle",
-   "title_jp": "Chitose-kun wa Ramune Bin no Naka",
-   "url": "https://myanimelist.net/anime/59517/Chitose-kun_wa_Ramune_Bin_no_Naka",
-   "img": "https://cdn.myanimelist.net/images/anime/1015/151233.jpg",
-   "type": "TV",
-   "season": "",
-   "year": 2025,
-   "watched": 0,
-   "total": 13,
-   "score": 0,
-   "airing": false,
-   "updated": 1795683642
-  },
-  {
-   "id": 14741,
-   "title": "Love, Chunibyo & Other Delusions!",
-   "title_jp": "Chuunibyou demo Koi ga Shitai!",
-   "url": "https://myanimelist.net/anime/14741/Chuunibyou_demo_Koi_ga_Shitai",
-   "img": "https://cdn.myanimelist.net/images/anime/1905/142840.jpg",
-   "type": "TV",
-   "season": "",
-   "year": 2012,
-   "watched": 4,
-   "total": 12,
-   "score": 0,
-   "airing": false,
-   "updated": 1765733981
-  },
-  {
-   "id": 28223,
-   "title": "Death Parade",
-   "title_jp": "Death Parade",
-   "url": "https://myanimelist.net/anime/28223/Death_Parade",
-   "img": "https://cdn.myanimelist.net/images/anime/5/71553.jpg",
-   "type": "TV",
-   "season": "",
-   "year": 2015,
-   "watched": 6,
-   "total": 12,
-   "score": 0,
-   "airing": false,
-   "updated": 1787542132
-  },
-  {
-   "id": 33203,
-   "title": "Anonymous Noise",
-   "title_jp": "Fukumenkei Noise",
-   "url": "https://myanimelist.net/anime/33203/Fukumenkei_Noise",
-   "img": "https://cdn.myanimelist.net/images/anime/11/85350.jpg",
-   "type": "TV",
-   "season": "",
-   "year": 2017,
-   "watched": 1,
-   "total": 12,
-   "score": 0,
-   "airing": false,
-   "updated": 1790262106
-  },
-  {
-   "id": 63337,
-   "title": "FX Fighter Kurumi-chan",
-   "title_jp": "FX Senshi Kurumi-chan",
-   "url": "https://myanimelist.net/anime/63337/FX_Senshi_Kurumi-chan",
-   "img": "https://cdn.myanimelist.net/images/anime/1928/160253.jpg",
-   "type": "TV",
-   "season": "",
-   "year": 2026,
-   "watched": 1,
-   "total": 12,
-   "score": 0,
-   "airing": true,
-   "updated": 1790995271
-  },
-  {
-   "id": 62542,
-   "title": "Grand Blue Dreaming Season 3",
-   "title_jp": "Grand Blue Season 3",
-   "url": "https://myanimelist.net/anime/62542/Grand_Blue_Season_3",
-   "img": "https://cdn.myanimelist.net/images/anime/1615/158194.jpg",
-   "type": "TV",
-   "season": "",
-   "year": 2026,
-   "watched": 1,
-   "total": 12,
-   "score": 0,
-   "airing": false,
-   "updated": 1784009400
   },
   {
    "id": 5630,
@@ -179,21 +74,6 @@
    "updated": 1795762893
   },
   {
-   "id": 1698,
-   "title": "Nodame Cantabile",
-   "title_jp": "Nodame Cantabile",
-   "url": "https://myanimelist.net/anime/1698/Nodame_Cantabile",
-   "img": "https://cdn.myanimelist.net/images/anime/9/11986.jpg",
-   "type": "TV",
-   "season": "",
-   "year": 2007,
-   "watched": 1,
-   "total": 23,
-   "score": 0,
-   "airing": false,
-   "updated": 1787921975
-  },
-  {
    "id": 57433,
    "title": "Rascal Does Not Dream of Santa Claus",
    "title_jp": "Seishun Buta Yarou wa Santa Claus no Yume wo Minai",
@@ -207,36 +87,6 @@
    "score": 0,
    "airing": false,
    "updated": 1794209938
-  },
-  {
-   "id": 61578,
-   "title": "Even the Student Council Has Its Holes!",
-   "title_jp": "Seitokai ni mo Ana wa Aru!",
-   "url": "https://myanimelist.net/anime/61578/Seitokai_ni_mo_Ana_wa_Aru",
-   "img": "https://cdn.myanimelist.net/images/anime/1877/160134.jpg",
-   "type": "TV",
-   "season": "",
-   "year": 2026,
-   "watched": 2,
-   "total": 12,
-   "score": 0,
-   "airing": true,
-   "updated": 1792820126
-  },
-  {
-   "id": 8675,
-   "title": "Student Council Staff Members",
-   "title_jp": "Seitokai Yakuindomo",
-   "url": "https://myanimelist.net/anime/8675/Seitokai_Yakuindomo",
-   "img": "https://cdn.myanimelist.net/images/anime/4/75550.jpg",
-   "type": "TV",
-   "season": "",
-   "year": 2010,
-   "watched": 6,
-   "total": 13,
-   "score": 0,
-   "airing": false,
-   "updated": 1792138777
   },
   {
    "id": 339,
@@ -262,11 +112,11 @@
    "type": "TV",
    "season": "",
    "year": 2014,
-   "watched": 3,
+   "watched": 2,
    "total": 11,
    "score": 0,
    "airing": false,
-   "updated": 1796398620
+   "updated": 1796400835
   }
  ],
  "favorites": [
@@ -521,6 +371,6 @@
    "updated": 1704398014
   }
  ],
- "updated_at": "2026-12-04T16:12:28.886Z",
- "checked_at": "2026-12-04T16:12:28.886Z"
+ "updated_at": "2026-12-04T16:15:33.299Z",
+ "checked_at": "2026-12-04T16:15:33.299Z"
 }
