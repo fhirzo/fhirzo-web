@@ -8,7 +8,7 @@
   "dropped": 13,
   "plan": 104,
   "total": 397,
-  "episodes": 2070,
+  "episodes": 2071,
   "mean": 7.5,
   "days": 36.1
  },
@@ -262,11 +262,11 @@
    "type": "TV",
    "season": "",
    "year": 2014,
-   "watched": 2,
+   "watched": 3,
    "total": 11,
    "score": 0,
    "airing": false,
-   "updated": 1796317030
+   "updated": 1796398620
   }
  ],
  "favorites": [
@@ -521,6 +521,6 @@
    "updated": 1704398014
   }
  ],
- "updated_at": "2026-12-04T15:19:33.715Z",
- "checked_at": "2026-12-04T15:19:33.715Z"
+ "updated_at": "2026-12-04T16:12:28.886Z",
+ "checked_at": "2026-12-04T16:12:28.886Z"
 }
