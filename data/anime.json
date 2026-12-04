@@ -10,7 +10,7 @@
   "total": 397,
   "episodes": 2070,
   "mean": 7.5,
-  "days": null
+  "days": 36.1
  },
  "watching": [
   {
@@ -269,8 +269,76 @@
    "updated": 1796317030
   }
  ],
- "favorites": [],
- "characters": [],
+ "favorites": [
+  {
+   "id": 55102,
+   "url": "https://myanimelist.net/anime/55102/Girls_Band_Cry",
+   "title": "Girls Band Cry",
+   "img": "https://cdn.myanimelist.net/images/anime/1711/140515.jpg",
+   "type": "TV",
+   "year": 2024,
+   "score": 10
+  },
+  {
+   "id": 54959,
+   "url": "https://myanimelist.net/anime/54959/BanG_Dream_Its_MyGO",
+   "title": "BanG Dream! It's MyGO!!!!!",
+   "img": "https://cdn.myanimelist.net/images/anime/1891/136948.jpg",
+   "type": "TV",
+   "year": 2023,
+   "score": 9
+  },
+  {
+   "id": 34798,
+   "url": "https://myanimelist.net/anime/34798/Yuru_Camp△",
+   "title": "Laid-Back Camp",
+   "img": "https://cdn.myanimelist.net/images/anime/4/89877.jpg",
+   "type": "TV",
+   "year": 2018,
+   "score": 8
+  },
+  {
+   "id": 7791,
+   "url": "https://myanimelist.net/anime/7791/K-On",
+   "title": "K-ON! Season 2",
+   "img": "https://cdn.myanimelist.net/images/anime/12/76121.jpg",
+   "type": "TV",
+   "year": 2010,
+   "score": 10
+  }
+ ],
+ "characters": [
+  {
+   "id": 264552,
+   "url": "https://myanimelist.net/character/264552/Koyuki_Hikawa",
+   "name": "Koyuki Hikawa",
+   "img": "https://cdn.myanimelist.net/images/characters/5/606958.jpg"
+  },
+  {
+   "id": 46165,
+   "url": "https://myanimelist.net/character/46165/Maki_Nishikino",
+   "name": "Maki Nishikino",
+   "img": "https://cdn.myanimelist.net/images/characters/9/196139.jpg"
+  },
+  {
+   "id": 227735,
+   "url": "https://myanimelist.net/character/227735/Taki_Shiina",
+   "name": "Taki Shiina",
+   "img": "https://cdn.myanimelist.net/images/characters/3/512383.jpg"
+  },
+  {
+   "id": 230309,
+   "url": "https://myanimelist.net/character/230309/Nina_Iseri",
+   "name": "Nina Iseri",
+   "img": "https://cdn.myanimelist.net/images/characters/4/512879.jpg"
+  },
+  {
+   "id": 19565,
+   "url": "https://myanimelist.net/character/19565/Yui_Hirasawa",
+   "name": "Yui Hirasawa",
+   "img": "https://cdn.myanimelist.net/images/characters/6/326131.jpg"
+  }
+ ],
  "top": [
   {
    "id": 7791,
@@ -453,6 +521,6 @@
    "updated": 1704398014
   }
  ],
- "updated_at": "2026-12-04T15:09:32.631Z",
- "checked_at": "2026-12-04T15:09:32.631Z"
+ "updated_at": "2026-12-04T15:19:33.715Z",
+ "checked_at": "2026-12-04T15:19:33.715Z"
 }
