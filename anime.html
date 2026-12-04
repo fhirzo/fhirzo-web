@@ -486,11 +486,15 @@ $$('.tools button').forEach(b=>b.addEventListener('click',()=>{sortBy=b.dataset.
   renderWatch();$('#watch').classList.add('in')}));
 $('#watchMore').onclick=()=>{allW=!allW;renderWatch();$('#watch').classList.add('in')};
 
-(async()=>{
-  for(const u of SOURCES){try{const r=await fetch(u+(u.startsWith('http')?'?t='+Date.now():''),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&typeof j==='object'){D=j;break}}}catch(e){}}
-  if(!D){['#watchEmpty','#favEmpty','#topEmpty'].forEach(s=>$(s).textContent='My anime list hasn’t synced yet — check back soon.');return}
-  renderStats();renderWatch();renderFavs();if(started)watchRv();
-})();
+let lastJson='';
+async function loadAnime(first){let got=null;
+  for(const u of SOURCES){try{const r=await fetch(u+(u.startsWith('http')?'?t='+Date.now():''),{cache:'no-store'});if(r.ok){const t=await r.text();const j=JSON.parse(t);if(j&&typeof j==='object'){got={j,t};break}}}catch(e){}}
+  if(got&&got.t===lastJson)return;if(got){lastJson=got.t;D=got.j}
+  if(!D){if(!first)return;['#watchEmpty','#favEmpty','#topEmpty'].forEach(s=>$(s).textContent='My anime list hasn’t synced yet — check back soon.');return}
+  renderStats();renderWatch();renderFavs();if(started)watchRv();if(!first){$('#watch').classList.add('in')}
+}
+loadAnime(true);
+setInterval(()=>{if(!document.hidden)loadAnime(false)},5*60*1000);
 }
 </script>
 </body>
