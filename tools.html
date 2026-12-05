@@ -93,6 +93,10 @@ input:focus,select:focus{outline:none;border-color:var(--red)}
     <a class="tile" href="#convert"><span class="k">07</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg><h3>CONVERT &amp; COMPRESS</h3><p>PNG ↔ JPG ↔ WebP, iPhone HEIC → JPG, resize, compress, crop, rotate. Strips hidden photo info.</p></a>
     <a class="tile" href="#bg"><span class="k">08</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="M2 3l20 18" stroke-dasharray="2 2"/></svg><h3>REMOVE BACKGROUND</h3><p>Cut out a person or object automatically. Transparent PNG or a new colour.</p></a><a class="tile" href="#wm"><span class="k">09</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16"/><path d="M7 16h10M9 12h6"/></svg><h3>WATERMARK &amp; CAPTION</h3><p>Stamp your フィルゾ logo or text onto photos, in a batch.</p></a><a class="tile" href="#colour"><span class="k">10</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-2 0-3 3 0 5-2 2-4 2-5c0-3.5-4-6-9-6z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="11" cy="7" r="1.2"/><circle cx="16" cy="8.5" r="1.2"/></svg><h3>COLOUR PICKER</h3><p>Pick colours from any image and copy the hex codes. Gets the image’s palette too.</p></a>
   </div>
+  <p class="grp">VIDEO &amp; AUDIO</p>
+  <div class="tiles">
+    <a class="tile" href="#vconvert"><span class="k">13</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="14" height="14"/><path d="M16 10l6-3v10l-6-3"/></svg><h3>CONVERT VIDEO</h3><p>MOV or MKV → MP4, or pull the sound out as MP3.</p></a><a class="tile" href="#vtrim"><span class="k">14</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg><h3>TRIM</h3><p>Cut a clip by choosing start and end times.</p></a><a class="tile" href="#vcompress"><span class="k">15</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg><h3>COMPRESS VIDEO</h3><p>Shrink a video to fit a size, like 10 MB for Discord.</p></a><a class="tile" href="#vgif"><span class="k">16</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14"/><path d="M7 10v4M11 10h-2v4h2v-2M14 10v4M17 10h2M17 10v4M17 12h1.5"/></svg><h3>VIDEO → GIF</h3><p>Turn a few seconds of video into a GIF. Instant, no download.</p></a><a class="tile" href="#gif2mp4"><span class="k">17</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg><h3>GIF → MP4</h3><p>Turn a GIF into a much smaller MP4 video.</p></a><a class="tile" href="#vframe"><span class="k">18</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18"/><path d="M3 9h18M9 21V9"/></svg><h3>GRAB A FRAME</h3><p>Save any moment of a video as a full-quality PNG.</p></a>
+  </div>
   <p class="grp">MAKE</p>
   <div class="tiles">
     <a class="tile" href="#qr"><span class="k">11</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg><h3>QR CODE</h3><p>Links, text or Wi-Fi login, with your logo in the middle. PNG or SVG.</p></a><a class="tile" href="#gif"><span class="k">12</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14"/><path d="M10 9.5v5l4-2.5z" fill="currentColor"/></svg><h3>GIF MAKER</h3><p>Turn several images into an animated GIF.</p></a>
@@ -447,6 +451,50 @@ input[type=range].rg{width:100%;accent-color:var(--red);margin-top:12px}
   </div>
 </section>
 
+<style>
+.vstage video,.vstage img{max-width:100%;max-height:60vh;display:block;background:#000}
+.tline{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
+.tline .btn{min-height:44px;padding:8px 12px;font-size:12px}
+.vnote{color:var(--grey);font-size:14px;margin:8px 0 0}
+</style>
+<section class="tool" id="t-video">
+  <div class="thead"><h2>VIDEO &amp; AUDIO</h2><a class="btn ghost back" href="#">← ALL TOOLS</a></div>
+  <div class="seg" id="vMode" role="tablist" aria-label="Video tools">
+    <button data-m="convert" class="on">CONVERT</button><button data-m="trim">TRIM</button><button data-m="compress">COMPRESS</button>
+    <button data-m="vgif">VIDEO → GIF</button><button data-m="gif2mp4">GIF → MP4</button><button data-m="frame">GRAB FRAME</button></div>
+  <label class="drop small" id="vDrop" style="margin-top:14px"><input type="file" id="vFile" accept="video/*,.mkv,.mov,.mp4,.webm,.avi,.m4v,.gif,audio/*" aria-label="Choose a video"><div><b id="vDropT">CHOOSE A VIDEO</b><small id="vDropS">MP4, MOV, MKV, WebM, AVI…</small></div></label>
+  <div class="split2" id="vUI" hidden>
+    <div class="stage vstage"><video id="vPlayer" controls playsinline preload="metadata"></video><img id="vGif" alt="Your GIF" hidden><p class="vnote" id="vPlayNote" hidden>This browser can’t preview this file, but converting still works.</p></div>
+    <div class="panel">
+      <p class="mt" id="vInfo" style="margin:0 0 12px;color:var(--grey)"></p>
+      <div data-v="convert">
+        <div class="opt"><label>CONVERT TO<select id="vTo"><option value="mp4">MP4 video (plays everywhere)</option><option value="mp3">MP3 audio</option><option value="m4a">M4A audio (AAC)</option><option value="wav">WAV audio (lossless)</option><option value="mute">MP4 video without sound</option></select></label></div>
+        <label class="chk"><input type="checkbox" id="vFast" checked>Fast mode — keep the original quality when possible</label>
+      </div>
+      <div data-v="trim vgif" hidden>
+        <div class="tline opt"><label>START (m:ss)<input type="text" id="vStart" value="0:00" inputmode="decimal"></label><button class="btn ghost" data-set="vStart" type="button">USE PLAYER TIME</button></div>
+        <div class="tline opt" data-v="trim"><label>END (m:ss)<input type="text" id="vEnd" value="0:10" inputmode="decimal"></label><button class="btn ghost" data-set="vEnd" type="button">USE PLAYER TIME</button></div>
+      </div>
+      <div data-v="trim" hidden><label class="chk"><input type="checkbox" id="vExact" checked>Exact cut (slower). Untick for an instant cut that may start a second early.</label></div>
+      <div data-v="vgif" hidden><div class="opts" style="margin:0">
+        <div class="opt"><label>LENGTH<select id="gLen"><option value="2">2 s</option><option value="3" selected>3 s</option><option value="5">5 s</option><option value="8">8 s</option><option value="12">12 s</option></select></label></div>
+        <div class="opt"><label>SMOOTHNESS<select id="gFps"><option value="8">8 fps (small)</option><option value="12" selected>12 fps</option><option value="15">15 fps (smooth)</option></select></label></div>
+        <div class="opt"><label>WIDTH<select id="gW"><option value="320">320 px</option><option value="480" selected>480 px</option><option value="640">640 px</option></select></label></div></div></div>
+      <div data-v="compress" hidden>
+        <div class="opt"><label>MAKE IT SMALLER THAN<select id="vTarget"><option value="9.5">10 MB (Discord free)</option><option value="24">25 MB</option><option value="48" selected>50 MB</option><option value="95">100 MB</option><option value="c">Custom…</option></select></label></div>
+        <div class="opt" id="vCustomW" hidden><label>SIZE IN MB<input type="number" id="vCustom" value="20" min="1" step="1"></label></div>
+        <p class="vnote" id="vEst"></p>
+      </div>
+      <div data-v="frame" hidden><p class="vnote" style="margin-top:0">Pause the video on the moment you want (use , and . keys to step frame by frame), then grab it.</p></div>
+      <div class="row"><button class="btn" id="vGo">CONVERT</button></div>
+      <div class="bar" id="vBar" hidden><i></i></div>
+      <p class="msg" id="vMsg"></p>
+    </div>
+  </div>
+  <ul class="res" id="vOut"></ul>
+  <p class="vnote">Convert, trim, compress and GIF → MP4 use FFmpeg inside your browser. The first time, it downloads the converter (about 31 MB). Big or long videos are slow and can run out of memory — under a few minutes works best. Video → GIF and Grab frame work instantly with no download.</p>
+</section>
+
 </main>
 
 <script src="config.js"></script>
@@ -524,11 +572,12 @@ async function thumbOf(f){try{const bm=await decode(f),c=document.createElement(
   c.width=Math.max(1,Math.round(bm.width*k));c.height=Math.max(1,Math.round(bm.height*k));c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.7)}catch(e){return ''}}
 
 /* ---------- routing + login ---------- */
-const TOOLS=['edit','merge','split','organise','img2pdf','pdf2img','convert','qr','bg','wm','gif','colour'];
+const TOOLS=['edit','merge','split','organise','img2pdf','pdf2img','convert','qr','bg','wm','gif','colour','video'];
+const VMAP={vconvert:'convert',vtrim:'trim',vcompress:'compress',vgif:'vgif',gif2mp4:'gif2mp4',vframe:'frame'};
 let ownerOk=false;
-function route(){const h=location.hash.slice(1);
+function route(){let h=location.hash.slice(1);const vm=VMAP[h];if(vm)h='video';
   $('#checking').hidden=checked;$('#gate').hidden=ownerOk||!checked;$('#home').hidden=!ownerOk||TOOLS.includes(h);
-  TOOLS.forEach(t=>$('#t-'+t).classList.toggle('on',ownerOk&&t===h));scrollTo(0,0);if(ownerOk&&h==='qr')setTimeout(()=>qrRefresh(),0)}
+  TOOLS.forEach(t=>$('#t-'+t).classList.toggle('on',ownerOk&&t===h));scrollTo(0,0);if(ownerOk&&h==='qr')setTimeout(()=>qrRefresh(),0);if(ownerOk&&vm)setTimeout(()=>vSetMode(vm),0)}
 addEventListener('hashchange',route);
 let sb=null,checked=false;
 const isOwnerEmail=em=>!!em&&!!C.OWNER_EMAIL&&String(em).toLowerCase()===String(C.OWNER_EMAIL).trim().toLowerCase();
@@ -1166,6 +1215,133 @@ function cpSave(h){if(!cp.saved.includes(h))cp.saved.unshift(h);cp.saved=cp.save
 $('#cpPick').addEventListener('click',e=>{const p=cpAt(e);if(p)cpSave(p.h)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b)copyText(b.dataset.copy,b)});
 if('EyeDropper' in window){$('#cpEye').hidden=false;$('#cpEye').onclick=async()=>{try{const r=await new EyeDropper().open();$('#cpUI').hidden=false;cpSave(r.sRGBHex.toUpperCase())}catch(e){}}}
+
+
+/* =====================================================================
+   13 VIDEO & AUDIO — FFmpeg (WebAssembly) for encoding, the browser itself for GIF + frames
+   ===================================================================== */
+/* ---------- FFmpeg command builder (pure: tested against the real ffmpeg) ---------- */
+const ENC_MP4=['-c:v','libx264','-preset','veryfast','-crf','23','-pix_fmt','yuv420p','-vf','scale=trunc(iw/2)*2:trunc(ih/2)*2','-c:a','aac','-b:a','160k','-movflags','+faststart'];
+const MAPS=['-map','0:v:0?','-map','0:a:0?'];
+function vidArgs(mode,o,IN,OUT){
+  const t=n=>String(Math.max(0,Math.round(n*1000)/1000));
+  if(mode==='convert'){
+    if(o.to==='mp3')return ['-i',IN,'-vn','-c:a','libmp3lame','-b:a','192k',OUT];
+    if(o.to==='m4a')return ['-i',IN,'-vn','-c:a','aac','-b:a','192k',OUT];
+    if(o.to==='wav')return ['-i',IN,'-vn','-c:a','pcm_s16le',OUT];
+    if(o.to==='mute')return o.fast?['-i',IN,'-map','0:v:0','-an','-c:v','copy','-movflags','+faststart',OUT]:['-i',IN,'-map','0:v:0','-an',...ENC_MP4.filter((x,i,a)=>!(x==='-c:a'||a[i-1]==='-c:a'||x==='-b:a'||a[i-1]==='-b:a')),OUT];
+    return o.fast?['-i',IN,...MAPS,'-c','copy','-movflags','+faststart',OUT]:['-i',IN,...MAPS,...ENC_MP4,OUT]}
+  if(mode==='trim'){const pre=['-ss',t(o.start),'-to',t(o.end),'-i',IN,...MAPS];
+    return o.exact?[...pre,...ENC_MP4,OUT]:[...pre,'-c','copy','-avoid_negative_ts','make_zero','-movflags','+faststart',OUT]}
+  if(mode==='compress'){const total=o.targetMB*8192*0.92/Math.max(1,o.duration),a=total<600?64:total<1500?96:128,v=Math.max(80,Math.floor(total-a)),
+      h=v<450?480:v<1100?720:1080;
+    return ['-i',IN,...MAPS,'-c:v','libx264','-preset','veryfast','-b:v',v+'k','-maxrate',Math.round(v*1.25)+'k','-bufsize',Math.round(v*2)+'k',
+      '-vf',`scale=-2:'min(${h},ih)'`,'-pix_fmt','yuv420p','-c:a','aac','-b:a',a+'k','-ac','2','-movflags','+faststart',OUT]}
+  if(mode==='gif2mp4')return ['-i',IN,'-movflags','+faststart','-pix_fmt','yuv420p','-vf','scale=trunc(iw/2)*2:trunc(ih/2)*2','-c:v','libx264','-preset','veryfast','-crf','22',OUT];
+  throw new Error('Unknown mode')}
+
+const FFV={pkg:'https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/',core:'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm/'};
+let ffP=null,ffLog=[];
+async function fetchBlobURL(url,type,onProg){const r=await fetch(url);if(!r.ok)throw new Error('download failed');
+  const total=+r.headers.get('content-length')||0;if(!r.body||!total||!onProg)return URL.createObjectURL(new Blob([await r.arrayBuffer()],{type}));
+  const rd=r.body.getReader(),parts=[];let got=0;for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;onProg(got,total)}
+  return URL.createObjectURL(new Blob(parts,{type}))}
+function FFM(onProg){return ffP||(ffP=(async()=>{
+  const {FFmpeg}=await import(FFV.pkg+'index.js'),ff=new FFmpeg();
+  const classWorkerURL=URL.createObjectURL(new Blob([`import "${FFV.pkg}worker.js";`],{type:'text/javascript'}));
+  const coreURL=await fetchBlobURL(FFV.core+'ffmpeg-core.js','text/javascript'),wasmURL=await fetchBlobURL(FFV.core+'ffmpeg-core.wasm','application/wasm',onProg);
+  ff.on('log',({message})=>{ffLog.push(message);if(ffLog.length>400)ffLog.shift()});
+  await ff.load({coreURL,wasmURL,classWorkerURL});return ff})().catch(e=>{ffP=null;throw new Error('Could not load the video converter — check your internet connection and try again.')}))}
+
+const vs={file:null,mode:'convert',url:'',dur:0,probe:null,res:[]};
+const fmtT=s=>{s=Math.max(0,s);const m=Math.floor(s/60),r=s-m*60;return m+':'+(r<10?'0':'')+r.toFixed(r%1?1:0)};
+const parseT=v=>{v=String(v).trim();if(!v)return NaN;const p=v.split(':').map(Number);if(p.some(isNaN))return NaN;return p.reduce((a,b)=>a*60+b,0)};
+const vExt=n=>((n.match(/\.([a-z0-9]{2,5})$/i)||[])[1]||'mp4').toLowerCase();
+const VLABEL={convert:'CONVERT',trim:'CUT CLIP',compress:'COMPRESS',vgif:'MAKE GIF',gif2mp4:'CONVERT TO MP4',frame:'GRAB THIS FRAME'};
+function vModeUI(){const m=vs.mode;$$('#t-video [data-v]').forEach(el=>el.hidden=!el.dataset.v.split(' ').includes(m));
+  $('#vGo').textContent=VLABEL[m];const gif=m==='gif2mp4';$('#vDropT').textContent=gif?'CHOOSE A GIF':'CHOOSE A VIDEO';$('#vDropS').textContent=gif?'animated .gif file':'MP4, MOV, MKV, WebM, AVI…';
+  $('#vFile').accept=gif?'image/gif,.gif':'video/*,.mkv,.mov,.mp4,.webm,.avi,.m4v,audio/*';
+  if(vs.file&&gif!==/gif/i.test(vs.file.type+vs.file.name)){vs.file=null;$('#vUI').hidden=true}vEstimate()}
+segInit($('#vMode'),b=>{vs.mode=b.dataset.m;history.replaceState(null,'','#'+({convert:'vconvert',trim:'vtrim',compress:'vcompress',vgif:'vgif',gif2mp4:'gif2mp4',frame:'vframe'}[vs.mode]));vModeUI()});
+function vSetMode(m){vs.mode=m;$$('#vMode button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));vModeUI()}
+dropzone($('#vDrop'),files=>{const f=files[0];if(!f)return;vs.file=f;vs.probe=null;vs.dur=0;if(vs.url)URL.revokeObjectURL(vs.url);vs.url=URL.createObjectURL(f);
+  const gif=/gif/i.test(f.type)||/\.gif$/i.test(f.name),pl=$('#vPlayer');$('#vUI').hidden=false;say($('#vMsg'),'');
+  $('#vGif').hidden=!gif;pl.hidden=gif;$('#vPlayNote').hidden=true;
+  if(gif){$('#vGif').src=vs.url;if(vs.mode!=='gif2mp4')vSetMode('gif2mp4')}else{pl.src=vs.url;if(vs.mode==='gif2mp4')vSetMode('convert')}
+  $('#vInfo').textContent=`${f.name} · ${size(f.size)}`;vEstimate()});
+$('#vPlayer').addEventListener('loadedmetadata',e=>{const p=e.target;vs.dur=isFinite(p.duration)?p.duration:0;
+  $('#vInfo').textContent=`${vs.file.name} · ${size(vs.file.size)} · ${fmtT(vs.dur)}${p.videoWidth?` · ${p.videoWidth}×${p.videoHeight}`:''}`;
+  if(vs.dur){$('#vEnd').value=fmtT(Math.min(vs.dur,10));}vEstimate()});
+$('#vPlayer').addEventListener('error',()=>{if(vs.file&&!$('#vPlayer').hidden)$('#vPlayNote').hidden=false});
+$('#t-video').addEventListener('click',e=>{const b=e.target.closest('[data-set]');if(b)$('#'+b.dataset.set).value=fmtT($('#vPlayer').currentTime)});
+$('#vTarget').onchange=()=>{$('#vCustomW').hidden=$('#vTarget').value!=='c';vEstimate()};$('#vCustom').oninput=vEstimate;
+const vTargetMB=()=>$('#vTarget').value==='c'?Math.max(1,+$('#vCustom').value||10):+$('#vTarget').value;
+function vEstimate(){if(vs.mode!=='compress'||!vs.file)return;const t=vTargetMB();
+  $('#vEst').textContent=vs.file.size<=t*1048576?'This video is already smaller than that.':vs.dur?`About ${Math.round(t*8192*.92/vs.dur)} kbps — ${t*8192*.92/vs.dur<700?'expect visibly lower quality (it’ll be shrunk to 480p)':t*8192*.92/vs.dur<1600?'it’ll be shrunk to 720p':'should look good'}.`:''}
+addEventListener('keydown',e=>{if(!$('#t-video').classList.contains('on')||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const p=$('#vPlayer');if(p.hidden||!vs.file)return;
+  if(e.key===','||e.key==='.'){e.preventDefault();p.pause();p.currentTime=Math.max(0,p.currentTime+(e.key===','?-1:1)/30)}});
+
+/* progress + messages */
+const vBar=p=>{const b=$('#vBar');b.hidden=p==null;if(p!=null)b.firstElementChild.style.width=Math.round(Math.max(0,Math.min(1,p))*100)+'%'};
+function vResult(blob,name,kind){const url=URL.createObjectURL(blob);vs.res.push(url);
+  const pv=kind==='img'?`<img src="${url}" alt="">`:kind==='video'?`<video src="${url}" muted playsinline preload="metadata" style="width:56px;height:56px;object-fit:cover;background:#000"></video>`:'<div class="th">♪</div>';
+  $('#vOut').insertAdjacentHTML('afterbegin',`<li>${pv}<div><div class="nm">${esc(name)}</div><div class="mt">${size(blob.size)}${vs.file?` · was ${size(vs.file.size)}`:''}</div></div><div class="mini"><a href="${url}" download="${esc(name)}">DOWNLOAD</a><a href="${url}" target="_blank" rel="noopener">OPEN</a></div></li>`)}
+
+/* FFmpeg jobs */
+async function ffProbe(ff,IN){ffLog=[];try{await ff.exec(['-hide_banner','-i',IN])}catch(e){}const L=ffLog.join('\n');
+  const d=L.match(/Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)/),v=L.match(/Stream #\d+:\d+[^:]*: Video: (\w+)/),a=L.match(/Stream #\d+:\d+[^:]*: Audio: (\w+)/);
+  return {dur:d?(+d[1])*3600+(+d[2])*60+(+d[3]):0,v:v?v[1]:'',a:a?a[1]:''}}
+async function ffRun(){const m=$('#vMsg'),f=vs.file,mode=vs.mode;
+  if(mode==='trim'){const s0=parseT($('#vStart').value),e0=parseT($('#vEnd').value);if(!(e0>s0))throw new Error('The end time must be after the start time (use m:ss, like 1:05).');if(vs.dur&&s0>=vs.dur)throw new Error('The start time is past the end of the video.')}
+  if(mode==='compress'&&f.size<=vTargetMB()*1048576)throw new Error('This video is already smaller than that — nothing to do.');
+  say(m,'Loading the video converter…');vBar(0);
+  const ff=await FFM((g,t)=>{vBar(g/t);say(m,`Downloading the video converter… ${Math.round(g/1048576)} / ${Math.round(t/1048576)} MB (first time only)`)});
+  const ext=vExt(f.name),IN='in.'+ext;say(m,'Reading your file…');vBar(0);
+  await ff.writeFile(IN,new Uint8Array(await f.arrayBuffer()));
+  try{if(!vs.probe)vs.probe=await ffProbe(ff,IN);const dur=vs.dur||vs.probe.dur;
+    const o={};let outExt='mp4',kind='video',suffix='';
+    if(mode==='convert'){o.to=$('#vTo').value;o.fast=$('#vFast').checked;
+      const okV=/^h264$/.test(vs.probe.v),okA=!vs.probe.a||/^(aac|mp3)$/.test(vs.probe.a);
+      if(o.to==='mp4'&&!(okV&&okA))o.fast=false;if(o.to==='mute'&&!okV)o.fast=false;
+      outExt={mp4:'mp4',mute:'mp4',mp3:'mp3',m4a:'m4a',wav:'wav'}[o.to];kind=/mp3|m4a|wav/.test(outExt)?'audio':'video';suffix=o.to==='mute'?'-nosound':''}
+    else if(mode==='trim'){o.start=parseT($('#vStart').value);o.end=parseT($('#vEnd').value);o.exact=$('#vExact').checked;
+      if(!(o.end>o.start))throw new Error('The end time must be after the start time (use m:ss, like 1:05).');if(dur&&o.start>=dur)throw new Error('The start time is past the end of the video.');
+      if(!/^h264$/.test(vs.probe.v)||(vs.probe.a&&!/^(aac|mp3)$/.test(vs.probe.a)))o.exact=true;suffix='-clip'}
+    else if(mode==='compress'){if(!dur)throw new Error('Couldn’t read how long this video is.');o.targetMB=vTargetMB();o.duration=dur;suffix='-small';
+      if(f.size<=o.targetMB*1048576)throw new Error('This video is already smaller than that — nothing to do.')}
+    else if(mode==='gif2mp4'){suffix=''}
+    const OUT='out.'+outExt,args=vidArgs(mode,o,IN,OUT),total=mode==='trim'?(o.end-o.start):dur;
+    const onP=({time})=>{if(total>0&&time>0){vBar(time/1e6/total);say(m,`Working… ${Math.min(99,Math.round(time/1e6/total*100))}%`)}};
+    ff.on('progress',onP);say(m,'Working…');
+    let code=await ff.exec(args);
+    if(code!==0&&(o.fast||(mode==='trim'&&!o.exact))){o.fast=false;o.exact=true;say(m,'Re-encoding for best compatibility…');code=await ff.exec(vidArgs(mode,o,IN,OUT))}
+    ff.off('progress',onP);if(code!==0)throw new Error('The converter couldn’t process this file.');
+    const data=await ff.readFile(OUT);try{await ff.deleteFile(OUT)}catch(e){}
+    const type={mp4:'video/mp4',mp3:'audio/mpeg',m4a:'audio/mp4',wav:'audio/wav'}[outExt],blob=new Blob([data.buffer],{type});
+    vResult(blob,base(f.name)+suffix+'.'+outExt,kind);vBar(null);
+    say(m,mode==='compress'&&blob.size>o.targetMB*1048576?`Done, but it’s still ${size(blob.size)} — try a smaller target.`:'Done! Your file is at the top of the list below.','ok')}
+  finally{try{await ff.deleteFile(IN)}catch(e){}}}
+
+/* browser-only jobs */
+function seekTo(v,t){return new Promise((res,rej)=>{const ok=()=>{v.removeEventListener('seeked',ok);res()};v.addEventListener('seeked',ok);v.currentTime=t;setTimeout(()=>{v.removeEventListener('seeked',ok);res()},4000)})}
+async function grabFrame(){const p=$('#vPlayer');if(!p.videoWidth)throw new Error('This browser can’t show this video’s frames. Convert it to MP4 first.');
+  p.pause();const c=document.createElement('canvas');c.width=p.videoWidth;c.height=p.videoHeight;c.getContext('2d').drawImage(p,0,0);
+  vResult(await canvasBlob(c,'image/png'),`${base(vs.file.name)}-${fmtT(p.currentTime).replace(':','m')}s.png`,'img');say($('#vMsg'),`Frame at ${fmtT(p.currentTime)} saved.`,'ok')}
+async function videoToGif(){const m=$('#vMsg'),p=$('#vPlayer');if(!p.videoWidth)throw new Error('This browser can’t show this video’s frames. Convert it to MP4 first.');
+  const start=parseT($('#vStart').value)||0,len=+$('#gLen').value,fps=+$('#gFps').value,W=+$('#gW').value,H=Math.round(W*p.videoHeight/p.videoWidth/2)*2;
+  const end=Math.min(start+len,vs.dur||start+len),n=Math.max(2,Math.round((end-start)*fps));if(start>=(vs.dur||Infinity))throw new Error('The start time is past the end of the video.');
+  p.pause();const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.src=vs.url;
+  await new Promise((res,rej)=>{v.onloadeddata=res;v.onerror=()=>rej(new Error('Could not read this video.'))});
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true}),frames=[];
+  for(let i=0;i<n;i++){await seekTo(v,start+i/fps);x.drawImage(v,0,0,W,H);frames.push(x.getImageData(0,0,W,H));vBar(i/n*.8);say(m,`Capturing frame ${i+1} of ${n}…`)}
+  say(m,'Building the GIF…');await new Promise(r=>setTimeout(r,20));
+  const blob=new Blob([gifEncode(frames,W,H,{delay:1000/fps,loop:0})],{type:'image/gif'});vBar(null);
+  vResult(blob,`${base(vs.file.name)}.gif`,'img');$('#vGif').src=URL.createObjectURL(blob);$('#vGif').hidden=false;say(m,`Done — ${n} frames, ${W}×${H}, ${size(blob.size)}.`,'ok')}
+
+$('#vGo').onclick=async()=>{const m=$('#vMsg');if(!vs.file)return say(m,'Choose a file first.','err');const b=$('#vGo');b.disabled=true;
+  try{if(vs.mode==='frame')await grabFrame();else if(vs.mode==='vgif')await videoToGif();else await ffRun()}
+  catch(e){vBar(null);say(m,e.message||'Something went wrong.','err')}finally{b.disabled=false}};
+vModeUI();
 
 }
 </script>
