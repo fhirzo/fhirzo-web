@@ -309,6 +309,8 @@ footer{background:#000;color:#fff;overflow:hidden}
 .copy button:hover{border-color:var(--red);color:var(--red)}
 .copy a.adm{border:1px solid #444;color:var(--grey);font:700 12px Barlow;padding:6px 10px;letter-spacing:.1em;text-decoration:none}.copy a.adm:hover{border-color:var(--red);color:var(--red)}
 #top{position:fixed;right:calc(var(--rail) + 34px);bottom:24px;width:52px;height:52px;background:var(--red);color:#fff;border:0;font:900 22px Barlow;z-index:30;opacity:0;pointer-events:none;transform:translateY(20px);transition:.3s}
+.fab{position:fixed;left:18px;bottom:24px;z-index:30;width:52px;height:52px;background:#000;color:#fff;display:none;place-items:center;border:3px solid var(--red);transition:transform .25s cubic-bezier(.3,1.8,.5,1),background .2s}
+body.isowner .fab{display:grid}.fab:hover{background:var(--red);transform:translateY(-3px) rotate(-6deg)}.fab svg{width:24px;height:24px}
 #top.show{opacity:1;pointer-events:auto;transform:none}#top:hover{background:#000}
 @media(max-width:1100px){#top{right:18px}}
 @media(max-width:700px){.fin{grid-template-columns:1fr;justify-items:center;text-align:center}}
@@ -326,6 +328,7 @@ footer{background:#000;color:#fff;overflow:hidden}
   <div class="copy"><span>© <span id="yr">2026</span> <b>@fhirzo</b>. All rights reserved.</span><a class="adm" href="index.html#admin">ADMIN</a></div>
 </footer>
 <button id="top" aria-label="Back to top">↑</button>
+<a class="fab" href="drop.html" aria-label="Drop and link (private)" title="Drop &amp; link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></a>
 
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -429,6 +432,8 @@ else{
 (async()=>{try{
   const C=window.FZ_CONFIG||{};if(!C.SUPABASE_URL||!C.SUPABASE_KEY||!window.supabase)return;
   const sb=window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_KEY);
+  try{const ss=await sb.auth.getSession(),em=(ss.data.session&&ss.data.session.user.email)||'';
+    if(em&&C.OWNER_EMAIL&&em.toLowerCase()===String(C.OWNER_EMAIL).trim().toLowerCase())document.body.classList.add('isowner')}catch(e){}
   const r=await sb.from('site').select('data').eq('id',1).maybeSingle();const cfg=(r.data&&r.data.data)||{};
   const pub=p=>sb.storage.from('media').getPublicUrl(p).data.publicUrl;
   if(cfg.chara){const ch=$('#chara');ch.className='chara';ch.innerHTML=`<img src="${esc(pub(cfg.chara))}" alt="">`}

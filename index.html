@@ -303,6 +303,8 @@ footer{background:#000;color:#fff;overflow:hidden}
 .copy button{background:none;border:1px solid #444;color:var(--grey);font:700 12px Barlow;padding:6px 10px;letter-spacing:.1em}
 .copy button:hover{border-color:var(--red);color:var(--red)}
 #top{position:fixed;right:calc(var(--rail) + 34px);bottom:24px;width:52px;height:52px;background:var(--red);color:#fff;border:0;font:900 22px Barlow;z-index:30;opacity:0;pointer-events:none;transform:translateY(20px);transition:.3s}
+.fab{position:fixed;left:18px;bottom:24px;z-index:30;width:52px;height:52px;background:#000;color:#fff;display:none;place-items:center;border:3px solid var(--red);transition:transform .25s cubic-bezier(.3,1.8,.5,1),background .2s}
+body.isowner .fab{display:grid}.fab:hover{background:var(--red);transform:translateY(-3px) rotate(-6deg)}.fab svg{width:24px;height:24px}
 #top.show{opacity:1;pointer-events:auto;transform:none}#top:hover{background:#000}
 @media(max-width:1100px){#top{right:18px}}
 @media(max-width:700px){.fin{grid-template-columns:1fr;justify-items:center;text-align:center}}
@@ -320,6 +322,7 @@ footer{background:#000;color:#fff;overflow:hidden}
   <div class="copy"><span>© <span id="yr">2026</span> <b>@fhirzo</b>. All rights reserved.</span><button data-open="news">ADMIN</button></div>
 </footer>
 <button id="top" aria-label="Back to top">↑</button>
+<a class="fab" href="drop.html" aria-label="Drop and link (private)" title="Drop &amp; link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></a>
 
 <style>
 .ov{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:16px}
