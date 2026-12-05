@@ -53,7 +53,8 @@ input:focus,select:focus{outline:none;border-color:var(--red)}
 </style>
 <div class="top"><img src="logo.png" alt="フィルゾ"><span class="tag">PRIVATE · TOOLBOX</span><a href="index.html">← BACK TO SITE</a></div>
 <main>
-<section id="gate">
+<p class="sub" id="checking">Checking your login…</p>
+<section id="gate" hidden>
   <h1 class="big">STAFF <span>ONLY</span></h1>
   <p class="sub">This area is private.</p>
   <form class="login" id="login">
@@ -379,18 +380,24 @@ async function thumbOf(f){try{const bm=await decode(f),c=document.createElement(
 const TOOLS=['edit','merge','split','organise','img2pdf','pdf2img','convert'];
 let ownerOk=false;
 function route(){const h=location.hash.slice(1);
-  $('#gate').hidden=ownerOk;$('#home').hidden=!ownerOk||TOOLS.includes(h);
+  $('#checking').hidden=checked;$('#gate').hidden=ownerOk||!checked;$('#home').hidden=!ownerOk||TOOLS.includes(h);
   TOOLS.forEach(t=>$('#t-'+t).classList.toggle('on',ownerOk&&t===h));scrollTo(0,0)}
 addEventListener('hashchange',route);
-let sb=null;
-async function refresh(){let em='';try{const r=await sb.auth.getSession();em=(r.data.session&&r.data.session.user.email)||''}catch(e){}
-  ownerOk=!!em&&!!C.OWNER_EMAIL&&em.toLowerCase()===String(C.OWNER_EMAIL).trim().toLowerCase();route();return ownerOk}
+let sb=null,checked=false;
+const isOwnerEmail=em=>!!em&&!!C.OWNER_EMAIL&&String(em).toLowerCase()===String(C.OWNER_EMAIL).trim().toLowerCase();
+const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))]);
+/* Use the session Supabase hands us directly — never ask Supabase again from inside its own callback (that can freeze). */
+function applySession(s){checked=true;ownerOk=isOwnerEmail(s&&s.user&&s.user.email);route();return ownerOk}
 $('#login').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=$('#lMsg');if(!sb)return say(m,'Site settings missing (config.js).','err');
-  say(m,'Logging in…');const r=await sb.auth.signInWithPassword({email:f.em.value.trim(),password:f.pw.value});
+  say(m,'Logging in…');let r;
+  try{r=await withTimeout(sb.auth.signInWithPassword({email:f.em.value.trim(),password:f.pw.value}),20000)}
+  catch(err){return say(m,'Login is taking too long — refresh the page and try again.','err')}
   if(r.error)return say(m,'Wrong email or password.','err');f.pw.value='';
-  if(!(await refresh())){say(m,'This account is not the site owner.','err');await sb.auth.signOut()}});
-(async()=>{if(!C.SUPABASE_URL||!C.SUPABASE_KEY||!window.supabase){route();say($('#lMsg'),'Site settings missing (config.js).','err');return}
-  sb=window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_KEY);sb.auth.onAuthStateChange(()=>{setTimeout(refresh,0)});await refresh()})();
+  if(!applySession(r.data.session)){say(m,'This account is not the site owner.','err');sb.auth.signOut()}else say(m,'')});
+(async()=>{if(!C.SUPABASE_URL||!C.SUPABASE_KEY||!window.supabase){checked=true;route();say($('#lMsg'),'Site settings missing (config.js).','err');return}
+  sb=window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_KEY);
+  sb.auth.onAuthStateChange((ev,session)=>{setTimeout(()=>applySession(session),0)});
+  setTimeout(async()=>{if(checked)return;try{const r=await withTimeout(sb.auth.getSession(),8000);applySession(r.data.session)}catch(e){checked=true;route()}},2000)})();
 
 /* =====================================================================
    01 EDIT PDF
