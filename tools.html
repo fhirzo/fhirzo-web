@@ -390,7 +390,7 @@ $('#login').addEventListener('submit',async e=>{e.preventDefault();const f=e.tar
   if(r.error)return say(m,'Wrong email or password.','err');f.pw.value='';
   if(!(await refresh())){say(m,'This account is not the site owner.','err');await sb.auth.signOut()}});
 (async()=>{if(!C.SUPABASE_URL||!C.SUPABASE_KEY||!window.supabase){route();say($('#lMsg'),'Site settings missing (config.js).','err');return}
-  sb=window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_KEY);sb.auth.onAuthStateChange(()=>refresh());await refresh()})();
+  sb=window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_KEY);sb.auth.onAuthStateChange(()=>{setTimeout(refresh,0)});await refresh()})();
 
 /* =====================================================================
    01 EDIT PDF
