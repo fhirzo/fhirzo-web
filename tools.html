@@ -91,6 +91,11 @@ input:focus,select:focus{outline:none;border-color:var(--red)}
   <p class="grp">IMAGES</p>
   <div class="tiles">
     <a class="tile" href="#convert"><span class="k">07</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg><h3>CONVERT &amp; COMPRESS</h3><p>PNG ↔ JPG ↔ WebP, iPhone HEIC → JPG, resize, compress, crop, rotate. Strips hidden photo info.</p></a>
+    <a class="tile" href="#bg"><span class="k">08</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="M2 3l20 18" stroke-dasharray="2 2"/></svg><h3>REMOVE BACKGROUND</h3><p>Cut out a person or object automatically. Transparent PNG or a new colour.</p></a><a class="tile" href="#wm"><span class="k">09</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16"/><path d="M7 16h10M9 12h6"/></svg><h3>WATERMARK &amp; CAPTION</h3><p>Stamp your フィルゾ logo or text onto photos, in a batch.</p></a><a class="tile" href="#colour"><span class="k">10</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-2 0-3 3 0 5-2 2-4 2-5c0-3.5-4-6-9-6z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="11" cy="7" r="1.2"/><circle cx="16" cy="8.5" r="1.2"/></svg><h3>COLOUR PICKER</h3><p>Pick colours from any image and copy the hex codes. Gets the image’s palette too.</p></a>
+  </div>
+  <p class="grp">MAKE</p>
+  <div class="tiles">
+    <a class="tile" href="#qr"><span class="k">11</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg><h3>QR CODE</h3><p>Links, text or Wi-Fi login, with your logo in the middle. PNG or SVG.</p></a><a class="tile" href="#gif"><span class="k">12</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14"/><path d="M10 9.5v5l4-2.5z" fill="currentColor"/></svg><h3>GIF MAKER</h3><p>Turn several images into an animated GIF.</p></a>
   </div>
   <p class="note">PDF text you add uses the standard PDF fonts (Helvetica, Times, Courier), which cover English and Malay letters but not Japanese characters.</p>
 </section>
@@ -300,6 +305,148 @@ input:focus,select:focus{outline:none;border-color:var(--red)}
   <p class="msg" id="cvMsg"></p>
   <ul class="res" id="cvOut"></ul>
 </section>
+
+<style>
+.split2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:16px}
+@media(max-width:860px){.split2{grid-template-columns:1fr}}
+.panel{background:#121212;border:2px solid #222;padding:16px}
+.panel .opt{margin-bottom:12px}
+textarea.ta{display:block;width:100%;margin-top:6px;padding:10px 12px;font:500 16px Barlow;background:#000;color:#fff;border:2px solid #444;border-radius:0;min-height:90px;resize:vertical}
+textarea.ta:focus{outline:none;border-color:var(--red)}
+.chk{display:flex!important;align-items:center;gap:8px;font:700 14px Barlow!important;letter-spacing:0!important;color:#ddd!important;margin:6px 0}
+.chk input{width:20px;height:20px;accent-color:var(--red)}
+input[type=color].cl{width:100%;height:44px;margin-top:6px;padding:2px;background:#000;border:2px solid #444}
+input[type=range].rg{width:100%;accent-color:var(--red);margin-top:12px}
+.stage{background:#1a1a1a;display:grid;place-items:center;padding:16px;min-height:280px;position:relative}
+.stage canvas,.stage img{max-width:100%;max-height:70vh;display:block}
+.checker{background-color:#ddd;background-image:linear-gradient(45deg,#bbb 25%,transparent 25%,transparent 75%,#bbb 75%),linear-gradient(45deg,#bbb 25%,transparent 25%,transparent 75%,#bbb 75%);background-size:20px 20px;background-position:0 0,10px 10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.grid9{display:grid;grid-template-columns:repeat(3,44px);gap:4px;margin-top:6px}
+.grid9 button{height:44px;background:#000;border:2px solid #444}
+.grid9 button.on{background:var(--red);border-color:var(--red)}
+.grid9 button:hover{border-color:#fff}
+.seg{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.seg button{background:#000;border:2px solid #444;color:#fff;font:900 13px Barlow;padding:8px 12px;min-height:40px}
+.seg button.on{background:var(--red);border-color:var(--red)}
+</style>
+
+<section class="tool" id="t-qr">
+  <div class="thead"><h2>QR CODE MAKER</h2><a class="btn ghost back" href="#">← ALL TOOLS</a></div>
+  <div class="split2">
+    <div class="panel">
+      <div class="opt"><label>TYPE</label><div class="seg" id="qrType"><button class="on" data-t="link">LINK</button><button data-t="text">TEXT</button><button data-t="wifi">WI-FI</button></div></div>
+      <div class="opt" data-for="link"><label>LINK<input type="text" id="qrLink" value="https://fhir.jo3.org" inputmode="url"></label></div>
+      <div class="opt" data-for="text" hidden><label>TEXT<textarea class="ta" id="qrText">Hello from fhirzo!</textarea></label></div>
+      <div data-for="wifi" hidden>
+        <div class="opt"><label>NETWORK NAME (SSID)<input type="text" id="qrSsid" autocomplete="off"></label></div>
+        <div class="opt"><label>PASSWORD<input type="text" id="qrPass" autocomplete="off"></label></div>
+        <div class="opt"><label>SECURITY<select id="qrSec"><option value="WPA">WPA / WPA2 / WPA3</option><option value="WEP">WEP</option><option value="nopass">None (open)</option></select></label></div>
+        <label class="chk"><input type="checkbox" id="qrHidden">Hidden network</label>
+      </div>
+      <div class="opts" style="margin:4px 0 0">
+        <div class="opt"><label>COLOUR<input type="color" class="cl" id="qrFg" value="#000000"></label></div>
+        <div class="opt"><label>BACKGROUND<input type="color" class="cl" id="qrBg" value="#ffffff"></label></div>
+        <div class="opt"><label>STYLE<select id="qrStyle"><option value="square">Squares</option><option value="dots">Dots</option></select></label></div>
+        <div class="opt"><label>CENTRE LOGO<select id="qrLogo"><option value="none">None</option><option value="site" selected>フィルゾ logo</option><option value="own">My own image…</option></select></label></div>
+        <div class="opt"><label>SIZE<select id="qrSize"><option value="512">512 px</option><option value="1024" selected>1024 px</option><option value="2048">2048 px</option></select></label></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="qrTrans">Transparent background (PNG)</label>
+      <input type="file" id="qrLogoFile" accept="image/*" hidden>
+      <div class="row"><button class="btn" id="qrPng">DOWNLOAD PNG</button><button class="btn ghost" id="qrSvg">DOWNLOAD SVG</button></div>
+      <p class="msg" id="qrMsg"></p>
+    </div>
+    <div class="stage" id="qrStage"><canvas id="qrCanvas" width="1024" height="1024" aria-label="QR code preview"></canvas></div>
+  </div>
+</section>
+
+<section class="tool" id="t-bg">
+  <div class="thead"><h2>REMOVE BACKGROUND</h2><a class="btn ghost back" href="#">← ALL TOOLS</a></div>
+  <label class="drop small" id="bgDrop"><input type="file" accept="image/*,.heic,.heif" multiple aria-label="Add photos"><div><b>ADD PHOTOS</b><small>people, pets, products — works best with a clear subject</small></div></label>
+  <div class="opts">
+    <div class="opt"><label>QUALITY<select id="bgModel"><option value="isnet_quint8">Fast (smaller download)</option><option value="isnet_fp16">Best (bigger download)</option></select></label></div>
+    <div class="opt"><label>NEW BACKGROUND<select id="bgFill"><option value="">Transparent (PNG)</option><option value="#ffffff">White</option><option value="#000000">Black</option><option value="#ff3131">Red</option><option value="custom">Pick a colour…</option></select></label></div>
+    <div class="opt" id="bgCustomW" hidden><label>COLOUR<input type="color" class="cl" id="bgCustom" value="#2d7dff"></label></div>
+  </div>
+  <div class="bar" id="bgBar" hidden><i></i></div>
+  <p class="msg" id="bgMsg">The first time, your browser downloads the AI model (tens of MB). After that it’s cached and much faster.</p>
+  <ul class="res" id="bgOut"></ul>
+  <div class="row"><button class="btn ghost" id="bgZip" hidden>DOWNLOAD ALL (ZIP)</button></div>
+</section>
+
+<section class="tool" id="t-wm">
+  <div class="thead"><h2>WATERMARK &amp; CAPTION</h2><a class="btn ghost back" href="#">← ALL TOOLS</a></div>
+  <label class="drop small" id="wmDrop"><input type="file" accept="image/*,.heic,.heif" multiple aria-label="Add photos"><div><b>ADD PHOTOS</b><small>the same stamp goes on every photo · click one to preview it</small></div></label>
+  <ul class="files" id="wmList"></ul>
+  <div class="split2" id="wmUI" hidden>
+    <div class="panel">
+      <div class="opt"><label>STAMP</label><div class="seg" id="wmMode"><button data-m="text">TEXT</button><button data-m="logo">LOGO</button><button class="on" data-m="both">BOTH</button></div></div>
+      <div class="opt" id="wmTextW"><label>TEXT<input type="text" id="wmText" value="© fhirzo"></label></div>
+      <div class="opts" style="margin:0">
+        <div class="opt" id="wmFontW"><label>FONT<select id="wmFont"><option value="barlow">Barlow Black</option><option value="mistrully">Mistrully (script)</option></select></label></div>
+        <div class="opt" id="wmLogoW"><label>LOGO<select id="wmLogo"><option value="site">フィルゾ logo</option><option value="own">My own image…</option></select></label></div>
+        <div class="opt"><label>COLOUR<input type="color" class="cl" id="wmColor" value="#ffffff"></label></div>
+      </div>
+      <div class="opt"><label>POSITION</label><div class="grid9" id="wmPos"></div><label class="chk"><input type="checkbox" id="wmTile">Repeat across the whole photo</label></div>
+      <div class="opt"><label>SIZE <span id="wmSizeV">22</span>%<input type="range" class="rg" id="wmSize" min="5" max="70" value="22"></label></div>
+      <div class="opt"><label>OPACITY <span id="wmOpV">80</span>%<input type="range" class="rg" id="wmOp" min="10" max="100" value="80"></label></div>
+      <label class="chk"><input type="checkbox" id="wmShadow" checked>Soft shadow (easier to read)</label>
+      <input type="file" id="wmLogoFile" accept="image/*" hidden>
+      <div class="row"><button class="btn" id="wmGo">STAMP ALL &amp; DOWNLOAD</button></div>
+      <p class="msg" id="wmMsg"></p>
+    </div>
+    <div class="stage checker"><canvas id="wmCanvas" aria-label="Watermark preview"></canvas></div>
+  </div>
+</section>
+
+<section class="tool" id="t-gif">
+  <div class="thead"><h2>GIF MAKER</h2><a class="btn ghost back" href="#">← ALL TOOLS</a></div>
+  <label class="drop small" id="gfDrop"><input type="file" accept="image/*,.heic,.heif" multiple aria-label="Add frames"><div><b>ADD FRAMES</b><small>2 or more images · drag rows to change the order</small></div></label>
+  <ul class="files" id="gfList"></ul>
+  <div class="split2" id="gfUI" hidden>
+    <div class="panel">
+      <div class="opts" style="margin:0">
+        <div class="opt"><label>SPEED (per frame)<select id="gfDelay"><option value="100">Very fast · 0.1 s</option><option value="200">Fast · 0.2 s</option><option value="400" selected>Normal · 0.4 s</option><option value="800">Slow · 0.8 s</option><option value="1500">Very slow · 1.5 s</option></select></label></div>
+        <div class="opt"><label>WIDTH<select id="gfW"><option value="320">320 px</option><option value="480" selected>480 px</option><option value="640">640 px</option><option value="800">800 px</option></select></label></div>
+        <div class="opt"><label>FIT<select id="gfFit"><option value="contain">Fit whole image</option><option value="cover">Fill & crop</option></select></label></div>
+        <div class="opt"><label>BACKGROUND<input type="color" class="cl" id="gfBg" value="#000000"></label></div>
+        <div class="opt"><label>LOOP<select id="gfLoop"><option value="0">Forever</option><option value="1">Play twice</option></select></label></div>
+      </div>
+      <div class="row"><button class="btn" id="gfGo">MAKE GIF</button><a class="btn ghost" id="gfDl" hidden download="animation.gif">DOWNLOAD GIF</a></div>
+      <p class="msg" id="gfMsg"></p>
+    </div>
+    <div class="stage"><canvas id="gfCanvas" aria-label="Animation preview"></canvas><img id="gfImg" alt="Finished GIF" hidden></div>
+  </div>
+</section>
+
+<style>
+.picker{position:relative;display:inline-block;cursor:crosshair;max-width:100%}
+.picker canvas{display:block;max-width:100%;max-height:70vh}
+.loupe{position:absolute;pointer-events:none;width:120px;height:120px;border:3px solid #fff;box-shadow:0 0 0 2px #000,0 8px 20px rgba(0,0,0,.6);border-radius:50%;overflow:hidden;display:none}
+.loupe canvas{width:100%;height:100%;image-rendering:pixelated}
+.loupe b{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:900 12px Barlow;color:#fff;text-shadow:0 1px 2px #000}
+.sw{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.sw li{background:#121212;border:1px solid #222;display:flex;flex-direction:column}
+.sw i{display:block;height:58px}
+.sw div{padding:8px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.sw code{font:700 14px ui-monospace,Menlo,monospace}
+.sw small{display:block;color:var(--grey);font-size:12px;padding:0 8px 8px}
+.sw button{background:none;border:2px solid #555;color:#fff;font:900 11px Barlow;padding:5px 8px;min-height:30px}
+.sw button:hover{background:#fff;color:#000}
+.cur{display:flex;align-items:center;gap:12px;margin:10px 0}.cur i{width:44px;height:44px;border:2px solid #444;display:block}
+</style>
+<section class="tool" id="t-colour">
+  <div class="thead"><h2>COLOUR PICKER</h2><a class="btn ghost back" href="#">← ALL TOOLS</a></div>
+  <label class="drop small" id="cpDrop"><input type="file" accept="image/*,.heic,.heif" aria-label="Choose an image"><div><b>CHOOSE AN IMAGE</b><small>or paste a screenshot with Ctrl+V</small></div></label>
+  <div class="row"><button class="btn ghost" id="cpEye" hidden>PICK FROM SCREEN</button></div>
+  <div class="split2" id="cpUI" hidden>
+    <div><div class="picker" id="cpPick"><canvas id="cpCanvas" aria-label="Image — click to pick a colour"></canvas><div class="loupe" id="cpLoupe"><canvas width="11" height="11"></canvas><b></b></div></div>
+      <div class="cur"><i id="cpCurI"></i><code id="cpCur">Hover over the picture, click to save a colour</code></div></div>
+    <div class="panel"><h3 style="font-size:20px">IMAGE PALETTE</h3><ul class="sw" id="cpPal"></ul>
+      <h3 style="font-size:20px;margin-top:20px">SAVED COLOURS</h3><ul class="sw" id="cpSaved"><li style="padding:12px;color:var(--grey);border:0;background:none">Click the picture to save colours here.</li></ul>
+      <p class="msg" id="cpMsg"></p></div>
+  </div>
+</section>
+
 </main>
 
 <script src="config.js"></script>
@@ -377,11 +524,11 @@ async function thumbOf(f){try{const bm=await decode(f),c=document.createElement(
   c.width=Math.max(1,Math.round(bm.width*k));c.height=Math.max(1,Math.round(bm.height*k));c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.7)}catch(e){return ''}}
 
 /* ---------- routing + login ---------- */
-const TOOLS=['edit','merge','split','organise','img2pdf','pdf2img','convert'];
+const TOOLS=['edit','merge','split','organise','img2pdf','pdf2img','convert','qr','bg','wm','gif','colour'];
 let ownerOk=false;
 function route(){const h=location.hash.slice(1);
   $('#checking').hidden=checked;$('#gate').hidden=ownerOk||!checked;$('#home').hidden=!ownerOk||TOOLS.includes(h);
-  TOOLS.forEach(t=>$('#t-'+t).classList.toggle('on',ownerOk&&t===h));scrollTo(0,0)}
+  TOOLS.forEach(t=>$('#t-'+t).classList.toggle('on',ownerOk&&t===h));scrollTo(0,0);if(ownerOk&&h==='qr')setTimeout(()=>qrRefresh(),0)}
 addEventListener('hashchange',route);
 let sb=null,checked=false;
 const isOwnerEmail=em=>!!em&&!!C.OWNER_EMAIL&&String(em).toLowerCase()===String(C.OWNER_EMAIL).trim().toLowerCase();
@@ -734,6 +881,292 @@ $('#cvGo').onclick=async()=>{const m=$('#cvMsg'),bar=$('#cvBar');cvRes.forEach(r
   bar.firstElementChild.style.width='100%';setTimeout(()=>bar.hidden=true,800);$('#cvZip').hidden=cvRes.length<2;
   say(m,`Done — ${cvRes.length} converted${fails?`, ${fails} failed`:''}.`,fails?'err':'ok')};
 $('#cvZip').onclick=()=>zipDownload(cvRes,'converted-images.zip').catch(e=>say($('#cvMsg'),e.message,'err'));
+/* =====================================================================
+   QR CODE ENCODER (byte mode, all versions, ECC L/M/Q/H) — based on the public QR spec
+   ===================================================================== */
+const QR=(()=>{
+  const ECL={L:{o:0,f:1},M:{o:1,f:0},Q:{o:2,f:3},H:{o:3,f:2}};
+  const ECC_CW=[
+    [-1,7,10,15,20,26,18,20,24,30,18,20,24,26,30,22,24,28,30,28,28,28,28,30,30,26,28,30,30,30,30,30,30,30,30,30,30,30,30,30,30],
+    [-1,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26,26,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28],
+    [-1,13,22,18,26,18,24,18,22,20,24,28,26,24,20,30,24,28,28,26,30,28,30,30,30,30,28,30,30,30,30,30,30,30,30,30,30,30,30,30,30],
+    [-1,17,28,22,16,22,28,26,26,24,28,24,28,22,24,24,30,28,28,26,28,30,24,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30]];
+  const BLOCKS=[
+    [-1,1,1,1,1,1,2,2,2,2,4,4,4,4,4,6,6,6,6,7,8,8,9,9,10,12,12,12,13,14,15,16,17,18,19,19,20,21,22,24,25],
+    [-1,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16,17,17,18,20,21,23,25,26,28,29,31,33,35,37,38,40,43,45,47,49],
+    [-1,1,1,2,2,4,4,6,6,8,8,8,10,12,16,12,17,16,18,21,20,23,23,25,27,29,34,34,35,38,40,43,45,48,51,53,56,59,62,65,68],
+    [-1,1,1,2,4,4,4,5,6,8,8,11,11,16,16,18,16,19,21,25,25,25,34,30,32,35,37,40,42,45,48,51,54,57,60,63,66,70,74,77,81]];
+  const rawModules=v=>{let r=(16*v+128)*v+64;if(v>=2){const n=Math.floor(v/7)+2;r-=(25*n-10)*n-55;if(v>=7)r-=36}return r};
+  const dataCw=(v,e)=>Math.floor(rawModules(v)/8)-ECC_CW[e.o][v]*BLOCKS[e.o][v];
+  const gmul=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);z^=((y>>>i)&1)*x}return z&255};
+  const rsDivisor=d=>{const r=new Array(d).fill(0);r[d-1]=1;let root=1;
+    for(let i=0;i<d;i++){for(let j=0;j<d;j++){r[j]=gmul(r[j],root);if(j+1<d)r[j]^=r[j+1]}root=gmul(root,2)}return r};
+  const rsRem=(data,div)=>{const r=div.map(()=>0);for(const b of data){const f=b^r.shift();r.push(0);div.forEach((c,i)=>r[i]^=gmul(c,f))}return r};
+  function encode(text,eclName){
+    const bytes=[...new TextEncoder().encode(text)],e=ECL[eclName]||ECL.M;let v=1,bits;
+    for(;;v++){if(v>40)throw new Error('That’s too much text for one QR code.');
+      const cc=v<10?8:16,need=4+cc+bytes.length*8;if(need<=dataCw(v,e)*8)break}
+    bits=[];const put=(val,n)=>{for(let i=n-1;i>=0;i--)bits.push((val>>>i)&1)};
+    put(4,4);put(bytes.length,v<10?8:16);bytes.forEach(b=>put(b,8));
+    const cap=dataCw(v,e)*8;put(0,Math.min(4,cap-bits.length));put(0,(8-bits.length%8)%8);
+    for(let p=0xEC;bits.length<cap;p^=0xEC^0x11)put(p,8);
+    const data=[];for(let i=0;i<bits.length;i+=8){let b=0;for(let k=0;k<8;k++)b=(b<<1)|bits[i+k];data.push(b)}
+    // error correction + interleave
+    const nb=BLOCKS[e.o][v],ecl=ECC_CW[e.o][v],raw=Math.floor(rawModules(v)/8),nShort=nb-raw%nb,shortLen=Math.floor(raw/nb),div=rsDivisor(ecl),blocks=[];
+    for(let i=0,k=0;i<nb;i++){const dat=data.slice(k,k+shortLen-ecl+(i<nShort?0:1));k+=dat.length;const ec=rsRem(dat,div);if(i<nShort)dat.push(0);blocks.push(dat.concat(ec))}
+    const all=[];for(let i=0;i<blocks[0].length;i++)blocks.forEach((b,j)=>{if(i!==shortLen-ecl||j>=nShort)all.push(b[i])});
+    // matrix
+    const size=v*4+17,M=[...Array(size)].map(()=>new Array(size).fill(false)),F=[...Array(size)].map(()=>new Array(size).fill(false));
+    const set=(x,y,d)=>{M[y][x]=d;F[y][x]=true};
+    for(let i=0;i<size;i++){set(6,i,i%2===0);set(i,6,i%2===0)}
+    const finder=(x,y)=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const d=Math.max(Math.abs(dx),Math.abs(dy)),xx=x+dx,yy=y+dy;if(xx>=0&&xx<size&&yy>=0&&yy<size)set(xx,yy,d!==2&&d!==4)}};
+    finder(3,3);finder(size-4,3);finder(3,size-4);
+    const al=[];if(v>1){const n=Math.floor(v/7)+2,step=v===32?26:Math.ceil((v*4+4)/(n*2-2))*2;al.push(6);for(let p=size-7;al.length<n;p-=step)al.splice(1,0,p)}
+    al.forEach((a,i)=>al.forEach((b,j)=>{if((i===0&&j===0)||(i===0&&j===al.length-1)||(i===al.length-1&&j===0))return;
+      for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)set(a+dx,b+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1)}));
+    const format=mask=>{const d=e.f<<3|mask;let r=d;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);const b=(d<<10|r)^0x5412,g=i=>((b>>>i)&1)!==0;
+      for(let i=0;i<=5;i++)set(8,i,g(i));set(8,7,g(6));set(8,8,g(7));set(7,8,g(8));for(let i=9;i<15;i++)set(14-i,8,g(i));
+      for(let i=0;i<8;i++)set(size-1-i,8,g(i));for(let i=8;i<15;i++)set(8,size-15+i,g(i));set(8,size-8,true)};
+    format(0);
+    if(v>=7){let r=v;for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1F25);const b=v<<12|r;
+      for(let i=0;i<18;i++){const bit=((b>>>i)&1)!==0,a=size-11+i%3,c=Math.floor(i/3);set(a,c,bit);set(c,a,bit)}}
+    let i=0;for(let right=size-1;right>=1;right-=2){if(right===6)right=5;
+      for(let vert=0;vert<size;vert++)for(let j=0;j<2;j++){const x=right-j,up=((right+1)&2)===0,y=up?size-1-vert:vert;
+        if(!F[y][x]&&i<all.length*8){M[y][x]=((all[i>>>3]>>>(7-(i&7)))&1)!==0;i++}}}
+    const MASKS=[(x,y)=>(x+y)%2===0,(x,y)=>y%2===0,(x,y)=>x%3===0,(x,y)=>(x+y)%3===0,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2===0,
+      (x,y)=>x*y%2+x*y%3===0,(x,y)=>(x*y%2+x*y%3)%2===0,(x,y)=>((x+y)%2+x*y%3)%2===0];
+    const apply=m=>{for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(!F[y][x]&&MASKS[m](x,y))M[y][x]=!M[y][x]};
+    const penalty=()=>{let p=0,dark=0;
+      for(let k=0;k<2;k++)for(let a=0;a<size;a++){let run=1;for(let b=1;b<size;b++){const c=k?M[b][a]:M[a][b],pc=k?M[b-1][a]:M[a][b-1];
+        if(c===pc){run++;if(run===5)p+=3;else if(run>5)p++}else run=1}}
+      for(let y=0;y<size-1;y++)for(let x=0;x<size-1;x++){const c=M[y][x];if(c===M[y][x+1]&&c===M[y+1][x]&&c===M[y+1][x+1])p+=3}
+      const pat=[1,0,1,1,1,0,1,0,0,0,0],pat2=[0,0,0,0,1,0,1,1,1,0,1];
+      for(let a=0;a<size;a++)for(let b=0;b<=size-11;b++){let h1=true,h2=true,v1=true,v2=true;
+        for(let k=0;k<11;k++){const hb=M[a][b+k]?1:0,vb=M[b+k][a]?1:0;if(hb!==pat[k])h1=false;if(hb!==pat2[k])h2=false;if(vb!==pat[k])v1=false;if(vb!==pat2[k])v2=false}
+        p+=40*((h1|0)+(h2|0)+(v1|0)+(v2|0))}
+      M.forEach(r=>r.forEach(c=>{if(c)dark++}));p+=Math.floor(Math.abs(dark*20-size*size*10)/(size*size))*10;return p};
+    let best=0,bestP=Infinity;for(let m=0;m<8;m++){apply(m);format(m);const pp=penalty();if(pp<bestP){bestP=pp;best=m}apply(m)}
+    apply(best);format(best);
+    return {size,get:(x,y)=>M[y][x],version:v}}
+  return {encode}})();
+
+/* =====================================================================
+   GIF ENCODER (median-cut palette + LZW), no libraries
+   ===================================================================== */
+function gifEncode(frames,w,h,{delay=500,loop=0}={}){
+  // palette from a sample of every frame
+  let transparent=false;const samples=[];const total=frames.length*w*h,step=Math.max(1,Math.floor(total/120000));
+  frames.forEach(f=>{const d=f.data;for(let i=0;i<d.length;i+=4*step){if(d[i+3]<128){transparent=true;continue}samples.push([d[i],d[i+1],d[i+2]])}});
+  const maxC=transparent?255:256,boxes=[samples.length?samples:[[0,0,0]]];
+  const range=b=>{let mn=[255,255,255],mx=[0,0,0];for(const p of b)for(let c=0;c<3;c++){if(p[c]<mn[c])mn[c]=p[c];if(p[c]>mx[c])mx[c]=p[c]}const r=[mx[0]-mn[0],mx[1]-mn[1],mx[2]-mn[2]];const ch=r.indexOf(Math.max(...r));return {ch,r:r[ch]}};
+  while(boxes.length<maxC){let bi=-1,br=0,bc=0;boxes.forEach((b,i)=>{if(b.length<2)return;const {ch,r}=range(b);if(r*Math.log(b.length+1)>br){br=r*Math.log(b.length+1);bi=i;bc=ch}});
+    if(bi<0||br===0)break;const b=boxes[bi].sort((x,y)=>x[bc]-y[bc]),mid=b.length>>1;boxes.splice(bi,1,b.slice(0,mid),b.slice(mid))}
+  const pal=boxes.map(b=>{let r=0,g=0,bb=0;b.forEach(p=>{r+=p[0];g+=p[1];bb+=p[2]});return [Math.round(r/b.length),Math.round(g/b.length),Math.round(bb/b.length)]});
+  if(transparent)pal.unshift([0,0,0]);while(pal.length<256)pal.push([0,0,0]);
+  const off=transparent?1:0,cache=new Map();
+  const nearest=(r,g,b)=>{const k=(r>>2)<<12|(g>>2)<<6|(b>>2);let v=cache.get(k);if(v!==undefined)return v;let bd=1e9;
+    for(let i=off;i<off+boxes.length;i++){const p=pal[i],d=(p[0]-r)**2*3+(p[1]-g)**2*4+(p[2]-b)**2*2;if(d<bd){bd=d;v=i}}cache.set(k,v);return v};
+  const out=[];const B=b=>out.push(b&255),W=n=>{B(n);B(n>>8)},S=s=>[...s].forEach(c=>B(c.charCodeAt(0)));
+  S('GIF89a');W(w);W(h);B(0xF7);B(0);B(0);pal.forEach(p=>{B(p[0]);B(p[1]);B(p[2])});
+  if(frames.length>1){B(0x21);B(0xFF);B(11);S('NETSCAPE2.0');B(3);B(1);W(loop);B(0)}
+  const delays=Array.isArray(delay)?delay:frames.map(()=>delay);
+  frames.forEach((f,fi)=>{const d=f.data,px=new Uint8Array(w*h);
+    for(let i=0,j=0;j<px.length;i+=4,j++)px[j]=transparent&&d[i+3]<128?0:nearest(d[i],d[i+1],d[i+2]);
+    B(0x21);B(0xF9);B(4);B((transparent?1:0)|(2<<2));W(Math.max(2,Math.round(delays[fi]/10)));B(0);B(0);
+    B(0x2C);W(0);W(0);W(w);W(h);B(0);
+    // LZW
+    B(8);const CLEAR=256,EOI=257;let size=9,next=258,dict=new Map(),acc=0,nb=0,buf=[];
+    const emit=c=>{acc|=c<<nb;nb+=size;while(nb>=8){buf.push(acc&255);acc>>>=8;nb-=8}if(next>(1<<size)-1&&size<12)size++};
+    emit(CLEAR);let prefix=px[0];
+    for(let i=1;i<px.length;i++){const k=px[i],key=prefix<<8|k,hit=dict.get(key);
+      if(hit!==undefined){prefix=hit;continue}
+      emit(prefix);if(next<4096)dict.set(key,next++);else{emit(CLEAR);dict=new Map();next=258;size=9}prefix=k}
+    emit(prefix);emit(EOI);if(nb>0)buf.push(acc&255);
+    for(let i=0;i<buf.length;i+=255){const ch=buf.slice(i,i+255);B(ch.length);ch.forEach(B)}B(0)});
+  B(0x3B);return new Uint8Array(out)}
+
+
+/* ---------- shared helpers for the new tools ---------- */
+async function copyText(t,btn){let ok=false;
+  try{if(window.isSecureContext&&navigator.clipboard){await navigator.clipboard.writeText(t);ok=true}}catch(e){}
+  if(!ok){const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0';document.body.append(ta);ta.select();try{ok=document.execCommand('copy')}catch(e){}ta.remove()}
+  if(btn){const o=btn.textContent;btn.textContent=ok?'COPIED':'COPY FAILED';setTimeout(()=>btn.textContent=o,1200)}return ok}
+const loadImg=src=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(new Error('Could not load image'));im.src=src});
+let siteLogo=null;const getSiteLogo=async()=>siteLogo||(siteLogo=await loadImg('logo.png'));
+function tinted(img,color){const c=document.createElement('canvas');c.width=img.naturalWidth||img.width;c.height=img.naturalHeight||img.height;const x=c.getContext('2d');
+  x.drawImage(img,0,0);x.globalCompositeOperation='source-in';x.fillStyle=color;x.fillRect(0,0,c.width,c.height);return c}
+const hex=(r,g,b)=>'#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('').toUpperCase();
+function segInit(el,cb){el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));cb(b)})}
+const segVal=(el,k)=>el.querySelector('button.on').dataset[k];
+async function bitmapFrom(f,max=4000){const bm=await decode(f);if(Math.max(bm.width,bm.height)<=max)return bm;
+  const k=max/Math.max(bm.width,bm.height),c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return c}
+
+/* =====================================================================
+   08 QR CODE MAKER
+   ===================================================================== */
+let qrOwnLogo=null;
+const wifiEsc=s=>String(s).replace(/([\\;,:"])/g,'\\$1');
+function qrPayload(){const t=segVal($('#qrType'),'t');
+  if(t==='link')return $('#qrLink').value.trim();
+  if(t==='text')return $('#qrText').value;
+  const ssid=$('#qrSsid').value;if(!ssid)return '';const sec=$('#qrSec').value;
+  return `WIFI:T:${sec};S:${wifiEsc(ssid)};${sec==='nopass'?'':'P:'+wifiEsc($('#qrPass').value)+';'}${$('#qrHidden').checked?'H:true;':''};`}
+async function qrBuild(){const data=qrPayload(),logoMode=$('#qrLogo').value;if(!data)throw new Error('Type something to put in the QR code.');
+  const q=QR.encode(data,logoMode==='none'?'M':'H'),S=+$('#qrSize').value,mod=4,cell=S/(q.size+mod*2);
+  let logo=null;if(logoMode==='site')logo={img:tinted(await getSiteLogo(),$('#qrFg').value),wide:true};else if(logoMode==='own'&&qrOwnLogo)logo={img:qrOwnLogo,wide:false};
+  return {q,S,mod,cell,logo,data}}
+function qrDraw(c,b){const {q,S,mod,cell,logo}=b,x=c.getContext('2d'),fg=$('#qrFg').value,bg=$('#qrBg').value,trans=$('#qrTrans').checked,dots=$('#qrStyle').value==='dots';
+  c.width=S;c.height=S;x.clearRect(0,0,S,S);if(!trans){x.fillStyle=bg;x.fillRect(0,0,S,S)}x.fillStyle=fg;
+  const inFinder=(i,j)=>(i<7&&j<7)||(i>=q.size-7&&j<7)||(i<7&&j>=q.size-7);
+  for(let j=0;j<q.size;j++)for(let i=0;i<q.size;i++){if(!q.get(i,j))continue;const px=(i+mod)*cell,py=(j+mod)*cell;
+    if(dots&&!inFinder(i,j)){x.beginPath();x.arc(px+cell/2,py+cell/2,cell*.46,0,Math.PI*2);x.fill()}else x.fillRect(Math.floor(px),Math.floor(py),Math.ceil(cell),Math.ceil(cell))}
+  if(logo){const L=logo.img,lw=L.width,lh=L.height;let bw,bh;if(logo.wide){bw=S*.36;bh=bw*lh/lw}else{bw=bh=S*.22}
+    const pad=cell*1.2,bx=(S-bw)/2-pad,by=(S-bh)/2-pad;x.fillStyle=trans?'#ffffff':bg;roundRect(x,bx,by,bw+pad*2,bh+pad*2,cell);x.fill();
+    if(logo.wide)x.drawImage(L,(S-bw)/2,(S-bh)/2,bw,bh);else{const k=Math.min(bw/lw,bh/lh),w=lw*k,h=lh*k;x.drawImage(L,(S-w)/2,(S-h)/2,w,h)}}}
+function roundRect(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+let qrT=0;
+async function qrRefresh(){const m=$('#qrMsg');try{const b=await qrBuild();qrDraw($('#qrCanvas'),b);
+    const fg=$('#qrFg').value,bg=$('#qrBg').value,lum=h=>{const n=parseInt(h.slice(1),16);return .3*(n>>16)+.59*(n>>8&255)+.11*(n&255)};
+    say(m,Math.abs(lum(fg)-lum(bg))<90&&!$('#qrTrans').checked?'Low contrast — some phones may not scan this. Make the colours more different.':`Version ${b.q.version} · ${b.q.size}×${b.q.size} squares · ${new TextEncoder().encode(b.data).length} bytes`,Math.abs(lum(fg)-lum(bg))<90&&!$('#qrTrans').checked?'err':'')}
+  catch(e){say(m,e.message,'err');const c=$('#qrCanvas');c.getContext('2d').clearRect(0,0,c.width,c.height)}}
+const qrLater=()=>{clearTimeout(qrT);qrT=setTimeout(qrRefresh,120)};
+segInit($('#qrType'),b=>{$$('#t-qr [data-for]').forEach(el=>el.hidden=el.dataset.for!==b.dataset.t);qrLater()});
+['#qrLink','#qrText','#qrSsid','#qrPass','#qrSec','#qrHidden','#qrFg','#qrBg','#qrStyle','#qrSize','#qrTrans'].forEach(s=>$(s).addEventListener('input',qrLater));
+$('#qrLogo').addEventListener('change',()=>{if($('#qrLogo').value==='own')$('#qrLogoFile').click();qrLater()});
+$('#qrLogoFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f){if(!qrOwnLogo)$('#qrLogo').value='site';return qrLater()}
+  try{qrOwnLogo=await bitmapFrom(f,800)}catch(err){say($('#qrMsg'),err.message,'err');$('#qrLogo').value='site'}qrLater()});
+$('#qrPng').onclick=async()=>{try{const b=await qrBuild(),c=document.createElement('canvas');qrDraw(c,b);download(await canvasBlob(c,'image/png'),'qr-code.png')}catch(e){say($('#qrMsg'),e.message,'err')}};
+$('#qrSvg').onclick=async()=>{try{const b=await qrBuild(),{q,S,mod,cell,logo}=b,fg=$('#qrFg').value,bg=$('#qrBg').value,trans=$('#qrTrans').checked,dots=$('#qrStyle').value==='dots';
+  const inF=(i,j)=>(i<7&&j<7)||(i>=q.size-7&&j<7)||(i<7&&j>=q.size-7);let p='';
+  for(let j=0;j<q.size;j++)for(let i=0;i<q.size;i++)if(q.get(i,j)){const x=((i+mod)*cell).toFixed(2),y=((j+mod)*cell).toFixed(2);
+    p+=dots&&!inF(i,j)?`<circle cx="${((i+mod+.5)*cell).toFixed(2)}" cy="${((j+mod+.5)*cell).toFixed(2)}" r="${(cell*.46).toFixed(2)}"/>`:`<rect x="${x}" y="${y}" width="${(cell+.02).toFixed(2)}" height="${(cell+.02).toFixed(2)}"/>`}
+  let lg='';if(logo){const L=logo.img,c=document.createElement('canvas');c.width=L.width;c.height=L.height;c.getContext('2d').drawImage(L,0,0);
+    let bw,bh;if(logo.wide){bw=S*.36;bh=bw*L.height/L.width}else{bw=bh=S*.22}const pad=cell*1.2;
+    lg=`<rect x="${(S-bw)/2-pad}" y="${(S-bh)/2-pad}" width="${bw+pad*2}" height="${bh+pad*2}" rx="${cell}" fill="${trans?'#ffffff':bg}"/><image href="${c.toDataURL('image/png')}" x="${(S-bw)/2}" y="${(S-bh)/2}" width="${bw}" height="${bh}" preserveAspectRatio="xMidYMid meet"/>`}
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${S} ${S}" width="${S}" height="${S}">${trans?'':`<rect width="100%" height="100%" fill="${bg}"/>`}<g fill="${fg}">${p}</g>${lg}</svg>`;
+  download(new Blob([svg],{type:'image/svg+xml'}),'qr-code.svg')}catch(e){say($('#qrMsg'),e.message,'err')}};
+
+/* =====================================================================
+   09 REMOVE BACKGROUND (AI model runs in the browser)
+   ===================================================================== */
+const BG_SRC=['https://esm.sh/@imgly/background-removal@1.7.0','https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm'];
+let bgFn=null,bgRes=[];
+async function bgLib(){if(bgFn)return bgFn;let last;for(const u of BG_SRC){try{const m=await import(u);bgFn=m.removeBackground||m.default;if(bgFn)return bgFn}catch(e){last=e}}
+  throw new Error('Could not load the background remover — check your internet connection and try again.')}
+$('#bgFill').onchange=()=>{$('#bgCustomW').hidden=$('#bgFill').value!=='custom'};
+const bgColor=()=>{const v=$('#bgFill').value;return v==='custom'?$('#bgCustom').value:v};
+async function bgCompose(cut,color){if(!color)return cut;const bm=await createImageBitmap(cut),c=document.createElement('canvas');c.width=bm.width;c.height=bm.height;const x=c.getContext('2d');
+  x.fillStyle=color;x.fillRect(0,0,c.width,c.height);x.drawImage(bm,0,0);return canvasBlob(c,'image/jpeg',.92)}
+dropzone($('#bgDrop'),async files=>{const ok=files.filter(isImage),m=$('#bgMsg'),bar=$('#bgBar');if(!ok.length)return say(m,'Those weren’t images.','err');
+  let rm;try{say(m,'Loading the background remover…');rm=await bgLib()}catch(e){return say(m,e.message,'err')}
+  bar.hidden=false;const prog={};let fails=0;
+  for(let i=0;i<ok.length;i++){const f=ok[i];say(m,`Working on ${i+1} of ${ok.length}…`);
+    try{const src=await bitmapFrom(f,3000),c=document.createElement('canvas');c.width=src.width;c.height=src.height;c.getContext('2d').drawImage(src,0,0);const input=await canvasBlob(c,'image/png');
+      const cut=await rm(input,{model:$('#bgModel').value,output:{format:'image/png'},progress:(key,cur,tot)=>{prog[key]=[cur,tot];let a=0,b=0;Object.values(prog).forEach(([x,y])=>{a+=x;b+=y});
+        if(b){bar.firstElementChild.style.width=Math.round(a/b*100)+'%';if(a<b)say(m,`Downloading the AI model… ${Math.round(a/1048576)} / ${Math.round(b/1048576)} MB (first time only)`)}}});
+      const col=bgColor(),out=await bgCompose(cut,col),url=URL.createObjectURL(out),name=base(f.name)+(col?'-newbg.jpg':'-cutout.png');bgRes.push({name,blob:out,url});
+      $('#bgOut').insertAdjacentHTML('afterbegin',`<li><img src="${url}" alt="" class="checker" style="object-fit:contain"><div><div class="nm">${esc(name)}</div><div class="mt">${size(out.size)}</div></div><div class="mini"><a href="${url}" download="${esc(name)}">DOWNLOAD</a><a href="${url}" target="_blank" rel="noopener">VIEW</a></div></li>`)}
+    catch(e){fails++;$('#bgOut').insertAdjacentHTML('afterbegin',`<li><div class="th">!</div><div><div class="nm">${esc(f.name)}</div><div class="mt" style="color:var(--red)">${esc(e.message||'Could not process this photo.')}</div></div></li>`)}}
+  bar.hidden=true;$('#bgZip').hidden=bgRes.length<2;say(m,`Done${fails?` — ${fails} failed`:''}. Results are at the top of the list.`,fails?'err':'ok')});
+$('#bgZip').onclick=()=>zipDownload(bgRes,'background-removed.zip').catch(e=>say($('#bgMsg'),e.message,'err'));
+
+/* =====================================================================
+   10 WATERMARK & CAPTION
+   ===================================================================== */
+const wm={files:[],cur:0,pos:8,logoOwn:null,fontReady:false};
+$('#wmPos').innerHTML=[...Array(9)].map((_,i)=>`<button data-p="${i}" class="${i===8?'on':''}" aria-label="Position ${i+1}"></button>`).join('');
+$('#wmPos').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;wm.pos=+b.dataset.p;$$('#wmPos button').forEach(x=>x.classList.toggle('on',x===b));wmPreview()});
+segInit($('#wmMode'),()=>{wmModeUI();wmPreview()});
+function wmModeUI(){const md=segVal($('#wmMode'),'m');$('#wmTextW').hidden=md==='logo';$('#wmFontW').hidden=md==='logo';$('#wmLogoW').hidden=md==='text'}
+async function wmFonts(){if(wm.fontReady)return;try{const ff=new FontFace('Mistrully','url(fonts/Mistrully.ttf)');document.fonts.add(await ff.load())}catch(e){}
+  try{await document.fonts.load('900 40px Barlow')}catch(e){}wm.fontReady=true}
+async function wmStamp(src){await wmFonts();const W=src.width,H=src.height,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(src,0,0);
+  const md=segVal($('#wmMode'),'m'),col=$('#wmColor').value,sz=+$('#wmSize').value/100,op=+$('#wmOp').value/100,tile=$('#wmTile').checked,shadow=$('#wmShadow').checked;
+  // build the stamp as its own canvas
+  const unit=Math.max(W,H),stampW=unit*sz;let logo=null,txt=md!=='logo'?$('#wmText').value.trim():'';
+  if(md!=='text'){if($('#wmLogo').value==='own'&&wm.logoOwn)logo=wm.logoOwn;else logo=tinted(await getSiteLogo(),col)}
+  const fontCss=$('#wmFont').value==='mistrully'?'"Mistrully","Mr Dafoe",cursive':'Barlow,sans-serif',fw=$('#wmFont').value==='mistrully'?'400':'900';
+  let lw=0,lh=0;if(logo){lw=txt?stampW*.62:stampW;lh=lw*logo.height/logo.width}
+  let fs=0,tw=0;if(txt){fs=stampW*.2;x.font=`${fw} ${fs}px ${fontCss}`;tw=x.measureText(txt).width;const maxW=stampW;if(tw>maxW){fs*=maxW/tw;x.font=`${fw} ${fs}px ${fontCss}`;tw=x.measureText(txt).width}}
+  const gap=logo&&txt?fs*.35:0,sw=Math.ceil(Math.max(lw,tw)+4),sh=Math.ceil(lh+gap+(txt?fs*1.25:0)+4);
+  const s=document.createElement('canvas');s.width=Math.max(1,sw);s.height=Math.max(1,sh);const sx=s.getContext('2d');
+  if(logo)sx.drawImage(logo,(sw-lw)/2,2,lw,lh);
+  if(txt){sx.font=`${fw} ${fs}px ${fontCss}`;sx.fillStyle=col;sx.textAlign='center';sx.textBaseline='top';sx.fillText(txt,sw/2,2+lh+gap)}
+  x.globalAlpha=op;if(shadow){const dark=parseInt(col.slice(1),16)>0x808080;x.shadowColor=dark?'rgba(0,0,0,.55)':'rgba(255,255,255,.5)';x.shadowBlur=unit*.006;x.shadowOffsetY=unit*.002}
+  if(tile){const gx=sw*1.8,gy=sh*2.6;x.save();x.translate(W/2,H/2);x.rotate(-Math.PI/9);
+    for(let yy=-unit;yy<unit;yy+=gy)for(let xx=-unit;xx<unit;xx+=gx)x.drawImage(s,xx+((Math.round(yy/gy))%2?gx/2:0),yy);x.restore()}
+  else{const m=unit*.03,col3=wm.pos%3,row3=Math.floor(wm.pos/3),px=col3===0?m:col3===1?(W-sw)/2:W-sw-m,py=row3===0?m:row3===1?(H-sh)/2:H-sh-m;x.drawImage(s,px,py)}
+  x.globalAlpha=1;x.shadowColor='transparent';return c}
+function wmRender(){$('#wmList').innerHTML=wm.files.map((f,i)=>`<li data-i="${i}" style="cursor:pointer;${i===wm.cur?'border-color:var(--red)':''}"><div class="th">${f.thumb?`<img src="${f.thumb}" alt="">`:'IMG'}</div><div><div class="nm">${esc(f.file.name)}</div><div class="mt">${size(f.file.size)}${i===wm.cur?' · previewing':''}</div></div><div class="mini"><button class="x" data-a="rm" aria-label="Remove">✕</button></div></li>`).join('');
+  $('#wmUI').hidden=!wm.files.length}
+let wmT=0;const wmPreview=()=>{clearTimeout(wmT);wmT=setTimeout(async()=>{const f=wm.files[wm.cur];if(!f)return;try{if(!f.bm)f.bm=await bitmapFrom(f.file,1600);const out=await wmStamp(f.bm),c=$('#wmCanvas');c.width=out.width;c.height=out.height;c.getContext('2d').drawImage(out,0,0)}catch(e){say($('#wmMsg'),e.message,'err')}},80)};
+dropzone($('#wmDrop'),async files=>{const ok=files.filter(isImage);for(const f of ok){const it={file:f,thumb:''};wm.files.push(it);wmRender();it.thumb=await thumbOf(f);wmRender()}wmPreview()});
+$('#wmList').addEventListener('click',e=>{const li=e.target.closest('[data-i]');if(!li)return;const i=+li.dataset.i;
+  if(e.target.closest('[data-a=rm]')){wm.files.splice(i,1);if(wm.cur>=wm.files.length)wm.cur=Math.max(0,wm.files.length-1)}else wm.cur=i;wmRender();wmPreview()});
+['#wmText','#wmFont','#wmColor','#wmSize','#wmOp','#wmTile','#wmShadow'].forEach(s=>$(s).addEventListener('input',()=>{$('#wmSizeV').textContent=$('#wmSize').value;$('#wmOpV').textContent=$('#wmOp').value;wmPreview()}));
+$('#wmLogo').addEventListener('change',()=>{if($('#wmLogo').value==='own')$('#wmLogoFile').click();wmPreview()});
+$('#wmLogoFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(f){try{wm.logoOwn=await bitmapFrom(f,1200)}catch(err){}}if(!wm.logoOwn)$('#wmLogo').value='site';wmPreview()});
+$('#wmGo').onclick=async()=>{const m=$('#wmMsg');if(!wm.files.length)return;const out=[];
+  for(let i=0;i<wm.files.length;i++){const f=wm.files[i];say(m,`Stamping ${i+1} of ${wm.files.length}…`);
+    try{const bm=await bitmapFrom(f.file,6000),c=await wmStamp(bm),png=/png|gif|webp/i.test(f.file.type)&&!/jpe?g/i.test(f.file.name);
+      out.push({name:base(f.file.name)+'-stamped.'+(png?'png':'jpg'),blob:await canvasBlob(c,png?'image/png':'image/jpeg',.92)})}catch(e){}}
+  if(!out.length)return say(m,'Nothing could be stamped.','err');
+  if(out.length===1)download(out[0].blob,out[0].name);else await zipDownload(out,'stamped-photos.zip');say(m,`Stamped ${out.length} photo${out.length>1?'s':''}.`,'ok')};
+wmModeUI();
+
+/* =====================================================================
+   11 GIF MAKER
+   ===================================================================== */
+const gf=[];let gfTimer=0,gfUrl='';
+function gfRender(){$('#gfList').innerHTML=gf.map((f,i)=>`<li draggable="true" data-i="${i}"><div class="th">${f.thumb?`<img src="${f.thumb}" alt="">`:'IMG'}</div><div><div class="nm">${i+1}. ${esc(f.file.name)}</div><div class="mt">${size(f.file.size)}</div></div>
+  <div class="mini"><button data-a="up" aria-label="Move up">↑</button><button data-a="down" aria-label="Move down">↓</button><button class="x" data-a="rm" aria-label="Remove">✕</button></div></li>`).join('');
+  $('#gfUI').hidden=!gf.length;gfPreview()}
+dropzone($('#gfDrop'),async files=>{for(const f of files.filter(isImage)){const it={file:f,thumb:''};gf.push(it);gfRender();it.thumb=await thumbOf(f);gfRender()}});
+$('#gfList').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const i=+b.closest('[data-i]').dataset.i;if(b.dataset.a==='rm')gf.splice(i,1);else move(gf,i,b.dataset.a==='up'?-1:1);gfRender()});
+sortable($('#gfList'),gf,gfRender);
+async function gfFrames(){const W=+$('#gfW').value;const bms=[];for(const f of gf){if(!f.bm)f.bm=await bitmapFrom(f.file,1600);bms.push(f.bm)}
+  const first=bms[0],H=Math.round(W*first.height/first.width),fit=$('#gfFit').value,bg=$('#gfBg').value;
+  return {W,H,frames:bms.map(bm=>{const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,W,H);
+    const k=fit==='cover'?Math.max(W/bm.width,H/bm.height):Math.min(W/bm.width,H/bm.height),w=bm.width*k,h=bm.height*k;x.drawImage(bm,(W-w)/2,(H-h)/2,w,h);return c})}}
+let gfPrevT=0;function gfPreview(){clearTimeout(gfPrevT);gfPrevT=setTimeout(async()=>{clearInterval(gfTimer);if(!gf.length)return;$('#gfImg').hidden=true;const c=$('#gfCanvas');c.hidden=false;
+  try{const {W,H,frames}=await gfFrames();c.width=W;c.height=H;let i=0;const x=c.getContext('2d'),tick=()=>{x.drawImage(frames[i%frames.length],0,0);i++};tick();gfTimer=setInterval(tick,+$('#gfDelay').value)}catch(e){say($('#gfMsg'),e.message,'err')}},150)}
+['#gfDelay','#gfW','#gfFit','#gfBg'].forEach(s=>$(s).addEventListener('input',()=>{$('#gfDl').hidden=true;gfPreview()}));
+$('#gfGo').onclick=async()=>{const m=$('#gfMsg');if(gf.length<2)return say(m,'Add at least 2 images.','err');say(m,'Making your GIF…');
+  await new Promise(r=>setTimeout(r,30));
+  try{const {W,H,frames}=await gfFrames(),data=frames.map(c=>c.getContext('2d').getImageData(0,0,W,H)),loop=+$('#gfLoop').value;
+    const bytes=gifEncode(data,W,H,{delay:+$('#gfDelay').value,loop}),blob=new Blob([bytes],{type:'image/gif'});
+    if(gfUrl)URL.revokeObjectURL(gfUrl);gfUrl=URL.createObjectURL(blob);clearInterval(gfTimer);$('#gfCanvas').hidden=true;const im=$('#gfImg');im.src=gfUrl;im.hidden=false;
+    const dl=$('#gfDl');dl.href=gfUrl;dl.hidden=false;say(m,`Done — ${gf.length} frames, ${W}×${H}, ${size(blob.size)}.`,'ok')}catch(e){say(m,e.message,'err')}};
+
+/* =====================================================================
+   12 COLOUR PICKER
+   ===================================================================== */
+const cp={saved:[]};
+function swatch(h,extra){const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;
+  return `<li><i style="background:${h}"></i><div><code>${h}</code><button data-copy="${h}">COPY</button></div><small>rgb(${r}, ${g}, ${b})${extra||''}</small></li>`}
+function cpPalette(c){const x=c.getContext('2d'),d=x.getImageData(0,0,c.width,c.height).data,step=Math.max(1,Math.floor(d.length/4/40000)),px=[];
+  for(let i=0;i<d.length;i+=4*step)if(d[i+3]>128)px.push([d[i],d[i+1],d[i+2]]);
+  let boxes=[px];while(boxes.length<8){let bi=-1,br=-1,bc=0;boxes.forEach((b,i)=>{if(b.length<2)return;for(let ch=0;ch<3;ch++){let mn=255,mx=0;b.forEach(p=>{if(p[ch]<mn)mn=p[ch];if(p[ch]>mx)mx=p[ch]});if(mx-mn>br){br=mx-mn;bi=i;bc=ch}}});
+    if(bi<0||br<8)break;const b=boxes[bi].sort((p,q)=>p[bc]-q[bc]);boxes.splice(bi,1,b.slice(0,b.length>>1),b.slice(b.length>>1))}
+  return boxes.filter(b=>b.length).map(b=>{let r=0,g=0,bb=0;b.forEach(p=>{r+=p[0];g+=p[1];bb+=p[2]});return {c:[r/b.length,g/b.length,bb/b.length],n:b.length}}).sort((a,b)=>b.n-a.n).reduce((acc,o)=>{const near=acc.find(q=>Math.hypot(q.c[0]-o.c[0],q.c[1]-o.c[1],q.c[2]-o.c[2])<28);if(near)near.n+=o.n;else acc.push(o);return acc},[])
+    .sort((a,b)=>b.n-a.n).map(o=>({h:hex(...o.c.map(Math.round)),n:o.n,pct:Math.max(1,Math.round(o.n/px.length*100))}))}
+async function cpLoad(f){const m=$('#cpMsg');try{const bm=await bitmapFrom(f,2400),c=$('#cpCanvas');c.width=bm.width;c.height=bm.height;c.getContext('2d',{willReadFrequently:true}).drawImage(bm,0,0);
+  $('#cpUI').hidden=false;$('#cpPal').innerHTML=cpPalette(c).map(o=>swatch(o.h,` · ${o.pct}%`)).join('');say(m,'')}catch(e){say(m,e.message,'err')}}
+dropzone($('#cpDrop'),files=>{const f=files.find(isImage);if(f)cpLoad(f)});
+addEventListener('paste',e=>{if(!$('#t-colour').classList.contains('on'))return;const f=[...(e.clipboardData?.files||[])].find(isImage);if(f)cpLoad(f)});
+const cpAt=e=>{const c=$('#cpCanvas'),r=c.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)*c.width/r.width),y=Math.floor((e.clientY-r.top)*c.height/r.height);
+  if(x<0||y<0||x>=c.width||y>=c.height)return null;const d=c.getContext('2d',{willReadFrequently:true}).getImageData(x,y,1,1).data;return {x,y,h:hex(d[0],d[1],d[2]),r,c}};
+$('#cpPick').addEventListener('pointermove',e=>{const p=cpAt(e),L=$('#cpLoupe');if(!p){L.style.display='none';return}
+  const lc=L.querySelector('canvas'),lx=lc.getContext('2d');lx.imageSmoothingEnabled=false;lx.clearRect(0,0,11,11);lx.drawImage(p.c,p.x-5,p.y-5,11,11,0,0,11,11);
+  lx.strokeStyle='#fff';lx.lineWidth=.15;lx.strokeRect(5,5,1,1);L.querySelector('b').textContent=p.h;
+  const pr=$('#cpPick').getBoundingClientRect();L.style.display='block';L.style.left=(e.clientX-pr.left+18)+'px';L.style.top=(e.clientY-pr.top-140)+'px';
+  $('#cpCur').textContent=p.h+' — click to save';$('#cpCurI').style.background=p.h});
+$('#cpPick').addEventListener('pointerleave',()=>$('#cpLoupe').style.display='none');
+function cpSave(h){if(!cp.saved.includes(h))cp.saved.unshift(h);cp.saved=cp.saved.slice(0,24);$('#cpSaved').innerHTML=cp.saved.map(s=>swatch(s)).join('');copyText(h).then(ok=>say($('#cpMsg'),ok?`${h} saved and copied.`:`${h} saved.`,'ok'))}
+$('#cpPick').addEventListener('click',e=>{const p=cpAt(e);if(p)cpSave(p.h)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b)copyText(b.dataset.copy,b)});
+if('EyeDropper' in window){$('#cpEye').hidden=false;$('#cpEye').onclick=async()=>{try{const r=await new EyeDropper().open();$('#cpUI').hidden=false;cpSave(r.sRGBHex.toUpperCase())}catch(e){}}}
+
 }
 </script>
 </body>
