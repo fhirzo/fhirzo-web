@@ -8,7 +8,7 @@
   "dropped": 13,
   "plan": 105,
   "total": 397,
-  "episodes": 2070,
+  "episodes": 2072,
   "mean": 7.5,
   "days": 36.1
  },
@@ -67,11 +67,11 @@
    "type": "TV",
    "season": "",
    "year": 2026,
-   "watched": 8,
+   "watched": 10,
    "total": 13,
    "score": 0,
    "airing": true,
-   "updated": 1795762893
+   "updated": 1796526650
   },
   {
    "id": 57433,
@@ -371,6 +371,6 @@
    "updated": 1704398014
   }
  ],
- "updated_at": "2026-12-04T16:15:33.299Z",
- "checked_at": "2026-12-04T16:15:33.299Z"
+ "updated_at": "2026-12-06T03:15:28.299Z",
+ "checked_at": "2026-12-06T03:15:28.299Z"
 }
