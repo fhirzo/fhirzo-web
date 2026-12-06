@@ -27,6 +27,9 @@ button{cursor:pointer}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>html.fz-in::after{content:"";position:fixed;inset:0;background:#000;z-index:299;animation:fzSafe 0s 1.6s forwards}@keyframes fzSafe{to{visibility:hidden}}</style>
+<script>try{if(sessionStorage.getItem('fz-trans')==='1')document.documentElement.classList.add('fz-in')}catch(e){}</script>
+<script src="fx.js" defer></script>
 </head>
 <body>
 
@@ -45,7 +48,7 @@ main{max-width:1240px;margin:0 auto;padding:clamp(22px,3.5vw,48px) max(3vw,16px)
 .login{max-width:420px;border:2px solid #333;padding:22px;margin-top:24px}
 .login label,.opt label{display:block;font:900 12px Barlow;letter-spacing:.1em;color:#ccc}
 .login label{margin:0 0 14px}
-input[type=text],input[type=email],input[type=password],input[type=number],select{display:block;width:100%;margin-top:6px;padding:10px 12px;font-size:16px;background:#000;border:2px solid #444;border-radius:0}
+input[type=text],input[type=email],input[type=password],input[type=number],input[type=search],select{display:block;width:100%;margin-top:6px;padding:10px 12px;font-size:16px;background:#000;border:2px solid #444;border-radius:0}
 input:focus,select:focus{outline:none;border-color:var(--red)}
 .big{font-size:clamp(44px,7vw,84px);line-height:.95}
 .big span{color:var(--red)}
@@ -79,6 +82,10 @@ input:focus,select:focus{outline:none;border-color:var(--red)}
 <section id="home" hidden>
   <h1 class="big">TOOL<span>BOX</span></h1>
   <p class="sub">Everything runs inside your browser — your files never leave this device and nothing is uploaded.</p>
+  <p class="grp">MINE</p>
+  <div class="tiles">
+    <a class="tile" href="#bm"><span class="k">00</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg><h3>BOOKMARK VAULT</h3><p>Your links saved privately, with tags, search, import from your browser and a dead-link check.</p></a>
+  </div>
   <p class="grp">PDF</p>
   <div class="tiles">
     <a class="tile" href="#edit"><span class="k">01</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h3"/></svg><h3>EDIT PDF</h3><p>Add text, images, a signature, highlights, ticks and white-out. Fill in forms.</p></a>
@@ -495,6 +502,53 @@ input[type=range].rg{width:100%;accent-color:var(--red);margin-top:12px}
   <p class="vnote">Convert, trim, compress and GIF → MP4 use FFmpeg inside your browser. The first time, it downloads the converter (about 31 MB). Big or long videos are slow and can run out of memory — under a few minutes works best. Video → GIF and Grab frame work instantly with no download.</p>
 </section>
 
+<style>
+.bmform{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.4fr) minmax(0,1.2fr) auto;gap:10px;align-items:end;background:#121212;border:2px solid #222;padding:14px}
+.bmform label{font:900 12px Barlow;letter-spacing:.1em;color:#ccc}
+.bmform .full{grid-column:1/-1}
+@media(max-width:900px){.bmform{grid-template-columns:1fr 1fr}.bmform .btns{grid-column:1/-1}}
+@media(max-width:560px){.bmform{grid-template-columns:1fr}}
+.bmbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 10px}
+.bmbar input[type=search]{flex:1;min-width:200px;margin:0}
+.bmtags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.bmtags button{background:#000;border:2px solid #333;color:#fff;font:900 12px Barlow;letter-spacing:.05em;padding:7px 10px;min-height:36px}
+.bmtags button.on{background:var(--red);border-color:var(--red)}.bmtags button small{color:var(--grey);margin-left:5px}.bmtags button.on small{color:#fff}
+.bml{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.bml li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;background:#121212;border:1px solid #222;padding:10px;transition:border-color .2s}
+.bml li:hover{border-color:#555}
+.bml .av{width:44px;height:44px;display:grid;place-items:center;font:900 20px Barlow;color:#fff}
+.bml a.t{color:#fff;font:700 16px Barlow;text-decoration:none;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bml a.t:hover{color:var(--red)}
+.bml .u{color:var(--grey);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bml .tg{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}.bml .tg span{font:700 11px Barlow;background:#222;padding:2px 7px;letter-spacing:.04em}
+.bml .nt{color:#ccc;font-size:14px;margin-top:4px}
+.st{font:900 11px Barlow;letter-spacing:.08em;padding:3px 7px;border:1px solid}
+.st.ok{color:#7dff9b;border-color:#2b6b3b}.st.down{color:#ff8080;border-color:#7a2a2a}.st.slow{color:#ffd166;border-color:#6b5a20}.st.skip,.st.none{color:var(--grey);border-color:#333}
+.bmacts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+@media(max-width:620px){.bml li{grid-template-columns:44px minmax(0,1fr)}.bmacts{grid-column:1/-1;justify-content:flex-start}}
+</style>
+<section class="tool" id="t-bm">
+  <div class="thead"><h2>BOOKMARK VAULT</h2><a class="btn ghost back" href="#">← ALL TOOLS</a></div>
+  <form class="bmform" id="bmForm">
+    <input type="hidden" name="bid">
+    <label>LINK<input type="text" name="url" placeholder="https://…" inputmode="url" required></label>
+    <label>TITLE<input type="text" name="title" placeholder="Leave blank to use the site name" maxlength="200"></label>
+    <label>TAGS (comma separated)<input type="text" name="tags" placeholder="flying, school" maxlength="200"></label>
+    <div class="btns"><button class="btn" type="submit" id="bmSave">+ ADD</button> <button class="btn ghost" type="button" id="bmCancel" hidden>CANCEL</button></div>
+    <label class="full">NOTE (optional)<input type="text" name="note" maxlength="500"></label>
+  </form>
+  <div class="bmbar">
+    <input type="search" id="bmQ" placeholder="Search titles, links, tags, notes…" aria-label="Search bookmarks">
+    <select id="bmSort" aria-label="Sort" style="width:auto;margin:0"><option value="new">Newest first</option><option value="az">A – Z</option><option value="status">Broken first</option></select>
+    <button class="btn ghost" type="button" id="bmCheck">CHECK ALL LINKS</button>
+    <label class="btn ghost" style="cursor:pointer">IMPORT FROM BROWSER<input type="file" id="bmImport" accept=".html,.htm,text/html" hidden></label>
+    <button class="btn ghost" type="button" id="bmExport">EXPORT</button>
+  </div>
+  <div class="bmtags" id="bmTags"></div>
+  <p class="msg" id="bmMsg"></p>
+  <ul class="bml" id="bmList"></ul>
+  <p class="note" style="margin-top:18px">Private — only you can see these. The link check tells you whether a site can be reached at all (dead domains, closed servers). It can’t see “page not found” errors on sites that are still up, because browsers hide that from other websites. To import, export your bookmarks from your browser as an HTML file first (Chrome/Brave: Bookmarks → Bookmark manager → ⋮ → Export bookmarks).</p>
+</section>
+
 </main>
 
 <script src="config.js"></script>
@@ -572,12 +626,12 @@ async function thumbOf(f){try{const bm=await decode(f),c=document.createElement(
   c.width=Math.max(1,Math.round(bm.width*k));c.height=Math.max(1,Math.round(bm.height*k));c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.7)}catch(e){return ''}}
 
 /* ---------- routing + login ---------- */
-const TOOLS=['edit','merge','split','organise','img2pdf','pdf2img','convert','qr','bg','wm','gif','colour','video'];
+const TOOLS=['edit','merge','split','organise','img2pdf','pdf2img','convert','qr','bg','wm','gif','colour','video','bm'];
 const VMAP={vconvert:'convert',vtrim:'trim',vcompress:'compress',vgif:'vgif',gif2mp4:'gif2mp4',vframe:'frame'};
 let ownerOk=false;
 function route(){let h=location.hash.slice(1);const vm=VMAP[h];if(vm)h='video';
   $('#checking').hidden=checked;$('#gate').hidden=ownerOk||!checked;$('#home').hidden=!ownerOk||TOOLS.includes(h);
-  TOOLS.forEach(t=>$('#t-'+t).classList.toggle('on',ownerOk&&t===h));scrollTo(0,0);if(ownerOk&&h==='qr')setTimeout(()=>qrRefresh(),0);if(ownerOk&&vm)setTimeout(()=>vSetMode(vm),0)}
+  TOOLS.forEach(t=>$('#t-'+t).classList.toggle('on',ownerOk&&t===h));scrollTo(0,0);if(ownerOk&&h==='qr')setTimeout(()=>qrRefresh(),0);if(ownerOk&&vm)setTimeout(()=>vSetMode(vm),0);if(ownerOk&&h==='bm')setTimeout(()=>bmLoad(),0)}
 addEventListener('hashchange',route);
 let sb=null,checked=false;
 const isOwnerEmail=em=>!!em&&!!C.OWNER_EMAIL&&String(em).toLowerCase()===String(C.OWNER_EMAIL).trim().toLowerCase();
@@ -1342,6 +1396,71 @@ $('#vGo').onclick=async()=>{const m=$('#vMsg');if(!vs.file)return say(m,'Choose 
   try{if(vs.mode==='frame')await grabFrame();else if(vs.mode==='vgif')await videoToGif();else await ffRun()}
   catch(e){vBar(null);say(m,e.message||'Something went wrong.','err')}finally{b.disabled=false}};
 vModeUI();
+
+
+/* =====================================================================
+   BOOKMARK VAULT (private, stored in your Supabase)
+   ===================================================================== */
+const bm={list:[],tag:'',loaded:false,checking:false};
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return u}};
+const normUrl=u=>{u=String(u||'').trim();if(!u)return '';if(!/^[a-z][a-z0-9+.-]*:/i.test(u))u='https://'+u;try{const x=new URL(u);return /^https?:$/.test(x.protocol)?x.href:''}catch(e){return ''}};
+const tagList=s=>[...new Set(String(s||'').split(',').map(t=>t.trim().toLowerCase()).filter(Boolean))].slice(0,10);
+const hue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h%360};
+const STAT={ok:['✓ REACHABLE','ok'],down:['✕ UNREACHABLE','down'],slow:['… NO ANSWER','slow'],skip:['CAN’T CHECK (http)','skip']};
+async function bmLoad(){if(!sb)return;const m=$('#bmMsg');try{const r=await sb.from('bookmarks').select('*').order('ts',{ascending:false});if(r.error)throw r.error;
+  bm.list=(r.data||[]).filter(b=>b&&b.url);bm.loaded=true;bmRender();if(!bm.list.length)say(m,'Your vault is empty — add a link above or import your browser bookmarks.')}
+  catch(e){say(m,'Couldn’t load bookmarks ('+(e.message||e.code||'error')+'). Did you run the SQL setup file?','err')}}
+function bmView(){const q=$('#bmQ').value.trim().toLowerCase(),srt=$('#bmSort').value;
+  let v=bm.list.filter(b=>(!bm.tag||(b.tags||[]).includes(bm.tag))&&(!q||[b.title,b.url,b.note,(b.tags||[]).join(' ')].join(' ').toLowerCase().includes(q)));
+  if(srt==='az')v.sort((a,b)=>(a.title||host(a.url)).localeCompare(b.title||host(b.url)));
+  else if(srt==='status'){const o={down:0,slow:1,skip:2,'':3,ok:4};v.sort((a,b)=>(o[a.status]??3)-(o[b.status]??3))}
+  return v}
+function bmRender(){const counts={};bm.list.forEach(b=>(b.tags||[]).forEach(t=>counts[t]=(counts[t]||0)+1));
+  if(bm.tag&&!counts[bm.tag])bm.tag='';
+  $('#bmTags').innerHTML=bm.list.length?[['','ALL',bm.list.length],...Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([t,n])=>[t,t.toUpperCase(),n])]
+    .map(([t,l,n])=>`<button type="button" data-tag="${esc(t)}" class="${t===bm.tag?'on':''}">${esc(l)}<small>${n}</small></button>`).join(''):'';
+  const v=bmView();
+  $('#bmList').innerHTML=v.length?v.map(b=>{const h=host(b.url),st=STAT[b.status],ttl=b.title||h;
+    return `<li data-id="${esc(b.id)}"><div class="av" style="background:hsl(${hue(h)} 55% 32%)">${esc((ttl[0]||'?').toUpperCase())}</div>
+    <div><a class="t" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">${esc(ttl)}</a><div class="u">${esc(b.url)}</div>
+      ${(b.tags||[]).length?`<div class="tg">${b.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}${b.note?`<div class="nt">${esc(b.note)}</div>`:''}</div>
+    <div class="bmacts">${st?`<span class="st ${st[1]}" title="${b.checked_at?'Checked '+esc(new Date(b.checked_at).toLocaleString('en-GB')):''}">${st[0]}</span>`:'<span class="st none">NOT CHECKED</span>'}
+      <span class="mini"><button type="button" data-a="check">CHECK</button><button type="button" data-a="edit">EDIT</button><button type="button" class="x" data-a="del">DELETE</button></span></div></li>`}).join('')
+    :(bm.list.length?'<li style="grid-template-columns:1fr;color:var(--grey)">No bookmarks match.</li>':'')}
+$('#bmQ').addEventListener('input',bmRender);$('#bmSort').addEventListener('change',bmRender);
+$('#bmTags').addEventListener('click',e=>{const b=e.target.closest('[data-tag]');if(!b)return;bm.tag=b.dataset.tag;bmRender()});
+function bmFormReset(){const f=$('#bmForm');f.reset();f.bid.value='';$('#bmSave').textContent='+ ADD';$('#bmCancel').hidden=true}
+$('#bmCancel').onclick=bmFormReset;
+$('#bmForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=$('#bmMsg');if(!sb)return say(m,'Not connected.','err');
+  const url=normUrl(f.url.value);if(!url)return say(m,'That doesn’t look like a web link.','err');
+  const id=f.bid.value,row={url,title:f.title.value.trim()||host(url),tags:tagList(f.tags.value),note:f.note.value.trim()};
+  if(!id&&bm.list.some(b=>b.url===url))return say(m,'That link is already in your vault.','err');
+  try{const r=id?await sb.from('bookmarks').update(row).eq('id',id):await sb.from('bookmarks').insert({...row,ts:Date.now()});if(r.error)throw r.error;
+    bmFormReset();say(m,id?'Saved.':'Added!','ok');await bmLoad()}catch(err){say(m,'Couldn’t save ('+(err.message||'error')+').','err')}});
+async function probe(url){if(location.protocol==='https:'&&/^http:/i.test(url))return 'skip';const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),10000);
+  try{await fetch(url,{mode:'no-cors',cache:'no-store',signal:ctl.signal});return 'ok'}catch(e){return ctl.signal.aborted?'slow':'down'}finally{clearTimeout(t)}}
+async function bmCheckOne(b){const s=await probe(b.url);b.status=s;b.checked_at=new Date().toISOString();try{await sb.from('bookmarks').update({status:s,checked_at:b.checked_at}).eq('id',b.id)}catch(e){}return s}
+$('#bmList').addEventListener('click',async e=>{const btn=e.target.closest('[data-a]');if(!btn)return;const id=e.target.closest('li').dataset.id,b=bm.list.find(x=>String(x.id)===id);if(!b)return;
+  if(btn.dataset.a==='edit'){const f=$('#bmForm');f.bid.value=b.id;f.url.value=b.url;f.title.value=b.title||'';f.tags.value=(b.tags||[]).join(', ');f.note.value=b.note||'';
+    $('#bmSave').textContent='SAVE CHANGES';$('#bmCancel').hidden=false;f.scrollIntoView({block:'center'});f.url.focus()}
+  else if(btn.dataset.a==='check'){btn.textContent='…';await bmCheckOne(b);bmRender()}
+  else if(btn.dataset.a==='del'){if(!btn.dataset.sure){btn.dataset.sure=1;btn.textContent='SURE?';setTimeout(()=>{if(btn.isConnected){delete btn.dataset.sure;btn.textContent='DELETE'}},3000);return}
+    const r=await sb.from('bookmarks').delete().eq('id',id);if(r.error)return say($('#bmMsg'),'Couldn’t delete.','err');bm.list=bm.list.filter(x=>x!==b);bmRender()}});
+$('#bmCheck').onclick=async()=>{if(bm.checking||!bm.list.length)return;bm.checking=true;const m=$('#bmMsg'),todo=bmView().slice();let done=0,bad=0;
+  const work=async()=>{while(todo.length){const b=todo.shift();if((await bmCheckOne(b))==='down')bad++;done++;say(m,`Checking ${done} of ${done+todo.length}…`)}};
+  await Promise.all([work(),work(),work(),work()]);bm.checking=false;bmRender();say(m,`Checked ${done} link${done===1?'':'s'} — ${bad} unreachable.${bad?' Sort by “Broken first” to see them.':''}`,bad?'err':'ok')};
+$('#bmImport').addEventListener('change',async e=>{const file=e.target.files[0];e.target.value='';if(!file||!sb)return;const m=$('#bmMsg');
+  try{const doc=new DOMParser().parseFromString(await file.text(),'text/html'),have=new Set(bm.list.map(b=>b.url)),rows=[];
+    doc.querySelectorAll('a[href]').forEach(a=>{const url=normUrl(a.getAttribute('href'));if(!url||have.has(url))return;have.add(url);
+      const folders=[];let n=a.closest('dl');while(n){const h=n.previousElementSibling;if(h&&/^H3$/i.test(h.tagName))folders.unshift(h.textContent.trim());n=n.parentElement&&n.parentElement.closest('dl')}
+      const tags=tagList(folders.filter(x=>!/^(bookmarks( bar| toolbar| menu)?|other bookmarks|mobile bookmarks|favorites( bar)?)$/i.test(x)).join(',')),add=+a.getAttribute('add_date')||0;
+      rows.push({url,title:(a.textContent||'').trim().slice(0,200)||host(url),tags,note:'',ts:add?add*1000:Date.now()})});
+    if(!rows.length)return say(m,'No new links found in that file.','err');
+    for(let i=0;i<rows.length;i+=100){say(m,`Importing ${Math.min(i+100,rows.length)} of ${rows.length}…`);const r=await sb.from('bookmarks').insert(rows.slice(i,i+100));if(r.error)throw r.error}
+    say(m,`Imported ${rows.length} bookmark${rows.length===1?'':'s'}. Folder names became tags.`,'ok');await bmLoad()}
+  catch(err){say(m,'Import failed ('+(err.message||'error')+').','err')}});
+$('#bmExport').onclick=()=>{const rows=bm.list.map(b=>`    <DT><A HREF="${esc(b.url)}" ADD_DATE="${Math.floor((+b.ts||Date.now())/1000)}" TAGS="${esc((b.tags||[]).join(','))}">${esc(b.title||host(b.url))}</A>`).join('\n');
+  download(new Blob([`<!DOCTYPE NETSCAPE-Bookmark-file-1>\n<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">\n<TITLE>Bookmarks</TITLE>\n<H1>Bookmarks</H1>\n<DL><p>\n  <DT><H3>fhirzo vault</H3>\n  <DL><p>\n${rows}\n  </DL><p>\n</DL><p>\n`],{type:'text/html'}),'bookmarks-vault.html')};
 
 }
 </script>

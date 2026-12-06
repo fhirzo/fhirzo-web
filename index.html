@@ -33,6 +33,9 @@ button,input,select,textarea{color:#000}
 body:not(.go) .shell,body:not(.go) .shell *{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
+<style>html.fz-in::after{content:"";position:fixed;inset:0;background:#000;z-index:299;animation:fzSafe 0s 1.6s forwards}@keyframes fzSafe{to{visibility:hidden}}</style>
+<script>try{if(sessionStorage.getItem('fz-trans')==='1')document.documentElement.classList.add('fz-in')}catch(e){}</script>
+<script src="fx.js" defer></script>
 </head>
 <body>
 
@@ -234,6 +237,35 @@ main{border-right:20px solid #000;min-height:100vh}
       <div class="grid" id="grid"></div>
       <p class="empty" id="albumEmpty">Loading album…</p>
       <p><button class="btn" id="albumMore" hidden>VIEW FULL ALBUM</button></p>
+    </section>
+
+<style>
+.vwrap{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:clamp(16px,2.5vw,32px);margin-top:26px;align-items:start}
+#vmap{position:relative;background:#0b0b0b;border:3px solid #000;aspect-ratio:2/1;overflow:hidden}
+#vmap canvas{position:absolute;inset:0;width:100%;height:100%}
+.vpins{position:absolute;inset:0}
+.vpin{position:absolute;width:var(--s);height:var(--s);transform:translate(-50%,-50%) scale(0);animation:vpop .6s cubic-bezier(.2,1.6,.4,1) forwards;animation-delay:calc(var(--d) + .3s);outline:none}
+.vpin i{position:absolute;inset:0;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px #000,0 0 18px rgba(255,49,49,.8)}
+.vpin::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--red);animation:vring 2.2s ease-out infinite;animation-delay:var(--d)}
+.vpin b{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%) translateY(4px);background:#fff;color:#000;font:900 13px Barlow;white-space:nowrap;padding:5px 8px 4px;border-bottom:3px solid var(--red);opacity:0;pointer-events:none;transition:.2s}
+.vpin:hover b,.vpin:focus b{opacity:1;transform:translateX(-50%)}.vpin:hover,.vpin:focus{z-index:2}
+@keyframes vpop{to{transform:translate(-50%,-50%) scale(1)}}
+@keyframes vring{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.8);opacity:0}}
+.vside .sum{font:500 17px Barlow;margin:0 0 14px}.vside .sum b{font:900 clamp(28px,3vw,40px)/1 Barlow;color:var(--red)}
+.vtop{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.vtop li{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 10px;border:2px solid #000;overflow:hidden}
+.vtop li i{position:absolute;left:0;bottom:0;height:4px;background:var(--red)}
+.vtop span{font:900 13px Barlow;color:var(--grey)}.vtop b{font:900 16px Barlow;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vtop em{font-style:normal;font:900 16px Barlow}
+.vnote{color:var(--grey);font-size:13px;margin:12px 0 0}
+@media(max-width:860px){.vwrap{grid-template-columns:1fr}}
+</style>
+    <section class="sec" id="visitors">
+      <div class="shead rv"><h2>VISITORS</h2><span class="script" aria-hidden="true">Hello world</span></div>
+      <div class="vwrap rv">
+        <div id="vmap" role="img" aria-label="World map of where visitors come from"><canvas></canvas><div class="vpins"></div></div>
+        <div class="vside"><p class="sum" id="vsum">Loading…</p><ol class="vtop" id="vtop"></ol>
+          <p class="vnote">Counted once a day per visitor, by country only — worked out from your device’s time zone. No IP addresses or personal details are stored.</p></div>
+      </div>
     </section>
   </div>
   <div style="height:clamp(60px,8vw,120px)"></div>
@@ -469,6 +501,7 @@ body.isowner .fab{display:grid}.fab:hover{background:var(--red);transform:transl
 <script src="socials.js"></script>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="visits.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
