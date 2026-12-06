@@ -401,11 +401,12 @@ body.isowner .fab{display:grid}.fab:hover{background:var(--red);transform:transl
     </form>
     <form class="pane" id="pPhotos">
       <div class="catman"><p class="h">CATEGORIES</p><div class="addrow"><input id="newCat" maxlength="40" placeholder="e.g. Cars, Planes, Japan trip" aria-label="New category name"><button type="button" class="btn" id="addCat">+ ADD</button></div><ul id="catList"></ul><p class="hint">Deleting a category keeps its photos; they move to “Other”.</p></div>
-      <label>PHOTOS<input type="file" name="files" accept="image/*" multiple required></label>
+      <label>PHOTOS<input type="file" name="files" accept="image/*,.heic,.heif" multiple required></label>
       <div class="prev" id="pPrev"></div>
       <label>CATEGORY<select name="cat" class="catSel"></select></label>
       <label>CAPTION (applies to each)<input name="cap" maxlength="120"></label>
-      <p class="hint">Large photos are resized to 2000px before upload.</p>
+      <p class="hint">Every photo is saved as a 1920×1080 HD landscape. If a photo isn’t 16:9 you’ll crop it yourself before it uploads.</p>
+      <label class="chk"><input type="checkbox" name="small"> Allow photos smaller than 1920×1080 (they’ll be stretched and look blurry)</label>
       <button class="btn red" type="submit">UPLOAD</button>
       <p class="msg" id="pMsg"></p>
     </form>
@@ -440,6 +441,31 @@ body.isowner .fab{display:grid}.fab:hover{background:var(--red);transform:transl
   </div>
 </div>
 
+<style>
+#cropOv{position:fixed;inset:0;z-index:95;background:#0b0b0b;display:none;flex-direction:column;align-items:center;justify-content:center;padding:14px;gap:12px}
+#cropOv.open{display:flex}
+.cr-top{color:#fff;text-align:center;max-width:900px}
+.cr-top h2{font-size:clamp(22px,3vw,32px)}.cr-top p{margin:6px 0 0;font:500 15px Barlow;color:#bbb}
+.cr-stage{position:relative;touch-action:none;user-select:none;max-width:min(1100px,96vw)}
+.cr-stage img{display:block;max-width:100%;max-height:68vh;pointer-events:none}
+.cr-box{position:absolute;border:2px solid #fff;box-shadow:0 0 0 9999px rgba(0,0,0,.6);cursor:move;outline:2px solid var(--red);outline-offset:-4px}
+.cr-box::before,.cr-box::after{content:"";position:absolute;inset:33.33% 0;border-top:1px solid rgba(255,255,255,.45);border-bottom:1px solid rgba(255,255,255,.45);pointer-events:none}
+.cr-box::after{inset:0 33.33%;border:0;border-left:1px solid rgba(255,255,255,.45);border-right:1px solid rgba(255,255,255,.45)}
+.cr-box i{position:absolute;width:22px;height:22px;background:var(--red);border:2px solid #fff}
+.cr-box i[data-c=tl]{left:-11px;top:-11px;cursor:nwse-resize}.cr-box i[data-c=tr]{right:-11px;top:-11px;cursor:nesw-resize}
+.cr-box i[data-c=bl]{left:-11px;bottom:-11px;cursor:nesw-resize}.cr-box i[data-c=br]{right:-11px;bottom:-11px;cursor:nwse-resize}
+.cr-info{font:700 15px Barlow;color:#7dff9b;min-height:1.4em;text-align:center}.cr-info.bad{color:#ff8080}
+.cr-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.cr-btns .btn{min-width:120px;justify-content:center}
+.pv-it{display:flex;flex-direction:column;gap:3px;width:118px;font:700 11px/1.2 Barlow}.pv-it img{width:118px;height:66px;object-fit:cover;border:2px solid #000}
+.pv-it .ok{color:#178a3a}.pv-it .cr{color:#b26b00}.pv-it .no{color:var(--red)}
+</style>
+<div id="cropOv" role="dialog" aria-modal="true" aria-labelledby="crT">
+  <div class="cr-top"><h2 id="crT">CROP TO 16:9</h2><p id="crSub"></p></div>
+  <div class="cr-stage" id="crStage"><img id="crImg" alt="Photo to crop"><div class="cr-box" id="crBox"><i data-c="tl"></i><i data-c="tr"></i><i data-c="bl"></i><i data-c="br"></i></div></div>
+  <div class="cr-info" id="crInfo"></div>
+  <div class="cr-btns"><button class="btn red" type="button" id="crOk">USE THIS CROP</button><button class="btn ghost" type="button" id="crFill">BIGGEST CROP</button><button class="btn ghost" type="button" id="crSkip">SKIP THIS PHOTO</button><button class="btn ghost" type="button" id="crCancel">CANCEL ALL</button></div>
+</div>
 <script src="socials.js"></script>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -710,11 +736,68 @@ $('#catList').addEventListener('click',async e=>{const b=e.target.closest('.cdel
   const id=b.closest('li').dataset.id;b.textContent='…';
   try{chk(await sb.from('photos').update({cat:null}).eq('cat',id));chk(await sb.from('cats').delete().eq('id',id));await loadAlbum()}catch(err){say($('#pMsg'),errTxt(err),1)}});
 
-$('#pPhotos').files.addEventListener('change',e=>{$('#pPrev').innerHTML='';[...e.target.files].slice(0,24).forEach(f=>{const i=new Image();i.src=URL.createObjectURL(f);$('#pPrev').append(i)})});
+/* ---------- HD photos: every album photo becomes 1920×1080 (16:9 landscape) ---------- */
+const HD_W=1920,HD_H=1080,HD_R=16/9;
+async function decodeImg(file){let b=file;
+  if(/hei[cf]/i.test(file.type)||/\.hei[cf]$/i.test(file.name))throw new Error('HEIC photos aren’t supported here — convert them to JPG in your Toolbox first.');
+  try{return await createImageBitmap(b,{imageOrientation:'from-image'})}catch(e){}
+  return await new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(new Error('Can’t read this image.'));im.src=URL.createObjectURL(b)})}
+const hdPlan=(w,h,small)=>{const maxW=Math.min(w,h*HD_R);if(Math.abs(w/h-HD_R)<.01&&w>=HD_W)return 'ok';if(maxW<HD_W&&!small)return 'small';return 'crop'};
+$('#pPhotos').files.addEventListener('change',async e=>{const box=$('#pPrev');box.innerHTML='';const small=$('#pPhotos').small.checked;
+  for(const f of [...e.target.files].slice(0,30)){const d=document.createElement('div');d.className='pv-it';box.append(d);
+    try{const bm=await decodeImg(f),plan=hdPlan(bm.width,bm.height,small),url=URL.createObjectURL(f);
+      d.innerHTML=`<img src="${url}" alt=""><span>${bm.width}×${bm.height}</span><span class="${plan==='ok'?'ok':plan==='crop'?'cr':'no'}">${plan==='ok'?'✓ HD — ready':plan==='crop'?'✂ you’ll crop it':'✕ too small for HD'}</span>`}
+    catch(err){d.innerHTML=`<span class="no">${esc(f.name)}: ${esc(err.message)}</span>`}}});
+$('#pPhotos').small.addEventListener('change',()=>$('#pPhotos').files.dispatchEvent(new Event('change')));
+
+/* cropper */
+let crop=null;
+function cropUI(bm,name,idx,total,minW){return new Promise(res=>{
+  const W=bm.width,H=bm.height,maxW=Math.min(W,H*HD_R);
+  crop={W,H,minW:Math.min(minW,maxW),done:res};const c={w:maxW,h:maxW/HD_R};c.x=(W-c.w)/2;c.y=(H-c.h)/2;crop.box=c;
+  const cv=document.createElement('canvas'),k=Math.min(1,2000/Math.max(W,H));cv.width=Math.round(W*k);cv.height=Math.round(H*k);cv.getContext('2d').drawImage(bm,0,0,cv.width,cv.height);
+  $('#crImg').src=cv.toDataURL('image/jpeg',.85);$('#crT').textContent=`CROP TO 16:9 — PHOTO ${idx} OF ${total}`;
+  $('#crSub').textContent=`${name} · ${W}×${H}. Drag the box to move it, drag a red corner to resize. The area inside is saved as 1920×1080.`;
+  $('#cropOv').classList.add('open');crDraw()})}
+function crDraw(){const b=crop.box,el=$('#crBox');Object.assign(el.style,{left:b.x/crop.W*100+'%',top:b.y/crop.H*100+'%',width:b.w/crop.W*100+'%',height:b.h/crop.H*100+'%'});
+  const w=Math.round(b.w),h=Math.round(b.h),hd=w>=HD_W,i=$('#crInfo');i.className='cr-info'+(hd?'':' bad');
+  i.textContent=hd?`Crop ${w}×${h} px → saved as 1920×1080 HD ✓`:`Crop ${w}×${h} px is smaller than HD — it will be stretched to 1920×1080`}
+function crEnd(v){$('#cropOv').classList.remove('open');const d=crop&&crop.done;crop=null;if(d)d(v)}
+$('#crOk').onclick=()=>crEnd({...crop.box});$('#crSkip').onclick=()=>crEnd('skip');$('#crCancel').onclick=()=>crEnd('cancel');
+$('#crFill').onclick=()=>{const maxW=Math.min(crop.W,crop.H*HD_R),b=crop.box,cx=b.x+b.w/2,cy=b.y+b.h/2;b.w=maxW;b.h=maxW/HD_R;
+  b.x=Math.min(crop.W-b.w,Math.max(0,cx-b.w/2));b.y=Math.min(crop.H-b.h,Math.max(0,cy-b.h/2));crDraw()};
+let crDrag=null;
+$('#crStage').addEventListener('pointerdown',e=>{if(!crop||!e.target.closest('#crBox'))return;e.preventDefault();const r=$('#crImg').getBoundingClientRect();
+  crDrag={c:e.target.dataset.c||'',sx:e.clientX,sy:e.clientY,k:crop.W/r.width,o:{...crop.box}};$('#crStage').setPointerCapture(e.pointerId)});
+$('#crStage').addEventListener('pointermove',e=>{if(!crDrag||!crop)return;const d=crDrag,o=d.o,dx=(e.clientX-d.sx)*d.k,dy=(e.clientY-d.sy)*d.k,b=crop.box;
+  if(!d.c){b.x=Math.min(crop.W-o.w,Math.max(0,o.x+dx));b.y=Math.min(crop.H-o.h,Math.max(0,o.y+dy))}
+  else{const right=d.c[1]==='r',down=d.c[0]==='b',ax=right?o.x:o.x+o.w,ay=down?o.y:o.y+o.h;
+    const want=Math.max(right?o.w+dx:o.w-dx,(down?o.h+dy:o.h-dy)*HD_R);
+    const lim=Math.min(right?crop.W-ax:ax,(down?crop.H-ay:ay)*HD_R);
+    const w=Math.max(Math.min(crop.minW,lim),Math.min(want,lim));b.w=w;b.h=w/HD_R;b.x=right?ax:ax-w;b.y=down?ay:ay-b.h}
+  crDraw()});
+['pointerup','pointercancel'].forEach(t=>$('#crStage').addEventListener(t,()=>crDrag=null));
+addEventListener('keydown',e=>{if(!crop)return;if(e.key==='Enter'){e.preventDefault();$('#crOk').click()}else if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();$('#crCancel').click()}},true);
+
+async function toHD(bm,box){const c=document.createElement('canvas');c.width=HD_W;c.height=HD_H;const x=c.getContext('2d');x.imageSmoothingQuality='high';
+  x.drawImage(bm,box.x,box.y,box.w,box.h,0,0,HD_W,HD_H);return await new Promise(r=>c.toBlob(b=>r(b),'image/jpeg',.9))}
+async function upHD(blob){const path='album/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.jpg';
+  chk(await sb.storage.from('media').upload(path,blob,{contentType:'image/jpeg',upsert:false}));return path}
 $('#pPhotos').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=$('#pMsg');if(!sb)return say(m,'Database not connected.',1);
-  const fs=[...f.files.files],cat=f.cat.value||null;let n=0;try{for(const file of fs){say(m,'Uploading '+(++n)+' of '+fs.length+'…');
-    const path=await up(file,'album');chk(await sb.from('photos').insert({path,caption:f.cap.value.trim(),cat,ts:Date.now()}))}
-    f.files.value='';f.cap.value='';$('#pPrev').innerHTML='';say(m,'Added '+fs.length+' photo'+(fs.length>1?'s':'')+(catName(cat)?' to '+catName(cat):'')+'.');await loadAlbum()}catch(err){say(m,errTxt(err),1);loadAlbum()}});
+  const fs=[...f.files.files],cat=f.cat.value||null,small=f.small.checked;let added=0,skipped=0,tooSmall=0,failed=0;
+  try{for(let i=0;i<fs.length;i++){const file=fs[i];say(m,`Photo ${i+1} of ${fs.length}…`);
+      let bm;try{bm=await decodeImg(file)}catch(err){failed++;continue}
+      const plan=hdPlan(bm.width,bm.height,small);
+      if(plan==='small'){tooSmall++;continue}
+      let box={x:0,y:0,w:bm.width,h:bm.height};
+      if(plan==='crop'){const res=await cropUI(bm,file.name,i+1,fs.length,small?1:HD_W);if(res==='cancel')break;if(res==='skip'){skipped++;continue}box=res}
+      say(m,`Uploading ${i+1} of ${fs.length}…`);
+      const path=await upHD(await toHD(bm,box));chk(await sb.from('photos').insert({path,caption:f.cap.value.trim(),cat,ts:Date.now()}));added++}
+    f.files.value='';f.cap.value='';$('#pPrev').innerHTML='';
+    const bits=[`Added ${added} HD photo${added===1?'':'s'}${catName(cat)&&added?' to '+catName(cat):''}`];if(skipped)bits.push(`${skipped} skipped`);
+    if(tooSmall)bits.push(`${tooSmall} too small for HD (needs at least 1920×1080 — tick “Allow smaller photos” to upload anyway)`);if(failed)bits.push(`${failed} couldn’t be read`);
+    say(m,bits.join(' · ')+'.',tooSmall||failed);await loadAlbum()}
+  catch(err){say(m,errTxt(err),1);loadAlbum()}});
 
 async function saveCfg(patch,m){const next={...cfg,...patch};chk(await sb.from('site').upsert({id:1,data:next}));cfg=next;applyCfg();say(m,'Saved.')}
 $('#pSite').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=$('#sMsg');if(!sb)return say(m,'Database not connected.',1);
