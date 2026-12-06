@@ -339,7 +339,8 @@ body.isowner .dot{cursor:pointer}
 .rail nav a.on::after,.rail nav a:hover::after{transform:none}
 .rail .soc{position:absolute;left:clamp(24px,3vw,54px);top:370px}
 .soc h3{font-size:clamp(22px,1.7vw,30px);margin-bottom:12px}
-.soc div{display:flex;gap:14px}
+.soc div{display:flex;flex-wrap:wrap;gap:10px 14px;max-width:300px}
+.sico{display:block;width:40px;height:40px;object-fit:contain}
 .soc a{display:grid;place-items:center;width:44px;height:44px;transition:transform .3s cubic-bezier(.3,1.8,.5,1),color .2s}
 .soc a:hover{transform:translateY(-4px) rotate(-8deg);color:var(--red)}
 .soc svg{width:40px;height:40px}
@@ -460,6 +461,7 @@ body.isowner .fab{display:grid}.fab:hover{background:var(--red);transform:transl
   </form>
 </div>
 
+<script src="socials.js"></script>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
@@ -794,7 +796,7 @@ async function load(){
   items=(chk(a)||[]).filter(i=>i&&i.kind&&i.data&&typeof i.data==='object');
   const rows=chk(b)||[];prof=(rows.find(r=>r.id===2)||{}).data||{};const cfg=(rows.find(r=>r.id===1)||{}).data||{};
   if(cfg.chara){const ch=$('#chara');ch.className='chara';ch.innerHTML=`<img src="${esc(pub(cfg.chara))}" alt="">`}
-  const ig=safeUrl(cfg.ig),x=safeUrl(cfg.x);if(ig){$('#ig').href=ig;$('#ig2').href=ig}if(x){$('#xx').href=x;$('#xx2').href=x}
+  if(window.FZSoc)FZSoc.render(cfg,pub);
   loaded=true;renderAll();
 }
 renderAll();

@@ -211,8 +211,8 @@ main{border-right:20px solid #000;min-height:100vh}
     </section>
 
 <style>
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,44%),1fr));gap:clamp(10px,1.4vw,18px);margin-top:28px}
-.ph-card{position:relative;aspect-ratio:1;overflow:hidden;background:#000;border:0;padding:0;display:block;width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:clamp(10px,1.4vw,18px);margin-top:28px}
+.ph-card{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000;border:0;padding:0;display:block;width:100%}
 .ph-card img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transform:scale(1.02);transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .5s}
 .ph-card:hover img,.ph-card:focus-visible img{filter:none;transform:scale(1.1)}
 .ph-card span{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;font:900 15px/1.2 Barlow;text-align:left;padding:26px 12px 10px;transform:translateY(100%);transition:transform .35s}
@@ -225,7 +225,7 @@ main{border-right:20px solid #000;min-height:100vh}
 .cats button.on{background:#000;color:#fff;box-shadow:0 4px 0 var(--red)}
 .cats small{font-size:12px;color:var(--red);margin-left:7px}
 .ph-card em{display:block;font-style:normal;color:var(--red);font-size:12px;letter-spacing:.12em;margin-bottom:2px}
-.grid .slot{aspect-ratio:1;background:repeating-linear-gradient(-45deg,#f1f1f1 0 10px,#fff 10px 20px);border:2px dashed #cfcfcf}
+.grid .slot{aspect-ratio:16/9;background:repeating-linear-gradient(-45deg,#f1f1f1 0 10px,#fff 10px 20px);border:2px dashed #cfcfcf}
 </style>
     <section class="sec" id="album">
       <div class="shead rv"><h2>ALBUM</h2><span class="script" aria-hidden="true">Photographs</span>
@@ -248,7 +248,8 @@ main{border-right:20px solid #000;min-height:100vh}
 .rail nav a.on::after,.rail nav a:hover::after{transform:none}
 .rail .soc{position:absolute;left:clamp(24px,3vw,54px);top:370px}
 .soc h3{font-size:clamp(22px,1.7vw,30px);margin-bottom:12px}
-.soc div{display:flex;gap:14px}
+.soc div{display:flex;flex-wrap:wrap;gap:10px 14px;max-width:300px}
+.sico{display:block;width:40px;height:40px;object-fit:contain}
 .soc a{display:grid;place-items:center;width:44px;height:44px;transition:transform .3s cubic-bezier(.3,1.8,.5,1),color .2s}
 .soc a:hover{transform:translateY(-4px) rotate(-8deg);color:var(--red)}
 .soc svg{width:40px;height:40px}
@@ -356,6 +357,16 @@ body.isowner .fab{display:grid}.fab:hover{background:var(--red);transform:transl
 #catList li span{font:900 16px Barlow;text-transform:uppercase}#catList li small{color:var(--grey);margin-right:auto}
 #catList .cdel{background:none;border:2px solid #000;font:900 12px Barlow;padding:6px 10px;min-height:36px}#catList .cdel:hover{background:var(--red);border-color:var(--red);color:#fff}
 .pane input,.pane select,.pane textarea{color:#000}
+.avrow{display:flex;gap:16px;align-items:center;margin-bottom:14px}.avprev{width:84px;height:84px;border-radius:50%;border:4px solid #000;overflow:hidden;flex:none;background:#eee}.avprev img{width:100%;height:100%;object-fit:cover}
+.pane textarea[rows]{min-height:0}
+.slist{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:6px}
+.slist li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;border:2px solid #000;padding:6px 6px 6px 8px}
+.slist .sic{width:40px;height:40px;display:grid;place-items:center;color:#000}.slist .sic svg,.slist .sic .sico{width:32px;height:32px}
+.slist b{display:block;font:900 15px Barlow}.slist small{display:block;color:var(--grey);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slist .acts{display:flex;gap:4px}.slist .acts button{background:none;border:2px solid #000;font:900 12px Barlow;min-width:34px;min-height:34px;padding:0 8px}
+.slist .acts button:hover{background:#000;color:#fff}.slist .acts .del:hover{background:var(--red);border-color:var(--red)}
+.sadd{border:2px solid #000;padding:14px;background:#fafafa}.sadd .h{font:900 14px Barlow;letter-spacing:.06em;margin:0 0 10px}
+.pane label.chk{display:flex;align-items:center;gap:8px;font:700 14px Barlow;letter-spacing:0;margin:0 0 14px}.pane label.chk input{display:inline-block;width:20px;height:20px;margin:0;accent-color:var(--red)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .hint{color:var(--grey);font-size:14px;margin:-6px 0 14px}
 .msg{font:700 15px Barlow;margin:12px 0 0;min-height:1.4em}.msg.err{color:var(--red)}
@@ -370,7 +381,7 @@ body.isowner .fab{display:grid}.fab:hover{background:var(--red);transform:transl
 <div class="ov" id="admin" role="dialog" aria-modal="true" aria-label="Admin">
   <div class="panel">
     <button class="close" data-x aria-label="Close">×</button>
-    <header><h2>ADMIN</h2><div class="ptabs"><button data-p="news" class="on">NEWS</button><button data-p="photos">PHOTOS</button><button data-p="site">SITE</button><button id="logout" type="button" style="margin-left:auto">LOG OUT</button></div></header>
+    <header><h2>ADMIN</h2><div class="ptabs"><button data-p="news" class="on">NEWS</button><button data-p="photos">PHOTOS</button><button data-p="profile">PROFILE</button><button data-p="socials">SOCIALS</button><button data-p="site">SITE</button><button id="logout" type="button" style="margin-left:auto">LOG OUT</button></div></header>
     <form class="pane" id="pLogin">
       <p class="hint" style="margin:0 0 16px">Owner login. Only the site owner can post news and photos.</p>
       <label>EMAIL<input name="em" type="email" autocomplete="username" required></label>
@@ -398,17 +409,38 @@ body.isowner .fab{display:grid}.fab:hover{background:var(--red);transform:transl
       <button class="btn red" type="submit">UPLOAD</button>
       <p class="msg" id="pMsg"></p>
     </form>
+    <form class="pane" id="pProfile">
+      <div class="avrow"><div class="avprev" id="avPrev"></div><label style="flex:1">PROFILE PICTURE<input type="file" name="avatar" accept="image/*"></label></div>
+      <div class="row2"><label>NAME<input name="pname" maxlength="40"></label><label>NAME IN JAPANESE<input name="kana" maxlength="40"></label></div>
+      <div class="row2"><label>PROFILE TAGS (one per line)<textarea name="tags" rows="5" placeholder="17&#10;6 JAN&#10;166cm&#10;MALAYSIA"></textarea></label>
+      <label>HOBBIES (one per line)<textarea name="hobbies" rows="5" placeholder="MUSIC&#10;ANIME"></textarea></label></div>
+      <label>GREETING (the red handwriting)<input name="welcome" maxlength="60"></label>
+      <label>ABOUT ME (leave a blank line between paragraphs)<textarea name="bio" rows="7" maxlength="3000"></textarea></label>
+      <button class="btn red" type="submit">SAVE PROFILE</button> <button class="btn ghost" type="button" id="profReset">UNDO CHANGES</button>
+      <p class="msg" id="prMsg"></p>
+    </form>
+    <form class="pane" id="pSocials">
+      <ul class="slist" id="sList"></ul>
+      <div class="sadd">
+        <p class="h" id="sFormT">ADD A SOCIAL</p>
+        <input type="hidden" name="sid">
+        <div class="row2"><label>PLATFORM<select name="icon" id="sIcon"></select></label><label>LINK<input name="url" type="url" placeholder="https://…" inputmode="url"></label></div>
+        <div class="row2"><label>NAME (shown when you hover)<input name="label" maxlength="40"></label>
+        <label id="sFileW" hidden>ICON IMAGE (square PNG or SVG works best)<input type="file" name="img" accept="image/png,image/svg+xml,image/webp,image/jpeg"></label></div>
+        <label class="chk" id="sTintW" hidden><input type="checkbox" name="tint"> Match the site's colours (best for a simple one-colour icon)</label>
+        <button class="btn red" type="submit" id="sSave">ADD</button> <button class="btn ghost" type="button" id="sCancel" hidden>CANCEL EDIT</button>
+      </div>
+      <p class="msg" id="soMsg"></p>
+    </form>
     <form class="pane" id="pSite">
-      <label>PROFILE PICTURE<input type="file" name="avatar" accept="image/*"></label>
       <label>RAIL CHARACTER IMAGE (transparent PNG works best)<input type="file" name="chara" accept="image/png,image/webp,image/*"></label>
-      <div class="row2"><label>INSTAGRAM URL<input name="ig" type="url" placeholder="https://www.instagram.com/fhirzo"></label>
-      <label>X URL<input name="x" type="url" placeholder="https://x.com/fhirzo"></label></div>
-      <button class="btn red" type="submit">SAVE SITE</button> <button class="btn ghost" type="button" id="clrChara">REMOVE CHARACTER</button>
+      <button class="btn red" type="submit">SAVE</button> <button class="btn ghost" type="button" id="clrChara">REMOVE CHARACTER</button>
       <p class="msg" id="sMsg"></p>
     </form>
   </div>
 </div>
 
+<script src="socials.js"></script>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
@@ -598,19 +630,36 @@ function applyCfg(){
   const ch=$('#chara');
   if(cfg.chara){ch.className='chara';ch.innerHTML=`<img src="${esc(pub(cfg.chara))}" alt="">`}
   else{ch.className='chara none';ch.innerHTML='<div class="stamp"><img src="logo.png" alt=""><p>FHIRZO WEB</p></div>'}
-  const ig=safeUrl(cfg.ig),x=safeUrl(cfg.x);
-  if(ig){$('#ig').href=ig;$('#ig2').href=ig}if(x){$('#xx').href=x;$('#xx2').href=x}
+  if(window.FZSoc)FZSoc.render(cfg,pub);
+  applyProfile();
 }
+/* profile text: defaults come from the page itself, saved changes override them */
+const PDEF={name:$('.nbox h1').textContent,kana:$('.nbox small').textContent,tags:$$('.profile ul.tags')[0].innerText.split('\n').map(t=>t.trim()).filter(Boolean),
+  hobbies:$$('.profile ul.tags')[1].innerText.split('\n').map(t=>t.trim()).filter(Boolean),welcome:$('.welcome .script').textContent,
+  bio:$$('.welcome p:not(.script)').map(p=>p.textContent).join('\n\n')};
+PDEF.tags=[...$$('.profile ul.tags')[0].children].map(li=>li.textContent);PDEF.hobbies=[...$$('.profile ul.tags')[1].children].map(li=>li.textContent);
+const prof=()=>({...PDEF,...(cfg.profile||{})});
+let profShown='';
+function applyProfile(){const P=prof(),key=JSON.stringify(P);if(key===profShown)return;profShown=key;
+  $('.nbox h1').textContent=P.name||'';$('.nbox small').textContent=P.kana||'';
+  const [t1,t2]=$$('.profile ul.tags'),tags=(P.tags||[]).filter(Boolean),hob=(P.hobbies||[]).filter(Boolean);
+  t1.innerHTML=tags.map((t,i)=>`<li style="--i:${i}">${esc(t)}</li>`).join('');
+  t2.innerHTML=hob.map((t,i)=>`<li style="--i:${tags.length+i}">${esc(t)}</li>`).join('');
+  t1.previousElementSibling.hidden=!tags.length;t2.previousElementSibling.hidden=!hob.length;
+  const w=$('.welcome');w.querySelector('.script').textContent=P.welcome||'';w.querySelectorAll('p:not(.script)').forEach(p=>p.remove());
+  String(P.bio||'').split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean).forEach(par=>{const p=document.createElement('p');p.textContent=par;w.append(p)});
+  fitWelcome()}
 
 /* ---------- admin panel + login ---------- */
 const adm=$('#admin');
 function openAdmin(p){adm.classList.add('open');if(!owner)p='login';
   $('.ptabs').hidden=!owner;$$('.ptabs button[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
-  ['News','Photos','Site','Login'].forEach(k=>$('#p'+k).classList.toggle('on',p===k.toLowerCase()));
+  ['News','Photos','Profile','Socials','Site','Login'].forEach(k=>$('#p'+k).classList.toggle('on',p===k.toLowerCase()));
   if(p==='login'){$('#lMsg').textContent=sb?'':'The site’s database isn’t connected yet.';setTimeout(()=>{try{$('#pLogin').em.focus()}catch(e){}},50)}
   if(p==='news'&&!$('#pNews').date.value)$('#pNews').date.value=today();
   if(p==='photos'&&curCat!=='all'&&curCat!=='__other')$('#pPhotos').cat.value=curCat;
-  if(p==='site'){$('#pSite').ig.value=cfg.ig||'';$('#pSite').x.value=cfg.x||''}}
+  if(p==='profile')profFill();
+  if(p==='socials'){socEditing=null;socFormReset();socList()}}
 $$('[data-open]').forEach(b=>b.addEventListener('click',()=>openAdmin(b.dataset.open)));
 $$('.ptabs button[data-p]').forEach(b=>b.addEventListener('click',()=>openAdmin(b.dataset.p)));
 adm.addEventListener('click',e=>{if(e.target===adm||e.target.closest('[data-x]'))adm.classList.remove('open')});
@@ -669,10 +718,43 @@ $('#pPhotos').addEventListener('submit',async e=>{e.preventDefault();const f=e.t
 
 async function saveCfg(patch,m){const next={...cfg,...patch};chk(await sb.from('site').upsert({id:1,data:next}));cfg=next;applyCfg();say(m,'Saved.')}
 $('#pSite').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=$('#sMsg');if(!sb)return say(m,'Database not connected.',1);
-  say(m,'Saving…');try{const p={ig:safeUrl(f.ig.value.trim())||'',x:safeUrl(f.x.value.trim())||''};
-    if(f.avatar.files[0])p.avatar=await up(f.avatar.files[0],'site',900);
-    if(f.chara.files[0])p.chara=await up(f.chara.files[0],'site',1800,'image/png');
-    await saveCfg(p,m);f.avatar.value=f.chara.value=''}catch(err){say(m,errTxt(err),1)}});
+  if(!f.chara.files[0])return say(m,'Choose an image first.',1);
+  say(m,'Saving…');try{const p={chara:await up(f.chara.files[0],'site',1800,'image/png')};await saveCfg(p,m);f.chara.value=''}catch(err){say(m,errTxt(err),1)}});
+/* profile editor */
+function profFill(){const f=$('#pProfile'),P=prof();f.pname.value=P.name||'';f.kana.value=P.kana||'';f.tags.value=(P.tags||[]).join('\n');f.hobbies.value=(P.hobbies||[]).join('\n');
+  f.welcome.value=P.welcome||'';f.bio.value=P.bio||'';f.avatar.value='';say($('#prMsg'),'');
+  $('#avPrev').innerHTML=cfg.avatar?`<img src="${esc(pub(cfg.avatar))}" alt="">`:''}
+$('#profReset').onclick=profFill;
+$('#pProfile').avatar.addEventListener('change',e=>{const fl=e.target.files[0];if(fl)$('#avPrev').innerHTML=`<img src="${URL.createObjectURL(fl)}" alt="">`});
+$('#pProfile').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=$('#prMsg');if(!sb)return say(m,'Database not connected.',1);
+  const lines=v=>v.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,20);
+  const P={name:f.pname.value.trim(),kana:f.kana.value.trim(),tags:lines(f.tags.value),hobbies:lines(f.hobbies.value),welcome:f.welcome.value.trim(),bio:f.bio.value.trim()};
+  say(m,'Saving…');try{const patch={profile:P};if(f.avatar.files[0])patch.avatar=await up(f.avatar.files[0],'site',900);await saveCfg(patch,m);f.avatar.value='';say(m,'Saved! Your profile is updated.')}catch(err){say(m,errTxt(err),1)}});
+/* socials editor */
+let socEditing=null;
+const socs=()=>FZSoc.list(cfg).map((x,i)=>({id:x.id||('s'+i),...x}));
+$('#sIcon').innerHTML=Object.entries(FZSoc.ICONS).map(([k,v])=>`<option value="${k}">${esc(v.n)}</option>`).join('')+'<option value="custom">Other — upload my own icon</option>';
+function socFormUI(){const custom=$('#sIcon').value==='custom';$('#sFileW').hidden=!custom;$('#sTintW').hidden=!custom}
+$('#sIcon').addEventListener('change',()=>{const f=$('#pSocials'),k=$('#sIcon').value;if(!f.label.value||Object.values(FZSoc.ICONS).some(v=>v.n===f.label.value))f.label.value=k==='custom'?'':(FZSoc.ICONS[k]||{}).n||'';socFormUI()});
+function socFormReset(){const f=$('#pSocials');f.sid.value='';f.url.value='';f.label.value='Instagram';f.img.value='';f.tint.checked=false;$('#sIcon').value='instagram';
+  $('#sFormT').textContent='ADD A SOCIAL';$('#sSave').textContent='ADD';$('#sCancel').hidden=true;socFormUI()}
+function socList(){const L=socs();$('#sList').innerHTML=L.length?L.map((x,i)=>`<li data-i="${i}"><span class="sic">${FZSoc.iconHtml(x,pub)}</span><div><b>${esc(x.label||'')}</b><small>${esc(x.url||'')}</small></div>
+  <div class="acts"><button type="button" data-a="up" aria-label="Move up">↑</button><button type="button" data-a="down" aria-label="Move down">↓</button><button type="button" data-a="edit">EDIT</button><button type="button" class="del" data-a="del">✕</button></div></li>`).join(''):'<li style="grid-template-columns:1fr;border-style:dashed">No socials yet — add one below.</li>'}
+async function socSave(list,m,msg){const clean=list.map(({id,icon,label,url,img,tint})=>({id,icon,label,url,img:img||'',tint:!!tint}));await saveCfg({socials:clean},m);socList();say(m,msg||'Saved.')}
+$('#sList').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const i=+b.closest('[data-i]').dataset.i,L=socs(),m=$('#soMsg'),a=b.dataset.a;
+  if(a==='edit'){const x=L[i],f=$('#pSocials');socEditing=x.id;f.sid.value=x.id;$('#sIcon').value=FZSoc.ICONS[x.icon]||x.icon==='custom'?x.icon:'link';f.url.value=x.url||'';f.label.value=x.label||'';f.tint.checked=!!x.tint;f.img.value='';
+    $('#sFormT').textContent='EDIT '+String(x.label||'SOCIAL').toUpperCase();$('#sSave').textContent='SAVE CHANGES';$('#sCancel').hidden=false;socFormUI();f.url.focus();return}
+  if(a==='del'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='SURE?';return}L.splice(i,1)}
+  else{const j=a==='up'?i-1:i+1;if(j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]]}
+  try{await socSave(L,m,a==='del'?'Removed.':'Order saved.')}catch(err){say(m,errTxt(err),1)}});
+$('#sCancel').onclick=()=>{socEditing=null;socFormReset()};
+$('#pSocials').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=$('#soMsg');if(!sb)return say(m,'Database not connected.',1);
+  const url=f.url.value.trim(),icon=$('#sIcon').value;if(!/^https:\/\//i.test(url))return say(m,'The link must start with https://',1);
+  const L=socs(),old=L.find(x=>x.id===f.sid.value),item={id:old?old.id:'s'+Date.now().toString(36),icon,url,label:f.label.value.trim()||(FZSoc.ICONS[icon]||{}).n||'Link',img:old&&old.icon==='custom'?old.img:'',tint:f.tint.checked};
+  if(icon==='custom'&&!f.img.files[0]&&!item.img)return say(m,'Choose an icon image for this one.',1);
+  say(m,'Saving…');try{if(icon==='custom'&&f.img.files[0]){const fl=f.img.files[0];item.img=/svg/i.test(fl.type)?await upRaw(fl,'icons'):await up(fl,'icons',256,'image/png')}
+    if(old)L[L.indexOf(old)]=item;else L.push(item);await socSave(L,m,old?'Updated.':'Added!');socEditing=null;socFormReset()}catch(err){say(m,errTxt(err),1)}});
+async function upRaw(file,folder){const path=folder+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.svg';chk(await sb.storage.from('media').upload(path,file,{contentType:'image/svg+xml',upsert:false}));return path}
 $('#clrChara').onclick=async()=>{const m=$('#sMsg');if(!sb)return;try{await saveCfg({chara:''},m)}catch(err){say(m,errTxt(err),1)}};
 
 /* ---------- start ---------- */
