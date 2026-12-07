@@ -84,7 +84,12 @@ input:focus,select:focus{outline:none;border-color:var(--red)}
   <p class="sub">Everything runs inside your browser — your files never leave this device and nothing is uploaded.</p>
   <p class="grp">MINE</p>
   <div class="tiles">
-    <a class="tile" href="#bm"><span class="k">00</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg><h3>BOOKMARK VAULT</h3><p>Your links saved privately, with tags, search, import from your browser and a dead-link check.</p></a>
+    <a class="tile" href="#bm"><span class="k">M1</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg><h3>BOOKMARK VAULT</h3><p>Your links saved privately, with tags, search, import from your browser and a dead-link check.</p></a>
+    <a class="tile" href="#study"><span class="k">M2</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><h3>STUDY TIMER</h3><p>Focus sessions that log your study hours by subject.</p></a>
+    <a class="tile" href="#habits"><span class="k">M3</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="5" height="5"/><rect x="10" y="3" width="5" height="5" fill="currentColor"/><rect x="17" y="3" width="4" height="5"/><rect x="3" y="10" width="5" height="5" fill="currentColor"/><rect x="10" y="10" width="5" height="5" fill="currentColor"/><path d="M4 20l3 2 6-6"/></svg><h3>HABITS</h3><p>Daily ticks, streaks and a grid of the last 4 months.</p></a>
+    <a class="tile" href="#notes"><span class="k">M4</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h10l4 4v14H5z"/><path d="M9 11h6M9 15h6M9 7h3"/></svg><h3>NOTES</h3><p>A quick scratchpad that saves itself and syncs to every device.</p></a>
+    <a class="tile" href="#money"><span class="k">M5</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="13"/><circle cx="12" cy="12.5" r="3"/><path d="M6 10v.01M18 15v.01"/></svg><h3>EXPENSES</h3><p>Log what you spend in RM. Monthly totals by category.</p></a>
+    <a class="tile" href="#stats"><span class="k">M6</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M6 17v-5M11 17V7M16 17v-8M21 17V4"/></svg><h3>SITE STATS</h3><p>Visitors per day, countries, pages — and approve guestbook messages.</p></a>
   </div>
   <p class="grp">PDF</p>
   <div class="tiles">
@@ -549,6 +554,121 @@ input[type=range].rg{width:100%;accent-color:var(--red);margin-top:12px}
   <p class="note" style="margin-top:18px">Private — only you can see these. The link check tells you whether a site can be reached at all (dead domains, closed servers). It can’t see “page not found” errors on sites that are still up, because browsers hide that from other websites. To import, export your bookmarks from your browser as an HTML file first (Chrome/Brave: Bookmarks → Bookmark manager → ⋮ → Export bookmarks).</p>
 </section>
 
+<style>
+.pv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.card2{background:#121212;border:2px solid #222;padding:16px}
+.card2 h3{font-size:18px;letter-spacing:.06em;margin-bottom:10px}
+.kpis{display:flex;flex-wrap:wrap;gap:10px 26px;margin:4px 0 16px}
+.kpis div{display:flex;flex-direction:column}.kpis b{font:900 clamp(30px,4vw,46px)/1 Barlow}.kpis b.r{color:var(--red)}
+.kpis span{font:900 11px Barlow;letter-spacing:.14em;color:var(--grey)}
+.bars{display:flex;flex-direction:column;gap:7px}
+.bars .row{display:grid;grid-template-columns:minmax(70px,130px) 1fr auto;gap:10px;align-items:center;font:700 14px Barlow}
+.bars .row i{display:block;height:12px;background:var(--red);min-width:2px}
+.bars .row span:last-child{color:#ccc;font-variant-numeric:tabular-nums}
+.cols{display:flex;align-items:flex-end;gap:3px;height:150px;border-bottom:2px solid #333;padding-top:8px}
+.cols i{flex:1;background:var(--red);min-height:2px;position:relative;opacity:.85}.cols i:hover{opacity:1;outline:2px solid #fff}
+.cols i.z{background:#2a2a2a}
+.colx{display:flex;justify-content:space-between;font:700 11px Barlow;color:var(--grey);margin-top:4px}
+.lst{list-style:none;margin:0;padding:0}
+.lst li{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #222;font-size:15px}
+.lst li .g{color:var(--grey);font-size:13px}
+.lst li .sp{margin-left:auto}
+.x{background:none;border:1px solid #444;color:var(--grey);font:900 11px Barlow;padding:5px 8px;letter-spacing:.06em}.x:hover{border-color:var(--red);color:var(--red)}
+.frm{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.frm label{font:900 12px Barlow;letter-spacing:.1em;color:#ccc;flex:1 1 140px}
+.frm input,.frm select{margin-top:6px}
+/* pomodoro */
+.pomo{text-align:center;padding:26px 16px}
+.pomo .modes{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.pomo .modes button{background:#000;border:2px solid #444;color:#ccc;font:900 13px Barlow;letter-spacing:.08em;padding:8px 14px}
+.pomo .modes button.on{border-color:var(--red);color:#fff;background:#1d0c0c}
+.pomo .clock{font:900 clamp(72px,13vw,150px)/1 Barlow;font-variant-numeric:tabular-nums;margin:18px 0 6px;letter-spacing:-.02em}
+.pomo .clock.run{color:var(--red)}
+.pomo .ring{height:8px;background:#222;margin:0 auto 18px;max-width:420px}.pomo .ring i{display:block;height:100%;background:var(--red);width:0;transition:width .5s linear}
+.pomo .subj{max-width:420px;margin:0 auto 14px;text-align:left}
+.pomo .b{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+/* habits */
+.hab{display:grid;grid-template-columns:minmax(120px,180px) 1fr;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid #222}
+.hab h4{margin:0;font:900 18px/1.1 Barlow}.hab .sk{font:900 13px Barlow;color:var(--red);letter-spacing:.06em}.hab .sk small{color:var(--grey);margin-left:6px}
+.hab .hx{display:flex;gap:6px;margin-top:6px}
+.hmap{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,15px);grid-auto-columns:15px;justify-content:start;gap:3px;overflow-x:auto;padding-bottom:4px}
+.hmap button{width:15px;height:15px;padding:0;border:0;background:#222}.hmap button.on{background:var(--red)}.hmap button.td{outline:2px solid #fff;outline-offset:-2px}
+.hmap button:hover{outline:2px solid #888;outline-offset:-2px}.hmap button.fut{visibility:hidden}
+@media(max-width:620px){.hab{grid-template-columns:1fr}}
+/* notes */
+.notes{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:14px;min-height:60vh}
+.nside{background:#121212;border:2px solid #222;padding:10px;display:flex;flex-direction:column;gap:8px;max-height:75vh}
+.nside ul{list-style:none;margin:0;padding:0;overflow:auto;flex:1}
+.nside li button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #222;padding:10px 8px;color:#fff}
+.nside li button b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nside li button small{color:var(--grey);font-size:12px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nside li button.on{background:#1d0c0c;border-left:4px solid var(--red)}
+.ned{background:#121212;border:2px solid #222;padding:14px;display:flex;flex-direction:column;gap:10px}
+.ned input{font:900 24px Barlow!important;margin:0!important}
+.ned textarea{flex:1;min-height:50vh;width:100%;background:#000;color:#fff;border:2px solid #333;padding:12px;font:500 16px/1.6 Barlow;resize:vertical}
+.ned textarea:focus{outline:none;border-color:var(--red)}
+.ned .nb{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font:700 13px Barlow;color:var(--grey)}
+@media(max-width:760px){.notes{grid-template-columns:1fr}.nside{max-height:40vh}}
+</style>
+
+<section class="tool" id="t-study">
+  <div class="thead"><h2>STUDY TIMER</h2><a class="btn ghost back" href="#">← ALL TOOLS</a></div>
+  <div class="pv-grid">
+    <div class="card2 pomo">
+      <div class="modes"><button data-pm="25" class="on">FOCUS 25</button><button data-pm="50">FOCUS 50</button><button data-pm="5" data-brk>BREAK 5</button><button data-pm="15" data-brk>BREAK 15</button></div>
+      <div class="clock" id="pmClock">25:00</div><div class="ring"><i id="pmRing"></i></div>
+      <div class="subj"><label style="font:900 12px Barlow;letter-spacing:.1em;color:#ccc">SUBJECT<input type="text" id="pmSubj" list="pmSubjL" placeholder="Japanese" maxlength="40"></label><datalist id="pmSubjL"></datalist></div>
+      <div class="b"><button class="btn" id="pmGo">START</button><button class="btn ghost" id="pmStop">STOP &amp; SAVE</button><button class="btn ghost" id="pmReset">RESET</button></div>
+      <p class="msg" id="pmMsg"></p>
+    </div>
+    <div class="card2"><h3>MY STUDY</h3><div class="kpis" id="stKpi"></div><h3>LAST 14 DAYS</h3><div class="cols" id="stCols"></div><div class="colx" id="stColx"></div>
+      <h3 style="margin-top:18px">BY SUBJECT · 30 DAYS</h3><div class="bars" id="stSubj"></div></div>
+  </div>
+  <div class="card2" style="margin-top:14px"><h3>LOG TIME BY HAND</h3>
+    <form class="frm" id="stForm"><label>SUBJECT<input type="text" name="subject" list="pmSubjL" required maxlength="40"></label><label>MINUTES<input type="number" name="mins" min="1" max="1440" required></label><label>DAY<input type="date" name="day" required style="display:block;width:100%;margin-top:6px;padding:9px 12px;background:#000;color:#fff;border:2px solid #444"></label><button class="btn" type="submit">+ ADD</button></form>
+    <h3 style="margin-top:18px">RECENT</h3><ul class="lst" id="stList"></ul></div>
+  <p class="note">Every finished focus session is saved automatically. The total hours show on your Japan page (just the total — subjects and times stay private). The timer keeps going if you switch tabs.</p>
+</section>
+
+<section class="tool" id="t-habits">
+  <div class="thead"><h2>HABITS</h2><a class="btn ghost back" href="#">← ALL TOOLS</a></div>
+  <form class="frm card2" id="hbForm"><label>NEW HABIT<input type="text" name="name" placeholder="Japanese practice, gym, read 20 pages…" required maxlength="40"></label><button class="btn" type="submit">+ ADD</button></form>
+  <p class="msg" id="hbMsg"></p>
+  <div id="hbList"></div>
+  <p class="note">Click a square to tick or untick that day. The white-outlined square is today. Streaks count back from today (or yesterday, if today isn’t ticked yet).</p>
+</section>
+
+<section class="tool" id="t-notes">
+  <div class="thead"><h2>NOTES</h2><a class="btn ghost back" href="#">← ALL TOOLS</a></div>
+  <div class="notes">
+    <div class="nside"><button class="btn" id="ntNew">+ NEW NOTE</button><input type="search" id="ntQ" placeholder="Search notes…" style="margin:0"><ul id="ntList"></ul></div>
+    <div class="ned" id="ntEd" hidden><input type="text" id="ntTitle" placeholder="Title" maxlength="120">
+      <textarea id="ntBody" placeholder="Write anything…" maxlength="100000"></textarea>
+      <div class="nb"><button class="x" id="ntPin">📌 PIN</button><button class="x" id="ntDel">DELETE</button><span id="ntSave" style="margin-left:auto"></span></div></div>
+    <div class="ned" id="ntNone"><p style="color:var(--grey)">Pick a note, or make a new one. Notes save automatically and sync to every device you log in on.</p></div>
+  </div>
+</section>
+
+<section class="tool" id="t-money">
+  <div class="thead"><h2>EXPENSES</h2><a class="btn ghost back" href="#">← ALL TOOLS</a></div>
+  <form class="frm card2" id="exForm"><label>AMOUNT (RM)<input type="number" name="amount" min="0.01" step="0.01" required inputmode="decimal"></label>
+    <label>CATEGORY<select name="cat"><option>Food</option><option>Transport</option><option>Shopping</option><option>Bills</option><option>Fun</option><option>School</option><option>Gifts</option><option>Other</option></select></label>
+    <label>NOTE<input type="text" name="note" maxlength="120" placeholder="optional"></label>
+    <label>DAY<input type="date" name="day" required style="display:block;width:100%;margin-top:6px;padding:9px 12px;background:#000;color:#fff;border:2px solid #444"></label><button class="btn" type="submit">+ ADD</button></form>
+  <p class="msg" id="exMsg"></p>
+  <div style="display:flex;gap:8px;align-items:center;margin:16px 0"><button class="btn ghost" id="exPrev">←</button><h3 id="exMonth" style="font-size:24px;min-width:170px;text-align:center">—</h3><button class="btn ghost" id="exNext">→</button><button class="btn ghost" id="exCsv" style="margin-left:auto">EXPORT CSV</button></div>
+  <div class="pv-grid"><div class="card2"><div class="kpis" id="exKpi"></div><h3>BY CATEGORY</h3><div class="bars" id="exCats"></div></div>
+    <div class="card2"><h3>THIS MONTH</h3><ul class="lst" id="exList"></ul></div></div>
+</section>
+
+<section class="tool" id="t-stats">
+  <div class="thead"><h2>SITE STATS</h2><a class="btn ghost back" href="#">← ALL TOOLS</a></div>
+  <div class="card2"><div class="kpis" id="ssKpi"></div><h3>VISITORS PER DAY · LAST 30 DAYS</h3><div class="cols" id="ssCols"></div><div class="colx" id="ssColx"></div></div>
+  <div class="pv-grid" style="margin-top:14px"><div class="card2"><h3>FIRST PAGE THEY OPENED</h3><div class="bars" id="ssPages"></div></div><div class="card2"><h3>COUNTRIES · 30 DAYS</h3><div class="bars" id="ssCc"></div></div></div>
+  <div class="card2" style="margin-top:14px"><h3>GUESTBOOK</h3><p class="msg" id="gbMsg"></p><ul class="lst" id="gbList"></ul></div>
+  <p class="note">One visitor = one browser on one day (your own visits aren’t counted). Countries come from each visitor’s time zone, so VPNs can be off. Guestbook messages only appear on the site after you approve them here.</p>
+</section>
+
 </main>
 
 <script src="config.js"></script>
@@ -626,12 +746,12 @@ async function thumbOf(f){try{const bm=await decode(f),c=document.createElement(
   c.width=Math.max(1,Math.round(bm.width*k));c.height=Math.max(1,Math.round(bm.height*k));c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.7)}catch(e){return ''}}
 
 /* ---------- routing + login ---------- */
-const TOOLS=['edit','merge','split','organise','img2pdf','pdf2img','convert','qr','bg','wm','gif','colour','video','bm'];
+const TOOLS=['edit','merge','split','organise','img2pdf','pdf2img','convert','qr','bg','wm','gif','colour','video','bm','study','habits','notes','money','stats'];
 const VMAP={vconvert:'convert',vtrim:'trim',vcompress:'compress',vgif:'vgif',gif2mp4:'gif2mp4',vframe:'frame'};
 let ownerOk=false;
 function route(){let h=location.hash.slice(1);const vm=VMAP[h];if(vm)h='video';
   $('#checking').hidden=checked;$('#gate').hidden=ownerOk||!checked;$('#home').hidden=!ownerOk||TOOLS.includes(h);
-  TOOLS.forEach(t=>$('#t-'+t).classList.toggle('on',ownerOk&&t===h));scrollTo(0,0);if(ownerOk&&h==='qr')setTimeout(()=>qrRefresh(),0);if(ownerOk&&vm)setTimeout(()=>vSetMode(vm),0);if(ownerOk&&h==='bm')setTimeout(()=>bmLoad(),0)}
+  TOOLS.forEach(t=>$('#t-'+t).classList.toggle('on',ownerOk&&t===h));scrollTo(0,0);if(ownerOk&&h==='qr')setTimeout(()=>qrRefresh(),0);if(ownerOk&&vm)setTimeout(()=>vSetMode(vm),0);if(ownerOk&&h==='bm')setTimeout(()=>bmLoad(),0);if(ownerOk&&['study','habits','notes','money','stats'].includes(h))setTimeout(()=>mineOpen(h),0)}
 addEventListener('hashchange',route);
 let sb=null,checked=false;
 const isOwnerEmail=em=>!!em&&!!C.OWNER_EMAIL&&String(em).toLowerCase()===String(C.OWNER_EMAIL).trim().toLowerCase();
@@ -1461,6 +1581,160 @@ $('#bmImport').addEventListener('change',async e=>{const file=e.target.files[0];
   catch(err){say(m,'Import failed ('+(err.message||'error')+').','err')}});
 $('#bmExport').onclick=()=>{const rows=bm.list.map(b=>`    <DT><A HREF="${esc(b.url)}" ADD_DATE="${Math.floor((+b.ts||Date.now())/1000)}" TAGS="${esc((b.tags||[]).join(','))}">${esc(b.title||host(b.url))}</A>`).join('\n');
   download(new Blob([`<!DOCTYPE NETSCAPE-Bookmark-file-1>\n<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">\n<TITLE>Bookmarks</TITLE>\n<H1>Bookmarks</H1>\n<DL><p>\n  <DT><H3>fhirzo vault</H3>\n  <DL><p>\n${rows}\n  </DL><p>\n</DL><p>\n`],{type:'text/html'}),'bookmarks-vault.html')};
+
+/* =====================================================================
+   MINE: study timer, habits, notes, expenses, site stats
+   ===================================================================== */
+const dKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const todayKey=()=>dKey(new Date());
+const dayAdd=(k,n)=>{const [y,m,d]=k.split('-').map(Number);return dKey(new Date(y,m-1,d+n))};
+const dErr=e=>'Couldn’t reach the database ('+((e&&(e.message||e.code))||'error')+'). Did you run the new SQL setup file?';
+const q=async p=>{const r=await p;if(r.error)throw r.error;return r.data};
+const hm=m=>{m=Math.round(m);const h=Math.floor(m/60);return h?h+'h '+(m%60?m%60+'m':''):m+'m'};
+const shortDay=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en',{day:'numeric',month:'short'})};
+function colsChart(el,lab,keys,vals,fmt){const mx=Math.max(1,...vals);
+  el.innerHTML=keys.map((k,i)=>`<i class="${vals[i]?'':'z'}" style="height:${Math.max(2,vals[i]/mx*100)}%" title="${esc(shortDay(k))}: ${esc(fmt(vals[i]))}"></i>`).join('');
+  lab.innerHTML=`<span>${esc(shortDay(keys[0]))}</span><span>${esc(shortDay(keys[keys.length-1]))}</span>`}
+function barsChart(el,pairs,fmt,empty){const mx=Math.max(1,...pairs.map(p=>p[1]));
+  el.innerHTML=pairs.length?pairs.map(([k,v])=>`<div class="row"><span>${esc(k)}</span><i style="width:${v/mx*100}%"></i><span>${esc(fmt(v))}</span></div>`).join(''):`<p class="g" style="color:var(--grey);margin:0">${esc(empty)}</p>`}
+
+/* ---- study timer ---- */
+const st={list:[],loaded:false};let pmT=0;
+const PMK='fz-pomo';
+const pmState=()=>{try{return JSON.parse(localStorage.getItem(PMK))||{}}catch(e){return {}}};
+const pmSet=s=>{try{localStorage.setItem(PMK,JSON.stringify(s))}catch(e){}};
+function pmInit(){let s=pmState();if(!s.len)s={len:25,brk:false,left:1500,end:0,started:0};pmSet(s);
+  $$('[data-pm]').forEach(b=>b.classList.toggle('on',+b.dataset.pm===s.len&&!!b.hasAttribute('data-brk')===!!s.brk));
+  if(s.subj!=null)$('#pmSubj').value=s.subj;pmTick();clearInterval(pmT);pmT=setInterval(pmTick,500)}
+function pmLeft(s){return s.end?Math.max(0,(s.end-Date.now())/1000):s.left}
+function pmTick(){const s=pmState();if(!s.len)return;const left=pmLeft(s),mm=Math.floor(Math.ceil(left)/60),ss=Math.ceil(left)%60;
+  const txt=String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0');$('#pmClock').textContent=txt;$('#pmClock').classList.toggle('run',!!s.end);
+  $('#pmRing').style.width=(100-left/(s.len*60)*100)+'%';$('#pmGo').textContent=s.end?'PAUSE':(left<s.len*60?'RESUME':'START');
+  if(!pmTick.t0)pmTick.t0=document.title;document.title=$('#t-study').classList.contains('on')&&s.end?txt+' · '+pmTick.t0:pmTick.t0;
+  if(s.end&&left<=0)pmDone(s)}
+function pmBeep(){try{const c=new (window.AudioContext||window.webkitAudioContext)();[0,.25,.5,1.1,1.35,1.6].forEach(t=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=t<1?880:1175;o.connect(g);g.connect(c.destination);
+  g.gain.setValueAtTime(.0001,c.currentTime+t);g.gain.exponentialRampToValueAtTime(.3,c.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+t+.2);o.start(c.currentTime+t);o.stop(c.currentTime+t+.25)})}catch(e){}}
+async function pmDone(s){const mins=s.len,brk=s.brk,subj=(s.subj||'').trim()||'Study';pmSet({...s,end:0,left:s.len*60,started:0});pmBeep();
+  try{if(window.Notification&&Notification.permission==='granted')new Notification(brk?'Break over — back to it!':`Focus done: ${mins} min of ${subj} saved`)}catch(e){}
+  if(brk){say($('#pmMsg'),'Break over. Ready for the next focus?','ok');return}
+  await stSave(subj,mins,todayKey(),`Nice — ${mins} min of ${subj} saved. Take a break!`)}
+async function stSave(subject,mins,day,okMsg){const m=$('#pmMsg');
+  try{await q(sb.from('study').insert({subject:subject.slice(0,40),mins:Math.round(mins),day,ts:Date.now()}));say(m,okMsg,'ok');await stLoad()}catch(e){say(m,dErr(e),'err')}}
+$$('[data-pm]').forEach(b=>b.onclick=()=>{const s=pmState();  pmSet({len:+b.dataset.pm,brk:b.hasAttribute('data-brk'),left:+b.dataset.pm*60,end:0,started:0,subj:$('#pmSubj').value});
+  $$('[data-pm]').forEach(o=>o.classList.toggle('on',o===b));say($('#pmMsg'),'');pmTick()});
+$('#pmSubj').oninput=()=>{const s=pmState();s.subj=$('#pmSubj').value;pmSet(s)};
+$('#pmGo').onclick=()=>{const s=pmState();if(s.end){s.left=pmLeft(s);s.end=0}else{s.end=Date.now()+pmLeft(s)*1000;if(!s.started)s.started=Date.now();s.subj=$('#pmSubj').value;
+    try{if(window.Notification&&Notification.permission==='default')Notification.requestPermission()}catch(e){}}pmSet(s);pmTick()};
+$('#pmReset').onclick=()=>{const s=pmState();pmSet({...s,end:0,left:s.len*60,started:0});say($('#pmMsg'),'');pmTick()};
+$('#pmStop').onclick=async()=>{const s=pmState(),done=(s.len*60-pmLeft(s))/60;if(s.brk||done<1){say($('#pmMsg'),s.brk?'Breaks aren’t saved.':'Less than a minute — nothing to save.');return}
+  pmSet({...s,end:0,left:s.len*60,started:0});pmTick();await stSave((s.subj||$('#pmSubj').value||'Study').trim()||'Study',done,todayKey(),`Saved ${Math.round(done)} min.`)};
+$('#stForm').onsubmit=async e=>{e.preventDefault();const f=e.target;await stSave(f.subject.value.trim(),+f.mins.value,f.day.value,'Added.');f.mins.value=''};
+async function stLoad(){if(!sb)return;try{st.list=await q(sb.from('study').select('*').order('day',{ascending:false}).order('ts',{ascending:false}).limit(5000));st.loaded=true;stRender()}
+  catch(e){say($('#pmMsg'),dErr(e),'err')}}
+function stRender(){const L=st.list,t=todayKey(),wk=dayAdd(t,-6),mo=dayAdd(t,-29);
+  const sum=f=>L.filter(f).reduce((a,x)=>a+(+x.mins||0),0);
+  $('#stKpi').innerHTML=[[hm(sum(x=>x.day===t)),'TODAY','r'],[hm(sum(x=>x.day>=wk)),'7 DAYS'],[(sum(()=>1)/60).toFixed(1)+'h','ALL TIME']].map(([v,l,c])=>`<div><b class="${c||''}">${esc(v)}</b><span>${l}</span></div>`).join('');
+  const keys=[...Array(14)].map((_,i)=>dayAdd(t,i-13));colsChart($('#stCols'),$('#stColx'),keys,keys.map(k=>sum(x=>x.day===k)),hm);
+  const by={};L.filter(x=>x.day>=mo).forEach(x=>by[x.subject]=(by[x.subject]||0)+(+x.mins||0));
+  barsChart($('#stSubj'),Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,8),hm,'Nothing in the last 30 days yet.');
+  $('#pmSubjL').innerHTML=[...new Set(L.map(x=>x.subject))].slice(0,30).map(s=>`<option value="${esc(s)}">`).join('');
+  $('#stList').innerHTML=L.slice(0,12).map(x=>`<li><b>${esc(x.subject)}</b><span class="g">${esc(shortDay(x.day))}</span><span class="sp">${esc(hm(x.mins))}</span><button class="x" data-stdel="${esc(x.id)}">DELETE</button></li>`).join('')||'<li class="g">No sessions yet.</li>'}
+$('#stList').onclick=async e=>{const b=e.target.closest('[data-stdel]');if(!b)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='SURE?';return}
+  try{await q(sb.from('study').delete().eq('id',b.dataset.stdel));await stLoad()}catch(err){say($('#pmMsg'),dErr(err),'err')}};
+
+/* ---- habits ---- */
+const hb={list:[],ticks:new Set()};
+async function hbLoad(){if(!sb)return;try{const since=dayAdd(todayKey(),-400);
+    const [h,t]=await Promise.all([q(sb.from('habits').select('*').order('ord').order('ts')),q(sb.from('habit_ticks').select('habit_id,day').gte('day',since))]);
+    hb.list=h||[];hb.ticks=new Set((t||[]).map(x=>x.habit_id+'|'+x.day));hbRender()}catch(e){say($('#hbMsg'),dErr(e),'err')}}
+function streak(id){const has=k=>hb.ticks.has(id+'|'+k);let k=todayKey();if(!has(k))k=dayAdd(k,-1);let n=0;while(has(k)){n++;k=dayAdd(k,-1)}
+  let best=0,run=0,d=dayAdd(todayKey(),-399);for(let i=0;i<400;i++){if(has(d)){run++;best=Math.max(best,run)}else run=0;d=dayAdd(d,1)}return [n,best]}
+function hbRender(){const t=todayKey(),now=new Date(),dow=(now.getDay()+6)%7,start=dayAdd(t,-(7*17+dow));
+  $('#hbList').innerHTML=hb.list.map((h,i)=>{const [n,best]=streak(h.id);let cells='';for(let k=start,j=0;j<18*7;j++,k=dayAdd(k,1)){
+      const fut=k>t;cells+=`<button class="${hb.ticks.has(h.id+'|'+k)?'on':''} ${k===t?'td':''} ${fut?'fut':''}" data-tk="${esc(h.id)}" data-day="${k}" title="${esc(shortDay(k))}" ${fut?'tabindex="-1" disabled':''} aria-label="${esc(h.name)} ${esc(shortDay(k))}"></button>`}
+    return `<div class="hab"><div><h4>${esc(h.name)}</h4><div class="sk">🔥 ${n} DAY${n===1?'':'S'}<small>BEST ${best}</small></div>
+      <div class="hx"><button class="x" data-hmv="${esc(h.id)}" data-dir="-1" ${i?'':'disabled'}>↑</button><button class="x" data-hmv="${esc(h.id)}" data-dir="1" ${i<hb.list.length-1?'':'disabled'}>↓</button><button class="x" data-hdel="${esc(h.id)}">DELETE</button></div></div>
+      <div class="hmap">${cells}</div></div>`}).join('')||'<p class="note">No habits yet — add your first one above.</p>'}
+$('#hbForm').onsubmit=async e=>{e.preventDefault();const f=e.target,n=f.name.value.trim();if(!n)return;
+  try{await q(sb.from('habits').insert({name:n,ord:hb.list.reduce((a,h)=>Math.max(a,+h.ord||0),0)+1,ts:Date.now()}));f.name.value='';say($('#hbMsg'),'');await hbLoad()}catch(err){say($('#hbMsg'),dErr(err),'err')}};
+$('#hbList').onclick=async e=>{const tk=e.target.closest('[data-tk]'),dl=e.target.closest('[data-hdel]'),mv=e.target.closest('[data-hmv]');
+  try{if(tk){const id=tk.dataset.tk,day=tk.dataset.day,key=id+'|'+day,on=hb.ticks.has(key);
+      if(on)hb.ticks.delete(key);else hb.ticks.add(key);hbRender();
+      if(on)await q(sb.from('habit_ticks').delete().eq('habit_id',id).eq('day',day));else await q(sb.from('habit_ticks').upsert({habit_id:id,day}))}
+    else if(dl){if(!dl.dataset.sure){dl.dataset.sure=1;dl.textContent='SURE? ALL TICKS GO';return}await q(sb.from('habits').delete().eq('id',dl.dataset.hdel));await hbLoad()}
+    else if(mv){const i=hb.list.findIndex(h=>String(h.id)===mv.dataset.hmv),j=i+(+mv.dataset.dir);if(j<0||j>=hb.list.length)return;
+      const a=hb.list[i],b=hb.list[j];await q(sb.from('habits').update({ord:j}).eq('id',a.id));await q(sb.from('habits').update({ord:i}).eq('id',b.id));
+      hb.list.forEach((h,k)=>{if(h!==a&&h!==b)sb.from('habits').update({ord:k}).eq('id',h.id).then(()=>{})});await hbLoad()}}
+  catch(err){say($('#hbMsg'),dErr(err),'err');hbLoad()}};
+
+/* ---- notes ---- */
+const nt={list:[],cur:null,t:0,dirty:false};
+async function ntLoad(){if(!sb)return;try{nt.list=await q(sb.from('notes').select('*').order('ts',{ascending:false}));ntRender()}catch(e){$('#ntNone').innerHTML=`<p class="msg err">${esc(dErr(e))}</p>`}}
+function ntRender(){const qq=$('#ntQ').value.trim().toLowerCase();
+  const L=nt.list.filter(n=>!qq||((n.title||'')+' '+(n.body||'')).toLowerCase().includes(qq)).sort((a,b)=>(!!b.pinned-!!a.pinned)||(b.ts-a.ts));
+  $('#ntList').innerHTML=L.map(n=>`<li><button class="${nt.cur&&nt.cur.id===n.id?'on':''}" data-nt="${esc(n.id)}"><b>${n.pinned?'📌 ':''}${esc(n.title||'Untitled')}</b><small>${esc(new Date(+n.ts).toLocaleDateString('en',{day:'numeric',month:'short'}))} · ${esc((n.body||'').slice(0,60))}</small></button></li>`).join('')||'<li style="color:var(--grey);padding:8px">No notes.</li>';
+  $('#ntEd').hidden=!nt.cur;$('#ntNone').hidden=!!nt.cur;if(nt.cur)$('#ntPin').textContent=nt.cur.pinned?'📌 UNPIN':'📌 PIN'}
+async function ntFlush(){if(!nt.cur||!nt.dirty)return;clearTimeout(nt.t);nt.dirty=false;const n=nt.cur;n.title=$('#ntTitle').value;n.body=$('#ntBody').value;n.ts=Date.now();
+  $('#ntSave').textContent='Saving…';try{await q(sb.from('notes').update({title:n.title,body:n.body,pinned:!!n.pinned,ts:n.ts}).eq('id',n.id));$('#ntSave').textContent='Saved ✓'}
+  catch(e){nt.dirty=true;$('#ntSave').textContent='Not saved — '+(e.message||'error')}ntRender()}
+function ntOpen(n){ntFlush();nt.cur=n;$('#ntTitle').value=n.title||'';$('#ntBody').value=n.body||'';$('#ntSave').textContent='';ntRender()}
+['ntTitle','ntBody'].forEach(id=>$('#'+id).addEventListener('input',()=>{nt.dirty=true;$('#ntSave').textContent='…';clearTimeout(nt.t);nt.t=setTimeout(ntFlush,900)}));
+$('#ntList').onclick=e=>{const b=e.target.closest('[data-nt]');if(b)ntOpen(nt.list.find(n=>String(n.id)===b.dataset.nt))};
+$('#ntQ').oninput=ntRender;
+$('#ntNew').onclick=async()=>{await ntFlush();try{const r=await q(sb.from('notes').insert({title:'',body:'',pinned:false,ts:Date.now()}).select().single());nt.list.unshift(r);ntOpen(r);$('#ntTitle').focus()}catch(e){$('#ntSave').textContent=dErr(e)}};
+$('#ntPin').onclick=()=>{if(!nt.cur)return;nt.cur.pinned=!nt.cur.pinned;nt.dirty=true;ntFlush()};
+$('#ntDel').onclick=async()=>{const b=$('#ntDel');if(!nt.cur)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='SURE?';setTimeout(()=>{delete b.dataset.sure;b.textContent='DELETE'},3000);return}
+  try{await q(sb.from('notes').delete().eq('id',nt.cur.id));nt.list=nt.list.filter(n=>n!==nt.cur);nt.cur=null;nt.dirty=false;ntRender()}catch(e){$('#ntSave').textContent=dErr(e)}};
+addEventListener('beforeunload',()=>{if(nt.dirty)ntFlush()});
+
+/* ---- expenses ---- */
+const ex={list:[],month:todayKey().slice(0,7)};
+const rm=v=>'RM '+(+v).toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2});
+const monthAdd=(m,n)=>{const [y,mm]=m.split('-').map(Number),d=new Date(y,mm-1+n,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
+async function exLoad(){if(!sb)return;const s=ex.month+'-01',e=monthAdd(ex.month,1)+'-01';
+  try{ex.list=await q(sb.from('expenses').select('*').gte('day',s).lt('day',e).order('day',{ascending:false}).order('ts',{ascending:false}));
+    const prevS=monthAdd(ex.month,-1)+'-01',prev=await q(sb.from('expenses').select('amount').gte('day',prevS).lt('day',s));ex.prev=(prev||[]).reduce((a,x)=>a+(+x.amount||0),0);exRender()}
+  catch(err){say($('#exMsg'),dErr(err),'err')}}
+function exRender(){const [y,m]=ex.month.split('-').map(Number);$('#exMonth').textContent=new Date(y,m-1,1).toLocaleDateString('en',{month:'long',year:'numeric'}).toUpperCase();
+  const tot=ex.list.reduce((a,x)=>a+(+x.amount||0),0),days=ex.month===todayKey().slice(0,7)?new Date().getDate():new Date(y,m,0).getDate();
+  $('#exKpi').innerHTML=`<div><b class="r">${esc(rm(tot))}</b><span>SPENT</span></div><div><b>${esc(rm(tot/days))}</b><span>PER DAY</span></div><div><b>${esc(rm(ex.prev||0))}</b><span>LAST MONTH</span></div>`;
+  const by={};ex.list.forEach(x=>by[x.cat]=(by[x.cat]||0)+(+x.amount||0));barsChart($('#exCats'),Object.entries(by).sort((a,b)=>b[1]-a[1]),rm,'Nothing spent this month.');
+  $('#exList').innerHTML=ex.list.map(x=>`<li><span class="g">${esc(shortDay(x.day))}</span><b>${esc(x.cat)}</b><span class="g">${esc(x.note||'')}</span><span class="sp">${esc(rm(x.amount))}</span><button class="x" data-exdel="${esc(x.id)}">×</button></li>`).join('')||'<li class="g">No expenses this month.</li>'}
+$('#exForm').onsubmit=async e=>{e.preventDefault();const f=e.target,a=Math.round(+f.amount.value*100)/100;if(!(a>0))return say($('#exMsg'),'Enter an amount.','err');
+  try{await q(sb.from('expenses').insert({amount:a,cat:f.cat.value,note:f.note.value.trim().slice(0,120),day:f.day.value,ts:Date.now()}));f.amount.value='';f.note.value='';
+    say($('#exMsg'),'Added '+rm(a)+'.','ok');ex.month=f.day.value.slice(0,7);await exLoad();f.amount.focus()}catch(err){say($('#exMsg'),dErr(err),'err')}};
+$('#exList').onclick=async e=>{const b=e.target.closest('[data-exdel]');if(!b)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='SURE?';return}
+  try{await q(sb.from('expenses').delete().eq('id',b.dataset.exdel));await exLoad()}catch(err){say($('#exMsg'),dErr(err),'err')}};
+$('#exPrev').onclick=()=>{ex.month=monthAdd(ex.month,-1);exLoad()};$('#exNext').onclick=()=>{ex.month=monthAdd(ex.month,1);exLoad()};
+$('#exCsv').onclick=()=>{const rows=[['Date','Category','Amount (RM)','Note'],...ex.list.map(x=>[x.day,x.cat,(+x.amount).toFixed(2),x.note||''])];
+  const csv=rows.map(r=>r.map(v=>/[",\n]/.test(v)?'"'+String(v).replace(/"/g,'""')+'"':v).join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download='expenses-'+ex.month+'.csv';a.click()};
+
+/* ---- site stats + guestbook moderation ---- */
+const CCN=(()=>{try{const d=new Intl.DisplayNames(['en'],{type:'region'});return c=>{try{return d.of(c)||c}catch(e){return c}}}catch(e){return c=>c}})();
+async function ssLoad(){if(!sb)return;const t=todayKey(),since=dayAdd(t,-29);
+  try{const [all,rows]=await Promise.all([sb.from('visits').select('id',{count:'exact',head:true}),q(sb.from('visits').select('cc,page,ts').gte('ts',since+'T00:00:00').order('ts').limit(20000))]);
+    if(all.error)throw all.error;const byDay={};(rows||[]).forEach(r=>{const k=dKey(new Date(r.ts));byDay[k]=(byDay[k]||0)+1});
+    const keys=[...Array(30)].map((_,i)=>dayAdd(t,i-29)),vals=keys.map(k=>byDay[k]||0),w=vals.slice(-7).reduce((a,b)=>a+b,0),m=vals.reduce((a,b)=>a+b,0);
+    $('#ssKpi').innerHTML=[[byDay[t]||0,'TODAY','r'],[w,'7 DAYS'],[m,'30 DAYS'],[all.count||0,'ALL TIME']].map(([v,l,c])=>`<div><b class="${c||''}">${v}</b><span>${l}</span></div>`).join('');
+    colsChart($('#ssCols'),$('#ssColx'),keys,vals,v=>v+' visitor'+(v===1?'':'s'));
+    const cnt=(f)=>{const o={};(rows||[]).forEach(r=>{const k=f(r);o[k]=(o[k]||0)+1});return Object.entries(o).sort((a,b)=>b[1]-a[1])};
+    barsChart($('#ssPages'),cnt(r=>({'index.html':'Home','anime.html':'Anime','japan.html':'Japan'})[r.page]||r.page).slice(0,8),v=>v,'No visits yet.');
+    barsChart($('#ssCc'),cnt(r=>CCN(r.cc)).slice(0,10),v=>v,'No visits yet.')}
+  catch(e){$('#ssKpi').innerHTML=`<p class="msg err">${esc(dErr(e))}</p>`}
+  gbLoad()}
+async function gbLoad(){try{const L=await q(sb.from('guestbook').select('*').order('ts',{ascending:false}).limit(200));
+    $('#gbList').innerHTML=L.map(g=>`<li style="align-items:flex-start"><div style="flex:1;min-width:0"><b>${esc(g.name)}</b> <span class="g">${esc(new Date(g.ts).toLocaleString('en',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</span>${g.approved?' <span class="st ok">SHOWN</span>':' <span class="st slow">WAITING</span>'}<div style="white-space:pre-wrap;color:#ddd;margin-top:3px">${esc(g.msg)}</div></div>
+      ${g.approved?`<button class="x" data-gb="${esc(g.id)}" data-ap="0">HIDE</button>`:`<button class="btn" style="min-height:34px;padding:6px 10px 4px" data-gb="${esc(g.id)}" data-ap="1">APPROVE</button>`}<button class="x" data-gbdel="${esc(g.id)}">DELETE</button></li>`).join('')||'<li class="g">No messages yet.</li>';
+    const w=L.filter(g=>!g.approved).length;say($('#gbMsg'),w?w+' message'+(w>1?'s':'')+' waiting for approval.':'',w?'ok':'')}
+  catch(e){say($('#gbMsg'),dErr(e),'err')}}
+$('#gbList').onclick=async e=>{const a=e.target.closest('[data-gb]'),d=e.target.closest('[data-gbdel]');
+  try{if(a)await q(sb.from('guestbook').update({approved:a.dataset.ap==='1'}).eq('id',a.dataset.gb));
+    else if(d){if(!d.dataset.sure){d.dataset.sure=1;d.textContent='SURE?';return}await q(sb.from('guestbook').delete().eq('id',d.dataset.gbdel))}else return;await gbLoad()}
+  catch(err){say($('#gbMsg'),dErr(err),'err')}};
+function mineOpen(h){const t=todayKey();
+  if(h==='study'){pmInit();$('#stForm').day.value=t;stLoad()}
+  if(h==='habits')hbLoad();if(h==='notes')ntLoad();if(h==='money'){$('#exForm').day.value=t;exLoad()}if(h==='stats')ssLoad()}
 
 }
 </script>

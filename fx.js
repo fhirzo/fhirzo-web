@@ -76,3 +76,4 @@ function party(){if(busy)return;busy=true;riff();
   requestAnimationFrame(frame)}
 window.FZParty=party;
 })();
+

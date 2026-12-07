@@ -159,6 +159,37 @@ main{border-right:20px solid #000;min-height:100vh}
         <p>I'm currently learning Japanese and hope to continue my studies in Japan in the future.</p>
       </div>
     </section>
+    <section class="nowstrip" aria-label="What I'm up to">
+      <div class="cur rv"><p class="lbl">CURRENTLY</p><ul id="curList"><li class="ld">Loading…</li></ul></div>
+      <div class="np rv" style="--d:.1s" id="np" hidden>
+        <div class="npart" id="npArt"></div>
+        <div class="npt"><p class="lbl"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="npLbl">NOW PLAYING</span></p>
+          <a id="npSong" target="_blank" rel="noopener"></a><span id="npArtist"></span><small id="npWhen"></small></div>
+      </div>
+    </section>
+<style>
+.nowstrip{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,2vw,28px);padding:clamp(24px,3vw,40px) 0;border-bottom:2px solid var(--grey)}
+.nowstrip .lbl{margin:0 0 10px}
+.cur ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.cur li{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:baseline;font:900 clamp(17px,1.4vw,22px)/1.2 Barlow;border-bottom:1px dashed #ccc;padding-bottom:7px}
+.cur li span{font:900 12px Barlow;letter-spacing:.16em;color:var(--red)}
+.cur li.ld{display:block;color:var(--grey);border:0}
+.np{display:grid;grid-template-columns:clamp(84px,9vw,120px) 1fr;gap:16px;align-items:center;background:#0b0b0b;color:#fff;padding:14px;box-shadow:8px 8px 0 var(--red);align-self:start}
+.npart{aspect-ratio:1;background:#1c1c1c center/cover;display:grid;place-items:center;font:900 30px Barlow;color:#444}
+.np.on .npart{animation:spinin .8s cubic-bezier(.3,1.5,.5,1)}
+@keyframes spinin{from{transform:rotate(-12deg) scale(.8);opacity:0}}
+.np .lbl{color:var(--grey)!important;display:flex;align-items:center;gap:8px}
+.np.on .lbl{color:var(--red)!important}
+.npt a{display:block;font:900 clamp(20px,1.8vw,28px)/1.1 Barlow;color:#fff;text-decoration:none;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.npt a:hover{color:var(--red)}
+.npt span{display:block;font:700 15px Barlow;color:#ccc;margin-top:3px}
+.npt small{display:block;font:700 12px Barlow;color:var(--grey);margin-top:5px;letter-spacing:.06em}
+.eq{display:none;gap:2px;align-items:flex-end;height:14px}.np.on .eq{display:inline-flex}
+.eq i{width:3px;background:var(--red);animation:eq .9s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}.eq i:nth-child(4){animation-delay:-.15s}
+@keyframes eq{from{height:3px}to{height:14px}}
+@media(max-width:760px){.nowstrip{grid-template-columns:1fr}.cur li{grid-template-columns:100px 1fr}}
+</style>
   </div>
 
 <style>
@@ -267,6 +298,35 @@ main{border-right:20px solid #000;min-height:100vh}
           <p class="vnote">Counted once a day per visitor, by country only — worked out from your device’s time zone. No IP addresses or personal details are stored.</p></div>
       </div>
     </section>
+    <section class="sec" id="guestbook">
+      <div class="shead rv"><h2>GUESTBOOK</h2><span class="script" aria-hidden="true">Say hi!</span></div>
+      <div class="gbwrap">
+        <form class="gbform rv" id="gbForm" novalidate>
+          <label>YOUR NAME<input name="gname" maxlength="40" required autocomplete="nickname"></label>
+          <label>MESSAGE<textarea name="gmsg" maxlength="500" rows="4" required placeholder="Leave a message for Fhirzo…"></textarea></label>
+          <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+          <div class="gbrow"><button class="btn red" type="submit">SIGN THE GUESTBOOK</button><span id="gbCount">0 / 500</span></div>
+          <p class="msg" id="gbMsg"></p>
+        </form>
+        <ul class="gblist" id="gbList"></ul>
+      </div>
+    </section>
+<style>
+.gbwrap{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.2fr);gap:clamp(16px,2.6vw,40px);margin-top:26px;align-items:start}
+.gbform{border:3px solid #000;padding:18px;box-shadow:8px 8px 0 var(--red);background:#fff}
+.gbform label{display:block;font:900 13px Barlow;letter-spacing:.08em;margin-bottom:12px}
+.gbform input,.gbform textarea{display:block;width:100%;margin-top:5px;font:500 16px Barlow;padding:10px 12px;border:2px solid #000;border-radius:0;background:#fff;color:#000;resize:vertical}
+.gbform input:focus,.gbform textarea:focus{outline:none;border-color:var(--red);box-shadow:3px 3px 0 var(--red)}
+.gbform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.gbrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.gbrow span{font:700 13px Barlow;color:var(--grey);margin-left:auto}
+.gblist{list-style:none;margin:0;padding:0;display:grid;gap:12px;max-height:620px;overflow:auto;padding-right:4px}
+.gblist li{border-left:6px solid #000;padding:10px 14px;background:#f4f4f4;transform:rotate(var(--r,0deg));transition:transform .25s}
+.gblist li:hover{transform:none;border-color:var(--red)}
+.gblist b{font:900 17px Barlow}.gblist time{font:700 12px Barlow;color:var(--grey);margin-left:8px}
+.gblist p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-weight:400}
+.gblist .none{border:0;background:none;color:var(--grey)}
+@media(max-width:860px){.gbwrap{grid-template-columns:1fr}}
+</style>
   </div>
   <div style="height:clamp(60px,8vw,120px)"></div>
 </main>
@@ -413,7 +473,7 @@ body.isowner .fab{display:grid}.fab:hover{background:var(--red);transform:transl
 <div class="ov" id="admin" role="dialog" aria-modal="true" aria-label="Admin">
   <div class="panel">
     <button class="close" data-x aria-label="Close">×</button>
-    <header><h2>ADMIN</h2><div class="ptabs"><button data-p="news" class="on">NEWS</button><button data-p="photos">PHOTOS</button><button data-p="profile">PROFILE</button><button data-p="socials">SOCIALS</button><button data-p="site">SITE</button><button id="logout" type="button" style="margin-left:auto">LOG OUT</button></div></header>
+    <header><h2>ADMIN</h2><div class="ptabs"><button data-p="news" class="on">NEWS</button><button data-p="photos">PHOTOS</button><button data-p="profile">PROFILE</button><button data-p="socials">SOCIALS</button><button data-p="status">STATUS</button><button data-p="site">SITE</button><button id="logout" type="button" style="margin-left:auto">LOG OUT</button></div></header>
     <form class="pane" id="pLogin">
       <p class="hint" style="margin:0 0 16px">Owner login. Only the site owner can post news and photos.</p>
       <label>EMAIL<input name="em" type="email" autocomplete="username" required></label>
@@ -465,6 +525,17 @@ body.isowner .fab{display:grid}.fab:hover{background:var(--red);transform:transl
       </div>
       <p class="msg" id="soMsg"></p>
     </form>
+    <form class="pane" id="pStatus">
+      <p class="hint" style="margin-top:0">The CURRENTLY box under your profile. Leave a line empty to hide it.</p>
+      <div class="row2"><label>STUDYING<input name="c_study" maxlength="60" placeholder="JLPT N4 · SPM"></label><label>WATCHING<input name="c_watch" maxlength="60" placeholder="Empty = your MAL “watching” list"></label></div>
+      <div class="row2"><label>PLAYING<input name="c_play" maxlength="60" placeholder="MSFS 2024"></label><label>READING<input name="c_read" maxlength="60"></label></div>
+      <div class="row2"><label>MOOD<input name="c_mood" maxlength="60" placeholder="studying hard ✏️"></label><label>EXTRA LINE (label | text)<input name="c_extra" maxlength="80" placeholder="FLYING | VATSIM tonight"></label></div>
+      <p class="h" style="font:900 15px Barlow;margin:18px 0 6px">NOW PLAYING (LAST.FM)</p>
+      <p class="hint" style="margin-top:0">Connect Spotify to Last.fm once, then your music shows live on the site. Steps are in the message Claude gave you.</p>
+      <div class="row2"><label>LAST.FM USERNAME<input name="lf_user" maxlength="40" autocomplete="off"></label><label>LAST.FM API KEY<input name="lf_key" maxlength="64" autocomplete="off" spellcheck="false"></label></div>
+      <button class="btn red" type="submit">SAVE</button>
+      <p class="msg" id="stMsg"></p>
+    </form>
     <form class="pane" id="pSite">
       <label>RAIL CHARACTER IMAGE (transparent PNG works best)<input type="file" name="chara" accept="image/png,image/webp,image/*"></label>
       <button class="btn red" type="submit">SAVE</button> <button class="btn ghost" type="button" id="clrChara">REMOVE CHARACTER</button>
@@ -502,6 +573,7 @@ body.isowner .fab{display:grid}.fab:hover{background:var(--red);transform:transl
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="visits.js"></script>
+<script src="search.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -690,7 +762,7 @@ function applyCfg(){
   if(cfg.chara){ch.className='chara';ch.innerHTML=`<img src="${esc(pub(cfg.chara))}" alt="">`}
   else{ch.className='chara none';ch.innerHTML='<div class="stamp"><img src="logo.png" alt=""><p>FHIRZO WEB</p></div>'}
   if(window.FZSoc)FZSoc.render(cfg,pub);
-  applyProfile();
+  applyProfile();renderCurrently();if(!loadNP.started){loadNP.started=1;loadNP()}
 }
 /* profile text: defaults come from the page itself, saved changes override them */
 const PDEF={name:$('.nbox h1').textContent,kana:$('.nbox small').textContent,tags:$$('.profile ul.tags')[0].innerText.split('\n').map(t=>t.trim()).filter(Boolean),
@@ -709,15 +781,58 @@ function applyProfile(){const P=prof(),key=JSON.stringify(P);if(key===profShown)
   String(P.bio||'').split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean).forEach(par=>{const p=document.createElement('p');p.textContent=par;w.append(p)});
   fitWelcome()}
 
+
+/* ---------- currently + now playing ---------- */
+let malWatch=null;
+async function loadMalWatch(){for(const u of ['https://raw.githubusercontent.com/fhirzo/fhirzo-web/main/data/anime.json','data/anime.json']){
+  try{const r=await fetch(u,{cache:'no-store'});if(!r.ok)continue;const d=await r.json();malWatch=(d.watching||[]).sort((a,b)=>(b.updated||0)-(a.updated||0));renderCurrently();return}catch(e){}}}
+function renderCurrently(){const c=cfg.currently||{},rows=[];
+  const w=c.watch||(malWatch&&malWatch.length?malWatch.slice(0,2).map(a=>a.title+(a.total||a.watched?` (ep ${a.watched}${a.total?'/'+a.total:''})`:'')).join(' · '):'');
+  [['STUDYING',c.study],['WATCHING',w],['PLAYING',c.play],['READING',c.read],['MOOD',c.mood]].forEach(r=>r[1]&&rows.push(r));
+  if(c.extra){const [a,b]=String(c.extra).split('|');if(b&&b.trim())rows.push([a.trim().toUpperCase(),b.trim()]);else if(a.trim())rows.push(['ALSO',a.trim()])}
+  $('#curList').innerHTML=rows.map(([k,v])=>`<li><span>${esc(k)}</span>${esc(v)}</li>`).join('')||`<li class="ld">${owner?'Set this up in ADMIN → STATUS.':'Nothing here right now.'}</li>`}
+let npT=0,npKey='';
+async function loadNP(){const lf=cfg.lastfm||{},box=$('#np');clearTimeout(npT);if(!lf.user||!lf.key){box.hidden=true;return}
+  try{const r=await fetch(`https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${encodeURIComponent(lf.user)}&api_key=${encodeURIComponent(lf.key)}&format=json&limit=1`);
+    const j=await r.json(),t=j.recenttracks&&[].concat(j.recenttracks.track||[])[0];if(!t)throw 0;
+    const now=!!(t['@attr']&&t['@attr'].nowplaying==='true'),img=(t.image||[]).map(i=>i['#text']).filter(Boolean).pop()||'';
+    const art=/2a96cbd8b46e442fc41c2b86b821562f/.test(img)?'':img,key=t.name+'|'+(t.artist&&t.artist['#text']);
+    box.hidden=false;box.classList.toggle('on',now);$('#npLbl').textContent=now?'NOW PLAYING':'LAST PLAYED';
+    if(key!==npKey){npKey=key;const a=$('#npArt');a.style.backgroundImage=art?`url("${art.replace(/"/g,'')}")`:'';a.textContent=art?'':'♪';
+      $('#npSong').textContent=t.name||'';$('#npSong').href=t.url||'#';$('#npArtist').textContent=(t.artist&&t.artist['#text'])||'';
+      if(now){box.classList.remove('on');void box.offsetWidth;box.classList.add('on')}}
+    const ts=t.date&&+t.date.uts;$('#npWhen').textContent=now?'LIVE':ts?(s=>s<3600?Math.max(1,Math.round(s/60))+' MIN AGO':s<86400?Math.round(s/3600)+' H AGO':Math.round(s/86400)+' DAYS AGO')(Date.now()/1000-ts):''}
+  catch(e){box.hidden=true}
+  npT=setTimeout(loadNP,document.hidden?120000:30000)}
+function statusFill(){const f=$('#pStatus'),c=cfg.currently||{},lf=cfg.lastfm||{};
+  f.c_study.value=c.study||'';f.c_watch.value=c.watch||'';f.c_play.value=c.play||'';f.c_read.value=c.read||'';f.c_mood.value=c.mood||'';f.c_extra.value=c.extra||'';
+  f.lf_user.value=lf.user||'';f.lf_key.value=lf.key||'';say($('#stMsg'),'')}
+$('#pStatus').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=$('#stMsg');if(!sb)return say(m,'Database not connected.',1);
+  const v=n=>f[n].value.trim();say(m,'Saving…');
+  try{await saveCfg({currently:{study:v('c_study'),watch:v('c_watch'),play:v('c_play'),read:v('c_read'),mood:v('c_mood'),extra:v('c_extra')},lastfm:{user:v('lf_user'),key:v('lf_key')}},m);loadNP()}catch(err){say(m,errTxt(err),1)}});
+
+/* ---------- guestbook ---------- */
+async function loadGB(){if(!sb)return;try{const r=chk(await sb.from('guestbook').select('id,name,msg,ts,approved').eq('approved',true).order('ts',{ascending:false}).limit(40));
+    $('#gbList').innerHTML=(r||[]).map((g,i)=>`<li style="--r:${((i*37)%5-2)*.35}deg"><b>${esc(g.name)}</b><time>${esc(new Date(g.ts).toLocaleDateString('en',{day:'numeric',month:'short',year:'numeric'}))}</time><p>${esc(g.msg)}</p></li>`).join('')||'<li class="none">No messages yet — be the first!</li>'}
+  catch(e){$('#gbList').innerHTML='<li class="none">The guestbook isn’t available right now.</li>'}}
+{const f=$('#gbForm');f.gmsg.addEventListener('input',()=>$('#gbCount').textContent=f.gmsg.value.length+' / 500');
+ f.addEventListener('submit',async e=>{e.preventDefault();const m=$('#gbMsg'),n=f.gname.value.trim(),t=f.gmsg.value.trim();
+  if(f.website.value)return say(m,'Thanks!');if(!n||!t)return say(m,'Please fill in your name and a message.',1);
+  let last=0;try{last=+localStorage.getItem('fz-gb')||0}catch(err){}if(Date.now()-last<60000)return say(m,'You just posted — wait a minute before sending another.',1);
+  if(!sb)return say(m,'The guestbook isn’t connected yet.',1);say(m,'Sending…');
+  try{chk(await sb.from('guestbook').insert({name:n.slice(0,40),msg:t.slice(0,500)}));try{localStorage.setItem('fz-gb',Date.now())}catch(err){}
+    f.gmsg.value='';$('#gbCount').textContent='0 / 500';say(m,'Thanks! Your message will appear once Fhirzo approves it. ✌️')}
+  catch(err){say(m,/Too many/.test(err.message||'')?'Lots of messages right now — try again in a few minutes.':'Couldn’t send that. Try again later.',1)}})}
 /* ---------- admin panel + login ---------- */
 const adm=$('#admin');
 function openAdmin(p){adm.classList.add('open');if(!owner)p='login';
   $('.ptabs').hidden=!owner;$$('.ptabs button[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
-  ['News','Photos','Profile','Socials','Site','Login'].forEach(k=>$('#p'+k).classList.toggle('on',p===k.toLowerCase()));
+  ['News','Photos','Profile','Socials','Status','Site','Login'].forEach(k=>$('#p'+k).classList.toggle('on',p===k.toLowerCase()));
   if(p==='login'){$('#lMsg').textContent=sb?'':'The site’s database isn’t connected yet.';setTimeout(()=>{try{$('#pLogin').em.focus()}catch(e){}},50)}
   if(p==='news'&&!$('#pNews').date.value)$('#pNews').date.value=today();
   if(p==='photos'&&curCat!=='all'&&curCat!=='__other')$('#pPhotos').cat.value=curCat;
   if(p==='profile')profFill();
+  if(p==='status')statusFill();
   if(p==='socials'){socEditing=null;socFormReset();socList()}}
 $$('[data-open]').forEach(b=>b.addEventListener('click',()=>openAdmin(b.dataset.open)));
 $$('.ptabs button[data-p]').forEach(b=>b.addEventListener('click',()=>openAdmin(b.dataset.p)));
@@ -874,14 +989,14 @@ async function upRaw(file,folder){const path=folder+'/'+Date.now()+'-'+Math.rand
 $('#clrChara').onclick=async()=>{const m=$('#sMsg');if(!sb)return;try{await saveCfg({chara:''},m)}catch(err){say(m,errTxt(err),1)}};
 
 /* ---------- start ---------- */
-renderNews();renderCats();renderAlbum();
+renderNews();renderCats();renderAlbum();loadMalWatch();
 (async()=>{
   const fail=t=>{$('#newsEmpty').textContent=t||'No news yet — check back soon.';albumMsg=t?'':'No photos yet.';renderAlbum()};
-  if(!SUPABASE_URL||!SUPABASE_KEY||!window.supabase){fail();return}
+  if(!SUPABASE_URL||!SUPABASE_KEY||!window.supabase){fail();renderCurrently();loadGB();return}
   try{sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY)}catch(e){fail();return}
   sb.auth.onAuthStateChange(()=>{refreshAuth()});
   await refreshAuth();
-  const results=await Promise.allSettled([loadNews(),loadAlbum(),loadCfg()]);
+  const results=await Promise.allSettled([loadNews(),loadAlbum(),loadCfg(),loadGB()]);
   if(results[0].status==='rejected')$('#newsEmpty').textContent='News can’t be reached right now.';
   if(results[1].status==='rejected'){albumMsg='Album can’t be reached right now.';renderAlbum()}
 })().catch(()=>{});

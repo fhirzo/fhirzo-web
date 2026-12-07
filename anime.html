@@ -237,6 +237,27 @@ main{border-right:20px solid #000;min-height:100vh}
       <div class="chars" id="chars"></div>
     </section>
 
+    <section class="sec" id="charts">
+      <div class="shead rv"><h2>BY THE NUMBERS</h2><span class="script" aria-hidden="true">Stats</span></div>
+      <div class="cgrid" id="cgrid"><p class="empty">Charts appear after the next MyAnimeList sync.</p></div>
+    </section>
+<style>
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(14px,2vw,26px);margin-top:26px}
+.cbox{border:3px solid #000;padding:16px 18px 18px;background:#fff}
+.cbox h3{font:900 18px Barlow;letter-spacing:.08em;margin-bottom:4px}
+.cbox .sub{margin:0 0 14px;font:700 13px Barlow;color:var(--grey)}
+.hb{display:grid;grid-template-columns:minmax(80px,120px) 1fr 34px;gap:10px;align-items:center;font:700 14px Barlow;margin-bottom:7px}
+.hb i{display:block;height:14px;background:var(--red);width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.hb:first-of-type i{background:#000}
+.hb span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.vb{display:flex;align-items:flex-end;gap:4px;height:170px;border-bottom:2px solid #000;position:relative}
+.vb div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative}
+.vb i{display:block;width:100%;max-width:46px;background:var(--red);height:0;transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.vb div:hover i{background:#000}
+.vb b{font:900 12px Barlow;margin-bottom:3px}
+.vx{display:flex;gap:4px}.vx span{flex:1;text-align:center;font:900 11px Barlow;color:var(--grey);padding-top:4px}
+.cbox.in .hb i,.cbox.in .vb i{width:var(--w)}.cbox.in .vb i{height:var(--h);width:100%}
+</style>
     <section class="sec" id="toprated">
       <div class="shead rv"><h2>TOP RATED</h2><span class="script" aria-hidden="true">Best of</span></div>
       <div class="fgrid" id="topRated"></div>
@@ -338,6 +359,7 @@ body.isowner .fab{display:grid}.fab:hover{background:var(--red);transform:transl
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="visits.js"></script>
+<script src="search.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -467,6 +489,19 @@ function renderStats(){
   $('#sbar').innerHTML=parts.map((p,i)=>`<i style="width:${num(p[1])/tot*100}%;background:${p[2]};transition-delay:${i*.12}s"></i>`).join('');
   $('#legend').innerHTML=parts.map(p=>`<li style="--c:${p[2]}">${p[0]} <small>${nf.format(num(p[1]))}</small></li>`).join('');
 }
+function renderCharts(){const c=D.charts,g=$('#cgrid');if(!g)return;if(!c){g.innerHTML='<p class="empty">Charts appear after the next MyAnimeList sync.</p>';return}
+  const hbars=(rows)=>{const mx=Math.max(1,...rows.map(r=>r[1]));return rows.map(([k,v])=>`<div class="hb" title="${esc(k)}: ${v}"><span>${esc(k)}</span><i style="--w:${v/mx*100}%"></i><span>${v}</span></div>`).join('')};
+  const vbars=(rows,lab)=>{const mx=Math.max(1,...rows.map(r=>r[1]));return `<div class="vb">${rows.map(([k,v,t])=>`<div title="${esc(t||k+': '+v)}"><b>${v||''}</b><i style="--h:${v/mx*100}%"></i></div>`).join('')}</div><div class="vx">${rows.map(([k])=>`<span>${esc(lab?lab(k):k)}</span>`).join('')}</div>`};
+  const box=(t,sub,body)=>`<div class="cbox rv"><h3>${t}</h3><p class="sub">${sub}</p>${body}</div>`;
+  const out=[];
+  if((c.genres||[]).length)out.push(box('FAVOURITE GENRES','Watching + completed, by genre',hbars(c.genres.slice(0,10))));
+  if((c.scores||[]).some(Boolean)){const sc=c.scores.map((v,i)=>[String(i+1),v,`Scored ${i+1}: ${v} anime`]);out.push(box('HOW I SCORE','Number of anime I gave each score',vbars(sc)))}
+  if((c.finished||[]).length){const f=c.finished.slice(-8).map(r=>[String(r.y),r.n,`${r.y}: ${r.n} finished · ${r.eps} episodes · about ${Math.round(r.eps*24/60)} hours`]);
+    const hrs=c.finished.slice(-8).reduce((a,r)=>a+r.eps,0)*24/60;out.push(box('FINISHED PER YEAR',`Hover a bar for episodes and hours (about ${nf.format(Math.round(hrs))} h in these years, estimated at ~24 min per episode)`,vbars(f,k=>"'"+k.slice(2))))}
+  if((c.types||[]).length)out.push(box('FORMAT','TV series, movies, OVAs and more',hbars(c.types.slice(0,6))));
+  if((c.eras||[]).length)out.push(box('WHICH ERA','When the shows I’ve seen first aired',vbars(c.eras)));
+  g.innerHTML=out.join('')||'<p class="empty">Not enough data for charts yet.</p>';
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});$$('#cgrid .cbox').forEach(b=>io.observe(b))}
 function renderWatch(){
   const w=[...(D.watching||[])];
   if(sortBy==='recent')w.sort((a,b)=>num(b.updated)-num(a.updated));
@@ -504,7 +539,7 @@ async function loadAnime(first){let got=null;
   for(const u of SOURCES){try{const r=await fetch(u+(u.startsWith('http')?'?t='+Date.now():''),{cache:'no-store'});if(r.ok){const t=await r.text();const j=JSON.parse(t);if(j&&typeof j==='object'){got={j,t};break}}}catch(e){}}
   if(got&&got.t===lastJson)return;if(got){lastJson=got.t;D=got.j}
   if(!D){if(!first)return;['#watchEmpty','#favEmpty','#topEmpty'].forEach(s=>$(s).textContent='My anime list hasn’t synced yet — check back soon.');return}
-  renderStats();renderWatch();renderFavs();if(started)watchRv();if(!first){$('#watch').classList.add('in')}
+  renderStats();renderWatch();renderFavs();renderCharts();if(started)watchRv();if(!first){$('#watch').classList.add('in')}
 }
 loadAnime(true);
 setInterval(()=>{if(!document.hidden)loadAnime(false)},5*60*1000);
