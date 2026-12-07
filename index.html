@@ -709,6 +709,7 @@ body.isowner .lbedit{display:flex}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="visits.js"></script>
 <script src="search.js"></script>
+<script src="share.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -941,15 +942,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('.rx [data-
   rxLoad([t])},true);
 
 /* ---------- embed links (share pages built by the GitHub Action) ---------- */
-const sid=id=>String(id).replace(/-/g,'').slice(0,10);
-const siteDir=()=>location.href.split('#')[0].split('?')[0].replace(/[^/]*$/,'');
-async function shareLink(kind,item,title,btn){const embed=siteDir()+(kind==='news'?'n/':'ph/')+sid(item.id)+'.html',
-    direct=location.href.split('#')[0]+(kind==='news'?'#post/':'#photo/')+item.id;let url=embed,ready=true;
-  try{const r=await fetch(embed,{method:'HEAD',cache:'no-store'});ready=r.ok}catch(e){ready=false}
-  if(!ready)url=direct;
-  const say2=t=>{if(!btn)return;const o=btn.dataset.lbl||(btn.dataset.lbl=btn.textContent);btn.textContent=t;setTimeout(()=>btn.textContent=o,2600)};
-  try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({title,url});return}}catch(e){return}
-  try{await navigator.clipboard.writeText(url);say2(ready?'✓ EMBED LINK COPIED':'✓ COPIED (PREVIEW IN ~5 MIN)')}catch(e){prompt('Copy this link:',url)}}
+function shareLink(kind,item,title,btn){if(window.FZShare)FZShare.copy(kind==='news'?'n':'p',item.id,btn,title)}
+const shareRebuild=()=>{try{window.FZShare&&FZShare.build()}catch(e){}};
 
 /* ---------- news: own page for each post ---------- */
 const paras=s=>String(s||'').split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean).map(p=>`<p>${esc(p).replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)\]'"])/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')}</p>`).join('');
@@ -998,7 +992,7 @@ new MutationObserver(()=>{if(!lb.classList.contains('open')){slideshow(false);tr
 addEventListener('keydown',e=>{if(lb.classList.contains('open')&&e.key===' '&&!/INPUT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();slideshow(!lb.classList.contains('show'))}});
 $('#lbShare').onclick=e=>{e.stopPropagation();const p=view()[lbI];if(p)shareLink('photo',p,p.caption||'Photo',$('#lbShare'))};
 $('#lbSave').onclick=async()=>{const p=view()[lbI];if(!p||!sb)return;const d={caption:$('#lbCapIn').value.trim().slice(0,120),taken:$('#lbDate').value||'',place:$('#lbPlace').value.trim().slice(0,60)};
-  $('#lbSave').textContent='SAVING…';try{chk(await sb.from('photos').update(d).eq('id',p.id));Object.assign(p,d);showLb(lbI);renderAlbum();$('#lbSave').textContent='SAVED ✓'}catch(err){$('#lbSave').textContent='FAILED'}
+  $('#lbSave').textContent='SAVING…';try{chk(await sb.from('photos').update(d).eq('id',p.id));Object.assign(p,d);showLb(lbI);renderAlbum();shareRebuild();$('#lbSave').textContent='SAVED ✓'}catch(err){$('#lbSave').textContent='FAILED'}
   setTimeout(()=>$('#lbSave').textContent='SAVE',1500)};
 
 /* ---------- polls ---------- */
@@ -1165,7 +1159,7 @@ $('#pNews').addEventListener('submit',async e=>{e.preventDefault();const f=e.tar
     {const oldG=old.imgs||[],rm=new Set($$('#nImgs [data-nrm]:checked').map(c=>+c.dataset.nrm)),keep=oldG.filter((_,i)=>!rm.has(i)),add=[...(f.imgs.files||[])].slice(0,Math.max(0,10-keep.length));
       for(let i=0;i<add.length;i++){say(m,`Uploading photo ${i+1} of ${add.length}…`);keep.push(await up(add[i],'news'))}d.imgs=keep;const gone=oldG.filter((_,i)=>rm.has(i));if(gone.length)sb.storage.from('media').remove(gone)}
     chk(await (id?sb.from('news').update(d).eq('id',id):sb.from('news').insert(d)));
-    f.reset();say(m,id?'Updated.':'Published! It is live for everyone.');await loadNews()}catch(err){say(m,errTxt(err),1)}});
+    f.reset();say(m,id?'Updated.':'Published! It is live for everyone.');shareRebuild();await loadNews()}catch(err){say(m,errTxt(err),1)}});
 
 async function addCat(){const i=$('#newCat'),m=$('#pMsg'),n=i.value.trim().slice(0,40);if(!n)return i.focus();
   if(cats.some(c=>c.name.toLowerCase()===n.toLowerCase()))return say(m,'That category already exists.',1);
@@ -1238,7 +1232,7 @@ $('#pPhotos').addEventListener('submit',async e=>{e.preventDefault();const f=e.t
     f.files.value='';f.cap.value='';f.taken.value='';f.place.value='';$('#pPrev').innerHTML='';
     const bits=[`Added ${added} HD photo${added===1?'':'s'}${catName(cat)&&added?' to '+catName(cat):''}`];if(skipped)bits.push(`${skipped} skipped`);
     if(tooSmall)bits.push(`${tooSmall} too small for HD (needs at least 1920×1080 — tick “Allow smaller photos” to upload anyway)`);if(failed)bits.push(`${failed} couldn’t be read`);
-    say(m,bits.join(' · ')+'.',tooSmall||failed);await loadAlbum()}
+    say(m,bits.join(' · ')+'.',tooSmall||failed);if(added)shareRebuild();await loadAlbum()}
   catch(err){say(m,errTxt(err),1);loadAlbum()}});
 
 async function saveCfg(patch,m){const next={...cfg,...patch};chk(await sb.from('site').upsert({id:1,data:next}));cfg=next;applyCfg();say(m,'Saved.')}

@@ -687,6 +687,14 @@ input[type=range].rg{width:100%;accent-color:var(--red);margin-top:12px}
   <div class="vl-prog" id="vlProg"><i></i></div>
   <p class="msg" id="vlMsg"></p>
   <div class="vl-out" id="vlOut" hidden><input type="text" id="vlUrl" readonly aria-label="Video link"><button class="btn" id="vlCopy" type="button">COPY LINK</button><a class="btn ghost" id="vlOpen" target="_blank" rel="noopener">OPEN</a></div>
+  <div class="card2" style="margin-top:22px;background:#121212;border:2px solid #222;padding:16px">
+    <h3 style="font-size:18px;letter-spacing:.06em;margin-bottom:6px">LINK PREVIEWS</h3>
+    <p class="msg" id="shStat" style="margin:0 0 10px">Checking…</p>
+    <details><summary style="cursor:pointer;font:900 13px Barlow;letter-spacing:.1em;color:#ccc">INSTANT LINKS (OPTIONAL) — skip the 5-minute wait</summary>
+      <p class="note" style="margin:10px 0">Paste the same kind of GitHub token you made for cron-job.org (fine-grained, only the <b>fhirzo-web</b> repo, <b>Actions: Read and write</b>). It’s saved only in this browser and used to start the link-preview build right after you upload or post.</p>
+      <div class="frm"><label>GITHUB TOKEN<input type="password" id="ghTok" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label><label style="flex:0 1 220px">REPO<input type="text" id="ghRepo" placeholder="fhirzo/fhirzo-web"></label><button class="btn" type="button" id="ghSave">SAVE</button><button class="btn ghost" type="button" id="ghBuild">BUILD NOW</button></div>
+      <p class="msg" id="ghMsg"></p></details>
+  </div>
   <h3 style="margin-top:28px;font-size:20px">MY VIDEO LINKS</h3>
   <ul class="vlist" id="vlList"></ul>
   <p class="note">Paste the link into Discord and it shows as a video that plays right in the chat — it doesn’t count against Discord’s upload limit, because Discord plays it straight from your storage. MP4 (H.264) plays everywhere; convert .MOV or .MKV first with <a href="#vconvert" style="color:var(--red)">CONVERT VIDEO</a>. Over 50 MB? Shrink it with <a href="#vcompress" style="color:var(--red)">COMPRESS VIDEO</a> (set the size to 49 MB). Anyone with the link can watch it, so don’t upload anything private. Deleting a video here breaks its link.</p>
@@ -696,6 +704,7 @@ input[type=range].rg{width:100%;accent-color:var(--red);margin-top:12px}
 
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="share.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1768,17 +1777,17 @@ const vlSize=b=>b>=1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/
 const vlPub=p=>sb.storage.from('media').getPublicUrl(p).data.publicUrl;
 const vlCode=()=>{const a='abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';return [...crypto.getRandomValues(new Uint8Array(8))].map(b=>a[b%a.length]).join('')};
 let vlRows=[];
-async function vlLoad(){if(!sb)return;try{const r=await sb.from('videos').select('*').order('ts',{ascending:false});if(r.error)throw r.error;vlRows=r.data||[];vlRender()}
+async function vlLoad(){shStatus();$('#ghTok').value=FZShare.token();$('#ghRepo').value=FZShare.repo();if(!sb)return;try{const r=await sb.from('videos').select('*').order('ts',{ascending:false});if(r.error)throw r.error;vlRows=r.data||[];vlRender()}
   catch(e){say($('#vlMsg'),'Couldn’t load your videos ('+(e.message||e.code||'error')+'). Did you run share-setup.sql?','err')}}
-function vlRender(){$('#vlList').innerHTML=vlRows.map(v=>{const u=vlPub(v.path);return `<li><video src="${esc(u)}#t=0.5" preload="metadata" muted playsinline></video>
+function vlRender(){$('#vlList').innerHTML=vlRows.map(v=>{const raw=vlPub(v.path),u=v.code?FZShare.url('v',v.code):raw;return `<li><video src="${esc(raw)}#t=0.5" preload="metadata" muted playsinline${v.thumb?` poster="${esc(vlPub(v.thumb))}"`:''}></video>
   <div><b>${esc(v.name||v.path)}</b><small>${esc(vlSize(+v.size||0))} · ${esc(new Date(+v.ts).toLocaleDateString('en',{day:'numeric',month:'short',year:'numeric'}))}</small><div class="u">${esc(u)}</div></div>
-  <div class="a"><button class="btn" data-vc="${esc(u)}" type="button">COPY</button><a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener">OPEN</a><button class="x" data-vd="${esc(v.id)}" type="button">DELETE</button></div></li>`}).join('')||'<li style="display:block;color:var(--grey)">No videos yet.</li>'}
+  <div class="a"><button class="btn" data-vc="${esc(u)}" ${v.code?`data-vcode="${esc(v.code)}"`:''} type="button">COPY LINK</button><a class="btn ghost" href="${esc(raw)}" target="_blank" rel="noopener">FILE</a><button class="x" data-vd="${esc(v.id)}" type="button">DELETE</button></div></li>`}).join('')||'<li style="display:block;color:var(--grey)">No videos yet.</li>'}
 async function vlCopyTo(u,btn){try{await navigator.clipboard.writeText(u);const o=btn.textContent;btn.textContent='COPIED ✓';setTimeout(()=>btn.textContent=o,1800)}catch(e){prompt('Copy this link:',u)}}
 dropzone($('#vlDrop'),async files=>{const f=files[0],m=$('#vlMsg'),pr=$('#vlProg');if(!f||!sb)return;$('#vlOut').hidden=true;
   const ext=(/\.(mp4|webm|mov|m4v)$/i.exec(f.name)||[])[1];if(!ext&&!/^video\//.test(f.type))return say(m,'That isn’t a video file.','err');
   if(f.size>VL_MAX)return say(m,`That video is ${vlSize(f.size)}. The free storage plan allows up to 50 MB per file — shrink it with COMPRESS VIDEO (49 MB) first.`,'err');
   const e2=(ext||(f.type.split('/')[1]||'mp4')).toLowerCase().replace('quicktime','mov'),type=e2==='webm'?'video/webm':e2==='mov'?'video/quicktime':'video/mp4';
-  const path='v/'+vlCode()+'.'+(e2==='m4v'?'mp4':e2);
+  const vcode=vlCode(),path='v/'+vcode+'.'+(e2==='m4v'?'mp4':e2);
   let token='';try{const r=await sb.auth.getSession();token=r.data.session&&r.data.session.access_token}catch(e){}
   if(!token)return say(m,'You’re logged out — refresh and log in again.','err');
   say(m,'Uploading… 0%');pr.classList.add('on');pr.firstElementChild.style.width='0';
@@ -1788,13 +1797,32 @@ dropzone($('#vlDrop'),async files=>{const f=files[0],m=$('#vlMsg'),pr=$('#vlProg
     x.onload=()=>res(x.status>=200&&x.status<300?true:(x.responseText||('HTTP '+x.status)));x.onerror=()=>res('network error');x.send(f)});
   pr.classList.remove('on');
   if(ok!==true){let why=String(ok);try{why=JSON.parse(ok).message||why}catch(e){}return say(m,'Upload failed: '+why+(/size|large|413/i.test(why)?' — the file is too big for your storage plan.':''),'err')}
-  try{const r=await sb.from('videos').insert({path,name:f.name.slice(0,120),size:f.size,ts:Date.now()});if(r.error)throw r.error}catch(e){say(m,'Uploaded, but couldn’t save it to your list ('+(e.message||'error')+').','err')}
-  const u=vlPub(path);$('#vlUrl').value=u;$('#vlOpen').href=u;$('#vlOut').hidden=false;
-  say(m,e2==='mov'?'Done! Note: .MOV may not play inside Discord — convert to MP4 if it doesn’t.':'Done! Copy the link and paste it into Discord.','ok');vlCopyTo(u,$('#vlCopy'));vlLoad()});
-$('#vlCopy').onclick=()=>vlCopyTo($('#vlUrl').value,$('#vlCopy'));
-$('#vlList').onclick=async e=>{const c=e.target.closest('[data-vc]'),d=e.target.closest('[data-vd]');if(c)return vlCopyTo(c.dataset.vc,c);
+  say(m,'Making the preview picture…');const th=await vlThumb(f);let thumb='';
+  if(th&&th.blob){try{const tp='v/'+vcode+'.jpg',r=await sb.storage.from('media').upload(tp,th.blob,{contentType:'image/jpeg',upsert:false});if(!r.error)thumb=tp}catch(e){}}
+  try{const r=await sb.from('videos').insert({path,code:vcode,title:f.name.replace(/\.[^.]+$/,'').slice(0,90),thumb,w:th?th.w:0,h:th?th.h:0,name:f.name.slice(0,120),size:f.size,ts:Date.now()});if(r.error)throw r.error}
+  catch(e){say(m,'Uploaded, but couldn’t save it to your list ('+(e.message||'error')+'). Did you run the new share-setup.sql?','err')}
+  const u=FZShare.url('v',vcode);$('#vlUrl').value=u;$('#vlOpen').href=u;$('#vlOut').hidden=false;
+  say(m,(e2==='mov'?'Done! Note: .MOV may not play inside Discord — convert to MP4 if it doesn’t. ':'Done! ')+'Wait until the button says READY, then paste the link into Discord.','ok');
+  $('#vlCopy').dataset.code=vcode;FZShare.copy('v',vcode,$('#vlCopy'));vlLoad();shStatus()});
+$('#vlCopy').onclick=()=>{const c=$('#vlCopy').dataset.code;c?FZShare.copy('v',c,$('#vlCopy')):vlCopyTo($('#vlUrl').value,$('#vlCopy'))};
+$('#vlList').onclick=async e=>{const c=e.target.closest('[data-vc]'),d=e.target.closest('[data-vd]');if(c)return c.dataset.vcode?FZShare.copy('v',c.dataset.vcode,c):vlCopyTo(c.dataset.vc,c);
   if(d){if(!d.dataset.sure){d.dataset.sure=1;d.textContent='SURE? LINK BREAKS';return}const v=vlRows.find(x=>String(x.id)===d.dataset.vd);if(!v)return;
-    try{await sb.storage.from('media').remove([v.path]);const r=await sb.from('videos').delete().eq('id',v.id);if(r.error)throw r.error;vlLoad()}catch(err){say($('#vlMsg'),'Couldn’t delete: '+(err.message||'error'),'err')}}};
+    try{await sb.storage.from('media').remove([v.path,v.thumb].filter(Boolean));const r=await sb.from('videos').delete().eq('id',v.id);if(r.error)throw r.error;vlLoad();FZShare.build()}catch(err){say($('#vlMsg'),'Couldn’t delete: '+(err.message||'error'),'err')}}};
+
+
+async function vlThumb(file){return await new Promise(res=>{const v=document.createElement('video'),u=URL.createObjectURL(file);let done=false;
+  const fin=x=>{if(done)return;done=true;URL.revokeObjectURL(u);res(x)};v.muted=true;v.playsInline=true;v.preload='auto';v.src=u;
+  v.onloadedmetadata=()=>{try{v.currentTime=Math.min(1,(v.duration||2)/3)}catch(e){fin(null)}};
+  v.onseeked=()=>{try{const W=v.videoWidth,H=v.videoHeight;if(!W||!H)return fin(null);const k=Math.min(1,1280/W),c=document.createElement('canvas');c.width=Math.round(W*k);c.height=Math.round(H*k);
+    c.getContext('2d').drawImage(v,0,0,c.width,c.height);c.toBlob(b=>fin({blob:b,w:W,h:H}),'image/jpeg',.85)}catch(e){fin(null)}};
+  v.onerror=()=>fin(null);setTimeout(()=>fin(null),15000)})}
+async function shStatus(){const el=$('#shStat');if(!el)return;const s=await FZShare.status(true);
+  if(!s||!s.built){el.className='msg err';el.textContent='No preview pages built yet. They appear after the next GitHub run (every ~5 min). If this never changes, check GitHub → Actions → “Sync MyAnimeList + share pages” for a red ❌.';return}
+  const mins=Math.round((Date.now()-Date.parse(s.built))/60000),n=k=>Array.isArray(s[k])?s[k].length:'–';
+  el.className='msg'+(s.errors&&s.errors.length?' err':' ok');
+  el.textContent=`Preview pages live: ${n('news')} news · ${n('photos')} photos · ${n('videos')} videos · last change ${mins<1?'just now':mins<120?mins+' min ago':Math.round(mins/60)+' h ago'} · ${s.base||''}`+(s.errors&&s.errors.length?' · PROBLEM: '+s.errors.join(' | '):'')}
+$('#ghSave').onclick=()=>{FZShare.setToken($('#ghTok').value.trim(),$('#ghRepo').value.trim()||'fhirzo/fhirzo-web');say($('#ghMsg'),$('#ghTok').value.trim()?'Saved in this browser.':'Token removed.','ok')};
+$('#ghBuild').onclick=async()=>{const r=await FZShare.build();say($('#ghMsg'),r==='ok'?'Build started — links refresh in about 1–2 minutes.':r==='no-token'?'Save a token first.':'Couldn’t start it ('+r+'). Check the token has Actions: Read and write on this repo.',r==='ok'?'ok':'err');setTimeout(shStatus,90000)};
 
 }
 </script>
