@@ -167,8 +167,13 @@ async function main() {
     eras: tally(seen.map(e => { const y = e.anime_season?.year || yearOf(e.anime_start_date_string); return y ? Math.floor(y / 10) * 10 + 's' : ''; })).sort((x, y) => parseInt(x[0]) - parseInt(y[0])),
   };
 
+  // compact list of everything watched (for the tier-list editor)
+  const library = seen.slice().sort((x, y) => (y.score || 0) - (x.score || 0))
+    .map(e => { const v = entry(e); return { id: v.id, title: v.title, img: v.img, url: v.url, score: v.score }; });
+
   const data = {
     charts,
+    library,
     user: USER,
     profile: `https://myanimelist.net/profile/${USER}`,
     stats,
