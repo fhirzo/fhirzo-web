@@ -1,4 +1,143 @@
 {
+ "charts": {
+  "genres": [
+   [
+    "Romance",
+    75
+   ],
+   [
+    "Drama",
+    75
+   ],
+   [
+    "Comedy",
+    46
+   ],
+   [
+    "Suspense",
+    30
+   ],
+   [
+    "Action",
+    24
+   ],
+   [
+    "Award Winning",
+    20
+   ],
+   [
+    "Sci-Fi",
+    20
+   ],
+   [
+    "Supernatural",
+    17
+   ],
+   [
+    "Fantasy",
+    13
+   ],
+   [
+    "Slice of Life",
+    11
+   ],
+   [
+    "Mystery",
+    10
+   ],
+   [
+    "Adventure",
+    8
+   ]
+  ],
+  "types": [
+   [
+    "TV",
+    117
+   ],
+   [
+    "Movie",
+    33
+   ],
+   [
+    "Special",
+    9
+   ],
+   [
+    "TV Special",
+    4
+   ],
+   [
+    "ONA",
+    4
+   ],
+   [
+    "OVA",
+    4
+   ],
+   [
+    "Music",
+    2
+   ]
+  ],
+  "scores": [
+   0,
+   0,
+   0,
+   2,
+   9,
+   11,
+   54,
+   84,
+   17,
+   2
+  ],
+  "finished": [
+   {
+    "y": 2022,
+    "n": 47,
+    "eps": 463
+   },
+   {
+    "y": 2023,
+    "n": 52,
+    "eps": 435
+   },
+   {
+    "y": 2024,
+    "n": 25,
+    "eps": 282
+   },
+   {
+    "y": 2025,
+    "n": 27,
+    "eps": 290
+   },
+   {
+    "y": 2026,
+    "n": 15,
+    "eps": 179
+   }
+  ],
+  "eras": [
+   [
+    "1990s",
+    6
+   ],
+   [
+    "2000s",
+    10
+   ],
+   [
+    "2010s",
+    72
+   ],
+   [
+    "2020s",
+    85
+   ]
+  ]
+ },
  "user": "fhirzo",
  "profile": "https://myanimelist.net/profile/fhirzo",
  "stats": {
@@ -371,6 +510,6 @@
    "updated": 1704398014
   }
  ],
- "updated_at": "2026-12-06T03:15:28.299Z",
- "checked_at": "2026-12-06T03:15:28.299Z"
+ "updated_at": "2026-12-07T10:50:30.225Z",
+ "checked_at": "2026-12-07T10:50:30.225Z"
 }
