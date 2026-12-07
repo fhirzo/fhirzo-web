@@ -84,12 +84,13 @@ input:focus,select:focus{outline:none;border-color:var(--red)}
   <p class="sub">Everything runs inside your browser — your files never leave this device and nothing is uploaded.</p>
   <p class="grp">MINE</p>
   <div class="tiles">
-    <a class="tile" href="#bm"><span class="k">M1</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg><h3>BOOKMARK VAULT</h3><p>Your links saved privately, with tags, search, import from your browser and a dead-link check.</p></a>
-    <a class="tile" href="#study"><span class="k">M2</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><h3>STUDY TIMER</h3><p>Focus sessions that log your study hours by subject.</p></a>
-    <a class="tile" href="#habits"><span class="k">M3</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="5" height="5"/><rect x="10" y="3" width="5" height="5" fill="currentColor"/><rect x="17" y="3" width="4" height="5"/><rect x="3" y="10" width="5" height="5" fill="currentColor"/><rect x="10" y="10" width="5" height="5" fill="currentColor"/><path d="M4 20l3 2 6-6"/></svg><h3>HABITS</h3><p>Daily ticks, streaks and a grid of the last 4 months.</p></a>
-    <a class="tile" href="#notes"><span class="k">M4</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h10l4 4v14H5z"/><path d="M9 11h6M9 15h6M9 7h3"/></svg><h3>NOTES</h3><p>A quick scratchpad that saves itself and syncs to every device.</p></a>
-    <a class="tile" href="#money"><span class="k">M5</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="13"/><circle cx="12" cy="12.5" r="3"/><path d="M6 10v.01M18 15v.01"/></svg><h3>EXPENSES</h3><p>Log what you spend in RM. Monthly totals by category.</p></a>
-    <a class="tile" href="#stats"><span class="k">M6</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M6 17v-5M11 17V7M16 17v-8M21 17V4"/></svg><h3>SITE STATS</h3><p>Visitors per day, countries, pages — and approve guestbook messages.</p></a>
+    <a class="tile" href="#vlink"><span class="k">M1</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="14" height="14"/><path d="M16 10l6-3v10l-6-3"/><path d="M6 12.5l2 2 4-4"/></svg><h3>VIDEO LINKS</h3><p>Upload a video, get a link that plays right inside Discord.</p></a>
+    <a class="tile" href="#bm"><span class="k">M2</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg><h3>BOOKMARK VAULT</h3><p>Your links saved privately, with tags, search, import from your browser and a dead-link check.</p></a>
+    <a class="tile" href="#study"><span class="k">M3</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><h3>STUDY TIMER</h3><p>Focus sessions that log your study hours by subject.</p></a>
+    <a class="tile" href="#habits"><span class="k">M4</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="5" height="5"/><rect x="10" y="3" width="5" height="5" fill="currentColor"/><rect x="17" y="3" width="4" height="5"/><rect x="3" y="10" width="5" height="5" fill="currentColor"/><rect x="10" y="10" width="5" height="5" fill="currentColor"/><path d="M4 20l3 2 6-6"/></svg><h3>HABITS</h3><p>Daily ticks, streaks and a grid of the last 4 months.</p></a>
+    <a class="tile" href="#notes"><span class="k">M5</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h10l4 4v14H5z"/><path d="M9 11h6M9 15h6M9 7h3"/></svg><h3>NOTES</h3><p>A quick scratchpad that saves itself and syncs to every device.</p></a>
+    <a class="tile" href="#money"><span class="k">M6</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="13"/><circle cx="12" cy="12.5" r="3"/><path d="M6 10v.01M18 15v.01"/></svg><h3>EXPENSES</h3><p>Log what you spend in RM. Monthly totals by category.</p></a>
+    <a class="tile" href="#stats"><span class="k">M7</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M6 17v-5M11 17V7M16 17v-8M21 17V4"/></svg><h3>SITE STATS</h3><p>Visitors per day, countries, pages — and approve guestbook messages.</p></a>
   </div>
   <p class="grp">PDF</p>
   <div class="tiles">
@@ -669,6 +670,28 @@ input[type=range].rg{width:100%;accent-color:var(--red);margin-top:12px}
   <p class="note">One visitor = one browser on one day (your own visits aren’t counted). Countries come from each visitor’s time zone, so VPNs can be off. Guestbook messages only appear on the site after you approve them here.</p>
 </section>
 
+<style>
+.vl-prog{height:10px;background:#222;margin-top:12px;display:none}.vl-prog.on{display:block}.vl-prog i{display:block;height:100%;width:0;background:var(--red);transition:width .2s}
+.vl-out{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.vl-out input{flex:1 1 320px;margin:0!important;font:600 15px ui-monospace,monospace!important}
+.vlist{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.vlist li{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:14px;align-items:center;background:#121212;border:2px solid #222;padding:10px}
+.vlist video{width:150px;aspect-ratio:16/9;background:#000;object-fit:cover;display:block}
+.vlist b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vlist small{color:var(--grey)}
+.vlist .u{font:500 12px ui-monospace,monospace;color:#999;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vlist .a{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:640px){.vlist li{grid-template-columns:1fr}.vlist video{width:100%}.vlist .a{justify-content:flex-start}}
+</style>
+<section class="tool" id="t-vlink">
+  <div class="thead"><h2>VIDEO LINKS</h2><a class="btn ghost back" href="#">← ALL TOOLS</a></div>
+  <label class="drop" id="vlDrop"><input type="file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov,.m4v" aria-label="Choose a video"><div><b>DROP A VIDEO</b><small>MP4 works best · up to 50 MB · or click to choose</small></div></label>
+  <div class="vl-prog" id="vlProg"><i></i></div>
+  <p class="msg" id="vlMsg"></p>
+  <div class="vl-out" id="vlOut" hidden><input type="text" id="vlUrl" readonly aria-label="Video link"><button class="btn" id="vlCopy" type="button">COPY LINK</button><a class="btn ghost" id="vlOpen" target="_blank" rel="noopener">OPEN</a></div>
+  <h3 style="margin-top:28px;font-size:20px">MY VIDEO LINKS</h3>
+  <ul class="vlist" id="vlList"></ul>
+  <p class="note">Paste the link into Discord and it shows as a video that plays right in the chat — it doesn’t count against Discord’s upload limit, because Discord plays it straight from your storage. MP4 (H.264) plays everywhere; convert .MOV or .MKV first with <a href="#vconvert" style="color:var(--red)">CONVERT VIDEO</a>. Over 50 MB? Shrink it with <a href="#vcompress" style="color:var(--red)">COMPRESS VIDEO</a> (set the size to 49 MB). Anyone with the link can watch it, so don’t upload anything private. Deleting a video here breaks its link.</p>
+</section>
+
 </main>
 
 <script src="config.js"></script>
@@ -746,12 +769,12 @@ async function thumbOf(f){try{const bm=await decode(f),c=document.createElement(
   c.width=Math.max(1,Math.round(bm.width*k));c.height=Math.max(1,Math.round(bm.height*k));c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.7)}catch(e){return ''}}
 
 /* ---------- routing + login ---------- */
-const TOOLS=['edit','merge','split','organise','img2pdf','pdf2img','convert','qr','bg','wm','gif','colour','video','bm','study','habits','notes','money','stats'];
+const TOOLS=['edit','merge','split','organise','img2pdf','pdf2img','convert','qr','bg','wm','gif','colour','video','bm','study','habits','notes','money','stats','vlink'];
 const VMAP={vconvert:'convert',vtrim:'trim',vcompress:'compress',vgif:'vgif',gif2mp4:'gif2mp4',vframe:'frame'};
 let ownerOk=false;
 function route(){let h=location.hash.slice(1);const vm=VMAP[h];if(vm)h='video';
   $('#checking').hidden=checked;$('#gate').hidden=ownerOk||!checked;$('#home').hidden=!ownerOk||TOOLS.includes(h);
-  TOOLS.forEach(t=>$('#t-'+t).classList.toggle('on',ownerOk&&t===h));scrollTo(0,0);if(ownerOk&&h==='qr')setTimeout(()=>qrRefresh(),0);if(ownerOk&&vm)setTimeout(()=>vSetMode(vm),0);if(ownerOk&&h==='bm')setTimeout(()=>bmLoad(),0);if(ownerOk&&['study','habits','notes','money','stats'].includes(h))setTimeout(()=>mineOpen(h),0)}
+  TOOLS.forEach(t=>$('#t-'+t).classList.toggle('on',ownerOk&&t===h));scrollTo(0,0);if(ownerOk&&h==='qr')setTimeout(()=>qrRefresh(),0);if(ownerOk&&vm)setTimeout(()=>vSetMode(vm),0);if(ownerOk&&h==='bm')setTimeout(()=>bmLoad(),0);if(ownerOk&&h==='vlink')setTimeout(()=>vlLoad(),0);if(ownerOk&&['study','habits','notes','money','stats'].includes(h))setTimeout(()=>mineOpen(h),0)}
 addEventListener('hashchange',route);
 let sb=null,checked=false;
 const isOwnerEmail=em=>!!em&&!!C.OWNER_EMAIL&&String(em).toLowerCase()===String(C.OWNER_EMAIL).trim().toLowerCase();
@@ -1735,6 +1758,43 @@ $('#gbList').onclick=async e=>{const a=e.target.closest('[data-gb]'),d=e.target.
 function mineOpen(h){const t=todayKey();
   if(h==='study'){pmInit();$('#stForm').day.value=t;stLoad()}
   if(h==='habits')hbLoad();if(h==='notes')ntLoad();if(h==='money'){$('#exForm').day.value=t;exLoad()}if(h==='stats')ssLoad()}
+
+
+/* =====================================================================
+   VIDEO LINKS — upload to your storage, get a direct link Discord plays inline
+   ===================================================================== */
+const VL_MAX=50*1024*1024;
+const vlSize=b=>b>=1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
+const vlPub=p=>sb.storage.from('media').getPublicUrl(p).data.publicUrl;
+const vlCode=()=>{const a='abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';return [...crypto.getRandomValues(new Uint8Array(8))].map(b=>a[b%a.length]).join('')};
+let vlRows=[];
+async function vlLoad(){if(!sb)return;try{const r=await sb.from('videos').select('*').order('ts',{ascending:false});if(r.error)throw r.error;vlRows=r.data||[];vlRender()}
+  catch(e){say($('#vlMsg'),'Couldn’t load your videos ('+(e.message||e.code||'error')+'). Did you run share-setup.sql?','err')}}
+function vlRender(){$('#vlList').innerHTML=vlRows.map(v=>{const u=vlPub(v.path);return `<li><video src="${esc(u)}#t=0.5" preload="metadata" muted playsinline></video>
+  <div><b>${esc(v.name||v.path)}</b><small>${esc(vlSize(+v.size||0))} · ${esc(new Date(+v.ts).toLocaleDateString('en',{day:'numeric',month:'short',year:'numeric'}))}</small><div class="u">${esc(u)}</div></div>
+  <div class="a"><button class="btn" data-vc="${esc(u)}" type="button">COPY</button><a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener">OPEN</a><button class="x" data-vd="${esc(v.id)}" type="button">DELETE</button></div></li>`}).join('')||'<li style="display:block;color:var(--grey)">No videos yet.</li>'}
+async function vlCopyTo(u,btn){try{await navigator.clipboard.writeText(u);const o=btn.textContent;btn.textContent='COPIED ✓';setTimeout(()=>btn.textContent=o,1800)}catch(e){prompt('Copy this link:',u)}}
+dropzone($('#vlDrop'),async files=>{const f=files[0],m=$('#vlMsg'),pr=$('#vlProg');if(!f||!sb)return;$('#vlOut').hidden=true;
+  const ext=(/\.(mp4|webm|mov|m4v)$/i.exec(f.name)||[])[1];if(!ext&&!/^video\//.test(f.type))return say(m,'That isn’t a video file.','err');
+  if(f.size>VL_MAX)return say(m,`That video is ${vlSize(f.size)}. The free storage plan allows up to 50 MB per file — shrink it with COMPRESS VIDEO (49 MB) first.`,'err');
+  const e2=(ext||(f.type.split('/')[1]||'mp4')).toLowerCase().replace('quicktime','mov'),type=e2==='webm'?'video/webm':e2==='mov'?'video/quicktime':'video/mp4';
+  const path='v/'+vlCode()+'.'+(e2==='m4v'?'mp4':e2);
+  let token='';try{const r=await sb.auth.getSession();token=r.data.session&&r.data.session.access_token}catch(e){}
+  if(!token)return say(m,'You’re logged out — refresh and log in again.','err');
+  say(m,'Uploading… 0%');pr.classList.add('on');pr.firstElementChild.style.width='0';
+  const ok=await new Promise(res=>{const x=new XMLHttpRequest();x.open('POST',`${C.SUPABASE_URL.replace(/\/+$/,'')}/storage/v1/object/media/${path}`);
+    x.setRequestHeader('Authorization','Bearer '+token);x.setRequestHeader('apikey',C.SUPABASE_KEY);x.setRequestHeader('x-upsert','false');x.setRequestHeader('Content-Type',type);x.setRequestHeader('cache-control','max-age=31536000');
+    x.upload.onprogress=e=>{if(e.lengthComputable){const p=Math.round(e.loaded/e.total*100);pr.firstElementChild.style.width=p+'%';say(m,'Uploading… '+p+'%')}};
+    x.onload=()=>res(x.status>=200&&x.status<300?true:(x.responseText||('HTTP '+x.status)));x.onerror=()=>res('network error');x.send(f)});
+  pr.classList.remove('on');
+  if(ok!==true){let why=String(ok);try{why=JSON.parse(ok).message||why}catch(e){}return say(m,'Upload failed: '+why+(/size|large|413/i.test(why)?' — the file is too big for your storage plan.':''),'err')}
+  try{const r=await sb.from('videos').insert({path,name:f.name.slice(0,120),size:f.size,ts:Date.now()});if(r.error)throw r.error}catch(e){say(m,'Uploaded, but couldn’t save it to your list ('+(e.message||'error')+').','err')}
+  const u=vlPub(path);$('#vlUrl').value=u;$('#vlOpen').href=u;$('#vlOut').hidden=false;
+  say(m,e2==='mov'?'Done! Note: .MOV may not play inside Discord — convert to MP4 if it doesn’t.':'Done! Copy the link and paste it into Discord.','ok');vlCopyTo(u,$('#vlCopy'));vlLoad()});
+$('#vlCopy').onclick=()=>vlCopyTo($('#vlUrl').value,$('#vlCopy'));
+$('#vlList').onclick=async e=>{const c=e.target.closest('[data-vc]'),d=e.target.closest('[data-vd]');if(c)return vlCopyTo(c.dataset.vc,c);
+  if(d){if(!d.dataset.sure){d.dataset.sure=1;d.textContent='SURE? LINK BREAKS';return}const v=vlRows.find(x=>String(x.id)===d.dataset.vd);if(!v)return;
+    try{await sb.storage.from('media').remove([v.path]);const r=await sb.from('videos').delete().eq('id',v.id);if(r.error)throw r.error;vlLoad()}catch(err){say($('#vlMsg'),'Couldn’t delete: '+(err.message||'error'),'err')}}};
 
 }
 </script>

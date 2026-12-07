@@ -482,12 +482,14 @@ body.isowner .fab{display:grid}.fab:hover{background:var(--red);transform:transl
 .rx button.pop span{animation:rxpop .5s cubic-bezier(.3,1.8,.5,1)}
 @keyframes rxpop{40%{transform:scale(1.7) rotate(-12deg)}}
 .rx button b{min-width:1ch}
-.lb .rx{justify-content:center}.lb .rx button{position:static;width:auto;height:auto;border-radius:999px;font:900 14px Barlow;background:#111;color:#fff;border:2px solid #444}.lb .rx button:hover{background:#222;color:#fff}.lb.show #lbRx,.lb.show #lbCat{display:none}.lb .rx button.on{background:var(--red);border-color:#fff;box-shadow:none}
+.lb .rx{justify-content:center}.lb .rx button{position:static;width:auto;height:auto;border-radius:999px;font:900 14px Barlow;background:#111;color:#fff;border:2px solid #444}.lb .rx button:hover{background:#222;color:#fff}.lb.show #lbRx,.lb.show #lbCat,.lb.show .lbshare{display:none}
+.lb .lbshare{position:static;width:auto;height:auto;margin-top:10px;padding:8px 14px;font:900 13px Barlow;letter-spacing:.08em;background:#fff;color:#000}.lb .lbshare:hover{background:var(--red);color:#fff}.lb .rx button.on{background:var(--red);border-color:#fff;box-shadow:none}
 /* news extras */
 .nbody .gal{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .nbody .gal img{width:110px;height:68px;object-fit:cover;border:2px solid #000;cursor:zoom-in}
 .nbody .openp{display:inline-flex;gap:6px;font:900 14px Barlow;letter-spacing:.08em;color:#000;text-decoration:none;border-bottom:3px solid var(--red);padding-bottom:2px;margin-top:6px}
 .nbody .openp:hover{color:var(--red)}
+.nbody .shr{background:none;border:0;border-bottom:3px solid #000;margin-left:14px;cursor:pointer;padding:0 0 2px}
 .nimgs{display:flex;flex-wrap:wrap;gap:6px;margin:-6px 0 14px}
 .nimgs label{position:relative;width:80px;height:56px;margin:0;cursor:pointer}
 .nimgs img{width:100%;height:100%;object-fit:cover;border:2px solid #000;display:block}
@@ -564,7 +566,7 @@ body.isowner .lbedit{display:flex}
   <button class="close" data-x aria-label="Close">×</button><button class="pv" aria-label="Previous">‹</button><button class="nx" aria-label="Next">›</button>
   <figure><img id="lbImg" alt=""><figcaption><span id="lbCap"></span> <select id="lbCat" class="catSel owner" aria-label="Photo category"></select><span class="lbmeta" id="lbMeta"></span>
     <div id="lbRx"></div>
-    <div class="lbedit"><input id="lbCapIn" maxlength="120" placeholder="Caption" aria-label="Caption"><input id="lbDate" type="date" aria-label="Date taken"><input id="lbPlace" maxlength="60" placeholder="Place, e.g. KLIA" aria-label="Place"><button type="button" id="lbSave">SAVE</button></div></figcaption></figure>
+    <div class="lbedit"><input id="lbCapIn" maxlength="120" placeholder="Caption" aria-label="Caption"><input id="lbDate" type="date" aria-label="Date taken"><input id="lbPlace" maxlength="60" placeholder="Place, e.g. KLIA" aria-label="Place"><button type="button" id="lbSave">SAVE</button></div><button type="button" class="lbshare" id="lbShare">🔗 COPY LINK</button></figcaption></figure>
   <button class="play" type="button">▶ PLAY</button><div class="lbprog"><i></i></div>
 </div>
 
@@ -826,7 +828,7 @@ const chk=r=>{if(r&&r.error)throw r.error;return r&&r.data};
 function renderNews(){
   const list=allNews?news:news.slice(0,5);
   $('#newsList').innerHTML=list.map(n=>`<li data-id="${esc(n.id)}"><button class="nrow" aria-expanded="false"><time>${esc(fmt(n.date))}</time><span class="chip">${esc(n.tag||'NEWS')}</span><strong>${esc(n.title)}</strong><i aria-hidden="true">+</i></button>
-   <div class="nbody"><div>${n.img?`<img src="${esc(pub(n.img))}" alt="">`:''}<p>${esc(n.body)}</p>${(n.imgs||[]).length?`<div class="gal">${n.imgs.map(p=>`<img src="${esc(pub(p))}" alt="" loading="lazy" data-post="${esc(n.id)}">`).join('')}</div>`:''}${rxHtml('news:'+n.id)}<a class="openp" href="#post/${esc(n.id)}">OPEN POST ↗</a>${owner?`<div class="mini"><button class="ed">EDIT</button><button class="del">DELETE</button></div>`:''}</div></div></li>`).join('');
+   <div class="nbody"><div>${n.img?`<img src="${esc(pub(n.img))}" alt="">`:''}<p>${esc(n.body)}</p>${(n.imgs||[]).length?`<div class="gal">${n.imgs.map(p=>`<img src="${esc(pub(p))}" alt="" loading="lazy" data-post="${esc(n.id)}">`).join('')}</div>`:''}${rxHtml('news:'+n.id)}<a class="openp" href="#post/${esc(n.id)}">OPEN POST ↗</a> <button type="button" class="openp shr" data-share="${esc(n.id)}">🔗 COPY LINK</button>${owner?`<div class="mini"><button class="ed">EDIT</button><button class="del">DELETE</button></div>`:''}</div></div></li>`).join('');
   $('#newsEmpty').hidden=news.length>0;rxLoad(list.map(n=>'news:'+n.id));
   $('#newsMore').hidden=news.length<=5;$('#newsMore').textContent=allNews?'SHOW LESS':'VIEW ALL NEWS ('+news.length+')';
 }
@@ -857,11 +859,12 @@ $('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(
 async function loadNews(){news=chk(await sb.from('news').select('*').order('date',{ascending:false}).order('ts',{ascending:false}))||[];
   if(!news.length)$('#newsEmpty').textContent='No news yet — check back soon.';renderNews();routePost()}
 async function loadAlbum(){const [p,c]=await Promise.all([sb.from('photos').select('*').order('ts',{ascending:false}),sb.from('cats').select('*').order('ts',{ascending:true})]);
-  photos=(chk(p)||[]).filter(x=>x.path);cats=(chk(c)||[]).filter(x=>x.name);albumMsg='No photos yet.';renderCats();renderAlbum()}
+  photos=(chk(p)||[]).filter(x=>x.path);cats=(chk(c)||[]).filter(x=>x.name);albumMsg='No photos yet.';renderCats();renderAlbum();routePhoto()}
 async function loadCfg(){const r=chk(await sb.from('site').select('data').eq('id',1).maybeSingle());cfg=(r&&r.data)||{};applyCfg()}
 
 $('#newsList').addEventListener('click',async e=>{
   const li=e.target.closest('li');if(!li)return;const n=news.find(x=>String(x.id)===li.dataset.id);
+  if(e.target.closest('[data-share]')){const b=e.target.closest('[data-share]'),x=news.find(q=>String(q.id)===b.dataset.share);if(x)shareLink('news',x,x.title,b);return}
   if(e.target.closest('[data-post]')){location.hash='post/'+e.target.closest('[data-post]').dataset.post;return}
   if(e.target.closest('.nrow')){const o=li.classList.toggle('open');li.querySelector('.nrow').setAttribute('aria-expanded',o)}
   else if(e.target.closest('.ed')&&n){openAdmin('news');const f=$('#pNews');f.eid.value=n.id;f.ttl.value=n.title||'';f.tag.value=n.tag||'NEWS';f.date.value=n.date||today();f.body.value=n.body||'';newsImgsFill(n);$('#nSave').textContent='SAVE CHANGES'}
@@ -937,6 +940,17 @@ document.addEventListener('click',async e=>{const b=e.target.closest('.rx [data-
   try{const r=await sb.rpc('react',{p_target:t,p_emoji:k,p_vid:VID});if(r.error)throw r.error}catch(err){d.mine=!d.mine;d.n=Math.max(0,d.n+(d.mine?1:-1));rxPaint(t)}
   rxLoad([t])},true);
 
+/* ---------- embed links (share pages built by the GitHub Action) ---------- */
+const sid=id=>String(id).replace(/-/g,'').slice(0,10);
+const siteDir=()=>location.href.split('#')[0].split('?')[0].replace(/[^/]*$/,'');
+async function shareLink(kind,item,title,btn){const embed=siteDir()+(kind==='news'?'n/':'ph/')+sid(item.id)+'.html',
+    direct=location.href.split('#')[0]+(kind==='news'?'#post/':'#photo/')+item.id;let url=embed,ready=true;
+  try{const r=await fetch(embed,{method:'HEAD',cache:'no-store'});ready=r.ok}catch(e){ready=false}
+  if(!ready)url=direct;
+  const say2=t=>{if(!btn)return;const o=btn.dataset.lbl||(btn.dataset.lbl=btn.textContent);btn.textContent=t;setTimeout(()=>btn.textContent=o,2600)};
+  try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({title,url});return}}catch(e){return}
+  try{await navigator.clipboard.writeText(url);say2(ready?'✓ EMBED LINK COPIED':'✓ COPIED (PREVIEW IN ~5 MIN)')}catch(e){prompt('Copy this link:',url)}}
+
 /* ---------- news: own page for each post ---------- */
 const paras=s=>String(s||'').split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean).map(p=>`<p>${esc(p).replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)\]'"])/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')}</p>`).join('');
 const postUrl=n=>location.href.split('#')[0]+'#post/'+n.id;
@@ -954,12 +968,14 @@ function closePost(){const ov=$('#postOv');if(!ov.classList.contains('open'))ret
 const postTitle0=document.title;
 function routePost(){const m=/^#post\/([0-9a-f-]{36})$/i.exec(location.hash);if(m){if(!openPost(m[1]))return false}else{const ov=$('#postOv');if(ov.classList.contains('open')){ov.classList.remove('open');document.documentElement.style.overflow='';document.title=postTitle0}}return true}
 addEventListener('hashchange',routePost);
+function routePhoto(){const m=/^#photo\/([0-9a-f-]{36})$/i.exec(location.hash);if(!m||!photos.length)return;
+  if(!view().some(p=>String(p.id)===m[1])){curCat='all';renderCats();renderAlbum()}const i=view().findIndex(p=>String(p.id)===m[1]);if(i<0)return;
+  setTimeout(()=>{$('#album').scrollIntoView();showLb(i);lb.classList.add('open')},300)}
+addEventListener('hashchange',routePhoto);
 $('#postOv').addEventListener('click',async e=>{
   if(e.target.closest('[data-pclose]'))return closePost();
   const z=e.target.closest('[data-z]');if(z){$('#pzImg').src=z.dataset.z;$('#pzoom').classList.add('open');return}
-  if(e.target.closest('#pShare')){const m=/^#post\/(.+)$/.exec(location.hash),n=m&&news.find(x=>String(x.id)===m[1]);if(!n)return;const url=postUrl(n);
-    try{if(navigator.share){await navigator.share({title:n.title,url});return}}catch(err){return}
-    try{await navigator.clipboard.writeText(url);$('#pShareMsg').textContent='Link copied!';setTimeout(()=>$('#pShareMsg').textContent='',2200)}catch(err){prompt('Copy this link:',url)}}});
+  if(e.target.closest('#pShare')){const m=/^#post\/(.+)$/.exec(location.hash),n=m&&news.find(x=>String(x.id)===m[1]);if(!n)return;shareLink('news',n,n.title,e.target.closest('#pShare'))}});
 $('#pzoom').onclick=()=>$('#pzoom').classList.remove('open');
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#pzoom').classList.contains('open'))$('#pzoom').classList.remove('open');else if($('#postOv').classList.contains('open'))closePost()});
 function newsImgsFill(n){const box=$('#nImgs'),g=(n&&n.imgs)||[];box.innerHTML=g.map((p,i)=>`<label title="Click to remove"><input type="checkbox" data-nrm="${i}"><img src="${esc(pub(p))}" alt=""><span>✕</span></label>`).join('');box.hidden=!g.length}
@@ -980,6 +996,7 @@ $('#playAlbum').onclick=()=>{if(!view().length)return;showLb(0);lb.classList.add
 lb.addEventListener('click',e=>{if(e.target.closest('.play')){slideshow(!lb.classList.contains('show'));e.stopPropagation()}},true);
 new MutationObserver(()=>{if(!lb.classList.contains('open')){slideshow(false);try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}}).observe(lb,{attributes:true,attributeFilter:['class']});
 addEventListener('keydown',e=>{if(lb.classList.contains('open')&&e.key===' '&&!/INPUT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();slideshow(!lb.classList.contains('show'))}});
+$('#lbShare').onclick=e=>{e.stopPropagation();const p=view()[lbI];if(p)shareLink('photo',p,p.caption||'Photo',$('#lbShare'))};
 $('#lbSave').onclick=async()=>{const p=view()[lbI];if(!p||!sb)return;const d={caption:$('#lbCapIn').value.trim().slice(0,120),taken:$('#lbDate').value||'',place:$('#lbPlace').value.trim().slice(0,60)};
   $('#lbSave').textContent='SAVING…';try{chk(await sb.from('photos').update(d).eq('id',p.id));Object.assign(p,d);showLb(lbI);renderAlbum();$('#lbSave').textContent='SAVED ✓'}catch(err){$('#lbSave').textContent='FAILED'}
   setTimeout(()=>$('#lbSave').textContent='SAVE',1500)};
