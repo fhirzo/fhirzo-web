@@ -149,7 +149,26 @@ async function main() {
   if (!favorites.length && prev.favorites?.length) favorites = prev.favorites;
   if (!characters.length && prev.characters?.length) characters = prev.characters;
 
+  // ---------- chart data for the STATS section ----------
+  const tally = arr => Object.entries(arr.reduce((o, k) => (k && (o[k] = (o[k] || 0) + 1), o), {})).sort((x, y) => y[1] - x[1]);
+  const seen = list.filter(e => e.status === 1 || e.status === 2);
+  const finYear = e => {
+    const m = /(\d{2,4})\s*$/.exec(e.finish_date_string || '');
+    if (m) { let y = +m[1]; if (y < 100) y += 2000; if (y > 1990 && y < 2100) return y; }
+    return e.updated_at ? new Date(e.updated_at * 1000).getFullYear() : null;
+  };
+  const fin = {};
+  list.filter(e => e.status === 2).forEach(e => { const y = finYear(e); if (!y) return; fin[y] = fin[y] || { n: 0, eps: 0 }; fin[y].n++; fin[y].eps += e.num_watched_episodes || 0; });
+  const charts = {
+    genres: tally(seen.flatMap(e => (e.genres || []).map(g => g && g.name))).slice(0, 12),
+    types: tally(seen.map(e => e.anime_media_type_string || 'Other')),
+    scores: Array.from({ length: 10 }, (_, i) => list.filter(e => e.score === i + 1).length),
+    finished: Object.entries(fin).sort((x, y) => x[0] - y[0]).map(([y, v]) => ({ y: +y, n: v.n, eps: v.eps })),
+    eras: tally(seen.map(e => { const y = e.anime_season?.year || yearOf(e.anime_start_date_string); return y ? Math.floor(y / 10) * 10 + 's' : ''; })).sort((x, y) => parseInt(x[0]) - parseInt(y[0])),
+  };
+
   const data = {
+    charts,
     user: USER,
     profile: `https://myanimelist.net/profile/${USER}`,
     stats,
