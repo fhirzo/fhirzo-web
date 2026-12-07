@@ -30,7 +30,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for d in data/anime.json n ph; do [ -e "$d" ] && git add -A "$d"; done
+          for d in data/anime.json n p v share; do [ -e "$d" ] && git add -A "$d"; done
+          git rm -r -q --cached --ignore-unmatch ph
           if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
           git commit -m "Update MyAnimeList data + share pages"
           git push
