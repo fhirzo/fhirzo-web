@@ -35,6 +35,7 @@ body:not(.go) .shell,body:not(.go) .shell *{animation-play-state:paused!importan
 </style>
 <style>html.fz-in::after{content:"";position:fixed;inset:0;background:#000;z-index:299;animation:fzSafe 0s 1.6s forwards}@keyframes fzSafe{to{visibility:hidden}}</style>
 <script>try{if(sessionStorage.getItem('fz-trans')==='1')document.documentElement.classList.add('fz-in')}catch(e){}</script>
+<script src="days.js"></script>
 <script src="fx.js" defer></script>
 </head>
 <body>
@@ -228,6 +229,23 @@ main{border-right:20px solid #000;min-height:100vh}
 .sub{font:900 clamp(22px,2vw,30px)/1 Barlow;margin:clamp(36px,4vw,56px) 0 0}
 .note{margin:40px 0 0;color:var(--grey);font-size:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .note b{color:#000}
+</style>
+    <section class="sec" id="tiers" hidden>
+      <div class="shead rv"><h2>TIER LIST</h2><span class="script" aria-hidden="true">Ranking</span><div class="act"><a class="btn red owner" href="index.html#tiers" style="text-decoration:none">EDIT TIERS</a></div></div>
+      <div class="tl" id="tierList"></div>
+    </section>
+<style>
+.tl{margin-top:26px;border:3px solid #000;background:#0b0b0b}
+.trow{display:grid;grid-template-columns:clamp(64px,8vw,96px) 1fr;border-bottom:3px solid #000}.trow:last-child{border-bottom:0}
+.trow>b{display:grid;place-items:center;font:900 clamp(34px,4vw,54px) Barlow;color:#fff;background:var(--c)}
+.trow>div{display:flex;flex-wrap:wrap;gap:6px;padding:8px;min-height:clamp(96px,10vw,124px);align-items:center}
+.tcard{position:relative;width:clamp(62px,7vw,84px);aspect-ratio:2/3;background:#222;overflow:hidden;display:block;transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s;opacity:0;transform:translateY(12px)}
+.tl.in .tcard{opacity:1;transform:none;transition-delay:calc(var(--i)*25ms)}
+.tcard img{width:100%;height:100%;object-fit:cover;display:block}
+.tcard span{position:absolute;inset:auto 0 0 0;background:linear-gradient(transparent,rgba(0,0,0,.9));color:#fff;font:900 10px/1.15 Barlow;padding:14px 4px 4px;opacity:0;transition:opacity .2s}
+.tl.in .tcard:hover{transform:translateY(-4px) scale(1.08);box-shadow:0 0 0 3px var(--red);z-index:2}.tcard:hover span{opacity:1}
+.tcard.ni{display:grid;place-items:center;color:#fff;font:900 11px Barlow;text-align:center;padding:4px}
+.trow .none{color:#555;font:700 13px Barlow}
 </style>
     <section class="sec" id="favourites">
       <div class="shead rv"><h2>FAVOURITES</h2><span class="script" aria-hidden="true">All-time</span></div>
@@ -466,7 +484,16 @@ else{
   const pub=p=>sb.storage.from('media').getPublicUrl(p).data.publicUrl;
   if(cfg.chara){const ch=$('#chara');ch.className='chara';ch.innerHTML=`<img src="${esc(pub(cfg.chara))}" alt="">`}
   if(window.FZSoc)FZSoc.render(cfg,pub);
+  window.dispatchEvent(new CustomEvent('fz-tiers',{detail:cfg.tiers||null}));
 }catch(e){}})();
+
+/* ---------- tier list (set in ADMIN → TIERS on the home page) ---------- */
+const TIER_C={S:'#ff3131',A:'#ff7a3d',B:'#c9a227',C:'#5c8f3a',D:'#4a6fa5'};
+addEventListener('fz-tiers',e=>{const t=e.detail,sec=$('#tiers');if(!sec)return;const rows=(t&&Array.isArray(t.rows))?t.rows:[];
+  const any=rows.some(r=>(r.items||[]).length);sec.hidden=!any&&!document.body.classList.contains('isowner');if(!any){$('#tierList').innerHTML='<p class="empty" style="color:#888;padding:16px;margin:0">No tier list yet.</p>';return}
+  let k=0;$('#tierList').innerHTML=rows.map(r=>`<div class="trow" style="--c:${TIER_C[r.k]||'#444'}"><b>${esc(r.k)}</b><div>${(r.items||[]).map(a=>{const u=imgUrl(a.img);
+    return `<a class="tcard ${u?'':'ni'}" style="--i:${k++}" href="${esc(/^https:\/\/myanimelist\.net\//.test(a.url||'')?a.url:'#')}" target="_blank" rel="noopener" title="${esc(a.title)}">${u?`<img src="${esc(u)}" alt="${esc(a.title)}" loading="lazy" referrerpolicy="no-referrer">`:esc(a.title)}<span>${esc(a.title)}</span></a>`}).join('')||'<span class="none">—</span>'}</div></div>`).join('');
+  const tl=$('#tierList');const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){tl.classList.add('in');io.disconnect()}},{threshold:.15});io.observe(tl)});
 
 /* ---------- MyAnimeList data (data/anime.json, kept fresh by a GitHub Action) ---------- */
 const SOURCES=['https://raw.githubusercontent.com/fhirzo/fhirzo-web/main/data/anime.json','data/anime.json'];
