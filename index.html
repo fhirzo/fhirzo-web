@@ -184,6 +184,7 @@ main{border-right:20px solid #000;min-height:100vh}
 .npt a:hover{color:var(--red)}
 .npt span{display:block;font:700 15px Barlow;color:#ccc;margin-top:3px}
 .npt small{display:block;font:700 12px Barlow;color:var(--grey);margin-top:5px;letter-spacing:.06em}
+.npbar{display:block;height:4px;background:#333;margin-top:6px;max-width:260px}.npbar i{display:block;height:100%;background:var(--red);transition:width 1s linear}
 .eq{display:none;gap:2px;align-items:flex-end;height:14px}.np.on .eq{display:inline-flex}
 .eq i{width:3px;background:var(--red);animation:eq .9s ease-in-out infinite alternate}
 .eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}.eq i:nth-child(4){animation-delay:-.15s}
@@ -530,8 +531,9 @@ body.isowner .fab{display:grid}.fab:hover{background:var(--red);transform:transl
       <div class="row2"><label>STUDYING<input name="c_study" maxlength="60" placeholder="JLPT N4 · SPM"></label><label>WATCHING<input name="c_watch" maxlength="60" placeholder="Empty = your MAL “watching” list"></label></div>
       <div class="row2"><label>PLAYING<input name="c_play" maxlength="60" placeholder="MSFS 2024"></label><label>READING<input name="c_read" maxlength="60"></label></div>
       <div class="row2"><label>MOOD<input name="c_mood" maxlength="60" placeholder="studying hard ✏️"></label><label>EXTRA LINE (label | text)<input name="c_extra" maxlength="80" placeholder="FLYING | VATSIM tonight"></label></div>
-      <p class="h" style="font:900 15px Barlow;margin:18px 0 6px">NOW PLAYING (LAST.FM)</p>
-      <p class="hint" style="margin-top:0">Connect Spotify to Last.fm once, then your music shows live on the site. Steps are in the message Claude gave you.</p>
+      <p class="h" style="font:900 15px Barlow;margin:18px 0 6px">NOW PLAYING</p>
+      <p class="hint" style="margin-top:0">Easiest: Spotify connected to Discord + join the Lanyard server, then paste your Discord user ID. Last.fm also works if you have an API key (Discord is used first if both are filled in).</p>
+      <label>DISCORD USER ID (Lanyard)<input name="ly_id" maxlength="22" inputmode="numeric" autocomplete="off" placeholder="e.g. 123456789012345678"></label>
       <div class="row2"><label>LAST.FM USERNAME<input name="lf_user" maxlength="40" autocomplete="off"></label><label>LAST.FM API KEY<input name="lf_key" maxlength="64" autocomplete="off" spellcheck="false"></label></div>
       <button class="btn red" type="submit">SAVE</button>
       <p class="msg" id="stMsg"></p>
@@ -792,7 +794,22 @@ function renderCurrently(){const c=cfg.currently||{},rows=[];
   if(c.extra){const [a,b]=String(c.extra).split('|');if(b&&b.trim())rows.push([a.trim().toUpperCase(),b.trim()]);else if(a.trim())rows.push(['ALSO',a.trim()])}
   $('#curList').innerHTML=rows.map(([k,v])=>`<li><span>${esc(k)}</span>${esc(v)}</li>`).join('')||`<li class="ld">${owner?'Set this up in ADMIN → STATUS.':'Nothing here right now.'}</li>`}
 let npT=0,npKey='';
-async function loadNP(){const lf=cfg.lastfm||{},box=$('#np');clearTimeout(npT);if(!lf.user||!lf.key){box.hidden=true;return}
+function npShow(now,song,artist,art,url,when){const box=$('#np'),key=song+'|'+artist;box.hidden=false;box.classList.toggle('on',now);$('#npLbl').textContent=now?'NOW PLAYING':'LAST PLAYED';
+  if(key!==npKey){npKey=key;const a=$('#npArt');a.style.backgroundImage=art?`url("${String(art).replace(/"/g,'')}")`:'';a.textContent=art?'':'♪';
+    $('#npSong').textContent=song||'';$('#npSong').href=url||'#';$('#npArtist').textContent=artist||'';if(now){box.classList.remove('on');void box.offsetWidth;box.classList.add('on')}}
+  $('#npWhen').textContent=when||''}
+let npProg=0;
+async function loadLanyard(id){const box=$('#np');
+  try{const j=await (await fetch('https://api.lanyard.rest/v1/users/'+encodeURIComponent(id))).json(),d=j&&j.data;
+    if(!d||!d.listening_to_spotify||!d.spotify){box.hidden=true;npKey='';clearInterval(npProg);return}
+    const sp=d.spotify,ts=sp.timestamps||{};npShow(true,sp.song,String(sp.artist||'').replace(/;/g,','),sp.album_art_url,sp.track_id?'https://open.spotify.com/track/'+sp.track_id:'',
+      'ON SPOTIFY');
+    clearInterval(npProg);const tick=()=>{if(!ts.start||!ts.end)return;const t=Math.min(ts.end,Date.now())-ts.start,L=ts.end-ts.start,f=ms=>Math.floor(ms/60000)+':'+String(Math.floor(ms/1000)%60).padStart(2,'0');
+      $('#npWhen').innerHTML=`ON SPOTIFY · ${f(Math.max(0,t))} / ${f(L)}<span class="npbar"><i style="width:${Math.max(0,Math.min(100,t/L*100))}%"></i></span>`;if(Date.now()>ts.end+3000){clearInterval(npProg);loadNP()}};tick();npProg=setInterval(tick,1000)}
+  catch(e){box.hidden=true}}
+async function loadNP(){const lf=cfg.lastfm||{},box=$('#np');clearTimeout(npT);
+  if(cfg.lanyard){await loadLanyard(cfg.lanyard);npT=setTimeout(loadNP,document.hidden?60000:15000);return}
+  if(!lf.user||!lf.key){box.hidden=true;return}
   try{const r=await fetch(`https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${encodeURIComponent(lf.user)}&api_key=${encodeURIComponent(lf.key)}&format=json&limit=1`);
     const j=await r.json(),t=j.recenttracks&&[].concat(j.recenttracks.track||[])[0];if(!t)throw 0;
     const now=!!(t['@attr']&&t['@attr'].nowplaying==='true'),img=(t.image||[]).map(i=>i['#text']).filter(Boolean).pop()||'';
@@ -806,10 +823,10 @@ async function loadNP(){const lf=cfg.lastfm||{},box=$('#np');clearTimeout(npT);i
   npT=setTimeout(loadNP,document.hidden?120000:30000)}
 function statusFill(){const f=$('#pStatus'),c=cfg.currently||{},lf=cfg.lastfm||{};
   f.c_study.value=c.study||'';f.c_watch.value=c.watch||'';f.c_play.value=c.play||'';f.c_read.value=c.read||'';f.c_mood.value=c.mood||'';f.c_extra.value=c.extra||'';
-  f.lf_user.value=lf.user||'';f.lf_key.value=lf.key||'';say($('#stMsg'),'')}
+  f.lf_user.value=lf.user||'';f.lf_key.value=lf.key||'';f.ly_id.value=cfg.lanyard||'';say($('#stMsg'),'')}
 $('#pStatus').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=$('#stMsg');if(!sb)return say(m,'Database not connected.',1);
   const v=n=>f[n].value.trim();say(m,'Saving…');
-  try{await saveCfg({currently:{study:v('c_study'),watch:v('c_watch'),play:v('c_play'),read:v('c_read'),mood:v('c_mood'),extra:v('c_extra')},lastfm:{user:v('lf_user'),key:v('lf_key')}},m);loadNP()}catch(err){say(m,errTxt(err),1)}});
+  try{await saveCfg({currently:{study:v('c_study'),watch:v('c_watch'),play:v('c_play'),read:v('c_read'),mood:v('c_mood'),extra:v('c_extra')},lastfm:{user:v('lf_user'),key:v('lf_key')},lanyard:v('ly_id').replace(/\D/g,'')},m);loadNP()}catch(err){say(m,errTxt(err),1)}});
 
 /* ---------- guestbook ---------- */
 async function loadGB(){if(!sb)return;try{const r=chk(await sb.from('guestbook').select('id,name,msg,ts,approved').eq('approved',true).order('ts',{ascending:false}).limit(40));
