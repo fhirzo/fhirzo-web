@@ -76,18 +76,3 @@ function party(){if(busy)return;busy=true;riff();
   requestAnimationFrame(frame)}
 window.FZParty=party;
 })();
-
-/* floating Jam Room button (public pages) */
-(function(){if(!document.querySelector('nav.tabs')||/jam\.html$/.test(location.pathname))return;
-  const st=document.createElement('style');st.textContent=`.fz-jam{position:fixed;left:18px;bottom:24px;z-index:31;height:52px;min-width:52px;display:flex;align-items:center;gap:0;background:#ff3131;color:#fff;border:3px solid #000;box-shadow:4px 4px 0 #000;text-decoration:none;overflow:hidden;transition:transform .25s cubic-bezier(.3,1.8,.5,1),box-shadow .2s,background .2s;animation:fzJamW 7s ease-in-out 3s infinite}
-.fz-jam svg{flex:0 0 46px;width:46px;height:26px}
-.fz-jam span{max-width:0;opacity:0;white-space:nowrap;font:900 15px Barlow,sans-serif;letter-spacing:.1em;transition:max-width .35s,opacity .25s,padding .35s;padding:0}
-.fz-jam:hover,.fz-jam:focus-visible{transform:translateY(-3px) rotate(-3deg);box-shadow:6px 6px 0 #000;background:#000}
-.fz-jam:hover span,.fz-jam:focus-visible span{max-width:140px;opacity:1;padding-right:14px}
-@keyframes fzJamW{0%,90%,100%{transform:none}92%{transform:rotate(-10deg)}94%{transform:rotate(8deg)}96%{transform:rotate(-5deg)}}
-body.isowner .fab{left:84px!important}.fzday-on .fz-jam{bottom:62px}
-@media (prefers-reduced-motion:reduce){.fz-jam{animation:none}}`;document.head.appendChild(st);
-  const a=document.createElement('a');a.className='fz-jam';a.href='jam.html';a.setAttribute('aria-label','Jam Room — play some music');a.title='JAM ROOM';
-  a.innerHTML='<svg viewBox="0 0 48 26" fill="currentColor" aria-hidden="true"><path d="M2 15c0-4 3-6.5 6.5-6.5 2.2 0 3.4 1 4.6 1s2.1-2.2 5-2.2c3.6 0 5.4 3 5.4 5.4l21-6.4 1.4 2.8-20.6 9c-.6 3.6-3.3 6.4-7.2 6.4-2.6 0-3.6-1.4-5.3-1.4S10.8 25 8.2 25C4.3 25 2 21 2 15z"/><circle cx="16" cy="15.4" r="2.2" fill="#000"/><path d="M20 11.5l1.6 7.5" stroke="#000" stroke-width="1.4"/></svg><span>JAM ROOM</span>';
-  const place=()=>document.body.appendChild(a);document.readyState==='loading'?document.addEventListener('DOMContentLoaded',place):place()})();
-
