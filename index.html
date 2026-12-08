@@ -6,6 +6,18 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>フィルゾ WEB</title>
+<!-- link preview -->
+<meta name="description" content="Fhirzo’s personal site — news, photos, anime, music, aviation and the road to Japan.">
+<meta property="og:site_name" content="フィルゾ WEB · @fhirzo">
+<meta property="og:type" content="website">
+<meta property="og:title" content="フィルゾ WEB · @fhirzo">
+<meta property="og:description" content="Fhirzo’s personal site — news, photos, anime, music, aviation and the road to Japan.">
+<meta property="og:url" content="https://fhirzo.dpdns.org/">
+<meta property="og:image" content="https://fhirzo.dpdns.org/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff3131">
+<!-- /link preview -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700;900&family=Mr+Dafoe&display=swap" rel="stylesheet">
@@ -110,7 +122,7 @@ main{border-right:20px solid #000;min-height:100vh}
   <nav class="tabs" aria-label="Sections">
     <a href="#home" class="on" style="--i:0"><span>HOME</span></a>
     <a href="#news" style="--i:1"><span>NEWS</span></a>
-    <a href="#album" style="--i:2"><span>ALBUM</span></a>
+    <a href="album.html" style="--i:2"><span>ALBUM</span></a>
     <a href="anime.html" style="--i:3"><span>ANIME</span></a>
     <a href="japan.html" style="--i:4"><span>JAPAN</span></a>
     <button class="snd" id="sndBtn" aria-pressed="true" aria-label="Toggle click sounds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>SOUND ON</span></button>
@@ -264,12 +276,13 @@ main{border-right:20px solid #000;min-height:100vh}
 .grid .slot{aspect-ratio:16/9;background:repeating-linear-gradient(-45deg,#f1f1f1 0 10px,#fff 10px 20px);border:2px dashed #cfcfcf}
 </style>
     <section class="sec" id="album">
-      <div class="shead rv"><h2>ALBUM</h2><span class="script" aria-hidden="true">Photographs</span>
+      <div class="shead rv"><h2>FEATURED</h2><span class="script" aria-hidden="true">Photographs</span>
         <div class="act"><button class="btn" id="playAlbum" type="button">▶ SLIDESHOW</button><button class="btn red owner" data-open="photos">+ PHOTOS</button></div></div>
       <div class="cats" id="cats" role="toolbar" aria-label="Album categories" hidden></div>
       <div class="grid" id="grid"></div>
       <p class="empty" id="albumEmpty">Loading album…</p>
-      <p><button class="btn" id="albumMore" hidden>VIEW FULL ALBUM</button></p>
+      <p class="amore"><a class="btn red" id="albumMore" href="album.html" hidden>VIEW FULL ALBUM →</a></p>
+<style>.amore{margin-top:26px}.amore .btn{font-size:clamp(17px,1.5vw,22px);padding:16px 26px 13px;text-decoration:none;display:inline-flex}</style>
     </section>
 
 <style>
@@ -378,7 +391,7 @@ main{border-right:20px solid #000;min-height:100vh}
 <aside class="rail" id="rail" aria-label="Menu">
   <button class="x" id="railX" aria-label="Close menu">×</button>
   <p class="vmenu" aria-hidden="true">MENU<span class="script">Contents</span></p>
-  <nav><a href="#home" class="on">HOME</a><a href="#news">NEWS</a><a href="#album">ALBUM</a><a href="anime.html">ANIME</a><a href="japan.html">JAPAN</a></nav>
+  <nav><a href="#home" class="on">HOME</a><a href="#news">NEWS</a><a href="album.html">ALBUM</a><a href="anime.html">ANIME</a><a href="japan.html">JAPAN</a></nav>
   <div class="soc"><h3>SOCIALS</h3><div>
     <a id="ig" href="https://www.instagram.com/fhirzo" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a>
     <a id="xx" href="https://x.com/fhirzo" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 2.5h3.3l-7.2 8.2 8.4 11h-6.6l-5.2-6.8-5.9 6.8H1.3l7.7-8.8L1 2.5h6.8l4.7 6.2 5.3-6.2zm-1.2 17.3h1.8L6.6 4.3H4.6l12 15.5z"/></svg></a>
@@ -413,7 +426,7 @@ body.isowner .fab{display:grid}.fab:hover{background:var(--red);transform:transl
   <div class="fmq" aria-hidden="true"><div id="fmq"></div></div>
   <div class="fin">
     <img src="logo.png" alt="フィルゾ">
-    <nav aria-label="Footer"><a href="#home">HOME</a><a href="#news">NEWS</a><a href="#album">ALBUM</a><a href="anime.html">ANIME</a><a href="japan.html">JAPAN</a></nav>
+    <nav aria-label="Footer"><a href="#home">HOME</a><a href="#news">NEWS</a><a href="album.html">ALBUM</a><a href="anime.html">ANIME</a><a href="japan.html">JAPAN</a></nav>
     <div class="soc"><div>
       <a id="ig2" href="https://www.instagram.com/fhirzo" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a>
       <a id="xx2" href="https://x.com/fhirzo" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 2.5h3.3l-7.2 8.2 8.4 11h-6.6l-5.2-6.8-5.9 6.8H1.3l7.7-8.8L1 2.5h6.8l4.7 6.2 5.3-6.2zm-1.2 17.3h1.8L6.6 4.3H4.6l12 15.5z"/></svg></a>
@@ -566,7 +579,7 @@ body.isowner .lbedit{display:flex}
   <button class="close" data-x aria-label="Close">×</button><button class="pv" aria-label="Previous">‹</button><button class="nx" aria-label="Next">›</button>
   <figure><img id="lbImg" alt=""><figcaption><span id="lbCap"></span> <select id="lbCat" class="catSel owner" aria-label="Photo category"></select><span class="lbmeta" id="lbMeta"></span>
     <div id="lbRx"></div>
-    <div class="lbedit"><input id="lbCapIn" maxlength="120" placeholder="Caption" aria-label="Caption"><input id="lbDate" type="date" aria-label="Date taken"><input id="lbPlace" maxlength="60" placeholder="Place, e.g. KLIA" aria-label="Place"><button type="button" id="lbSave">SAVE</button></div><button type="button" class="lbshare" id="lbShare">🔗 COPY LINK</button></figcaption></figure>
+    <div class="lbedit"><input id="lbCapIn" maxlength="120" placeholder="Caption" aria-label="Caption"><input id="lbDate" type="date" aria-label="Date taken"><input id="lbPlace" maxlength="60" placeholder="Place, e.g. KLIA" aria-label="Place"><button type="button" id="lbSave">SAVE</button><button type="button" id="lbFeat">☆ FEATURE</button></div><button type="button" class="lbshare" id="lbShare">🔗 COPY LINK</button></figcaption></figure>
   <button class="play" type="button">▶ PLAY</button><div class="lbprog"><i></i></div>
 </div>
 
@@ -823,7 +836,7 @@ let sb=null,owner=false,news=[],photos=[],cats=[],cfg={},allNews=false,allPh=fal
 let albumMsg='Loading album…';
 const pub=p=>sb&&p?sb.storage.from('media').getPublicUrl(p).data.publicUrl:'';
 const catName=id=>(cats.find(c=>c.id===id)||{}).name||'';
-const view=()=>curCat==='all'?photos:curCat==='__other'?photos.filter(p=>!catName(p.cat)):photos.filter(p=>p.cat===curCat);
+const view=()=>{const f=photos.filter(p=>p.featured);return (f.length?f:photos).slice(0,9)};
 const chk=r=>{if(r&&r.error)throw r.error;return r&&r.data};
 
 function renderNews(){
@@ -839,21 +852,20 @@ function renderCats(){
   if(curCat==='__other'&&!other)curCat='all';
   const chips=[['all','All',photos.length],...cats.map(c=>[c.id,c.name,cnt(c.id)])];
   if(cats.length&&other)chips.push(['__other','Other',other]);
-  const box=$('#cats');box.hidden=!cats.length;
+  const box=$('#cats');box.hidden=true;
   box.innerHTML=chips.map(([id,n,k])=>`<button data-c="${esc(id)}" class="${id===curCat?'on':''}" aria-pressed="${id===curCat}">${esc(n)}<small>${k}</small></button>`).join('');
   const opts='<option value="">No category</option>'+cats.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
   $$('.catSel').forEach(s=>{const v=s.value;s.innerHTML=opts;s.value=catName(v)?v:''});
   $('#catList').innerHTML=cats.length?cats.map(c=>`<li data-id="${esc(c.id)}"><span>${esc(c.name)}</span><small>${cnt(c.id)} photo${cnt(c.id)===1?'':'s'}</small><button type="button" class="cdel">DELETE</button></li>`).join(''):'<li class="hint">No categories yet. Add one above.</li>';
 }
 function renderAlbum(){
-  const v=view(),list=allPh?v:v.slice(0,8);
+  const v=view(),list=v;
   $('#grid').innerHTML=list.map((p,i)=>{const cn=catName(p.cat);return `<button class="ph-card" data-i="${i}"><img src="${esc(pub(p.path))}" alt="${esc(p.caption||cn||'Photo')}" loading="lazy">${p.caption||cn||phMeta(p)?`<span>${cn?`<em>${esc(cn)}</em>`:''}${esc(p.caption||'')}${phMeta(p)?`<small>${esc(phMeta(p))}</small>`:''}</span>`:''}</button>`}).join('')
     +(photos.length===0?'<div class="slot"></div>'.repeat(4):'');
   const ae=$('#albumEmpty');ae.hidden=v.length>0;ae.textContent=photos.length?'Nothing in this category yet.':albumMsg;
-  $('#albumMore').hidden=v.length<=8;$('#albumMore').textContent=allPh?'SHOW LESS':'VIEW FULL ALBUM ('+v.length+')';
+  $('#albumMore').hidden=!photos.length;$('#albumMore').textContent='VIEW FULL ALBUM ('+photos.length+') →';
 }
 $('#newsMore').onclick=()=>{allNews=!allNews;renderNews()};
-$('#albumMore').onclick=()=>{allPh=!allPh;renderAlbum()};
 $('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;curCat=b.dataset.c;allPh=false;renderCats();renderAlbum()});
 
 /* ---------- loading data ---------- */
@@ -878,7 +890,7 @@ $('#newsList').addEventListener('click',async e=>{
 const lb=$('#lb');
 const showLb=i=>{const v=view();if(!v.length)return;lbI=(i+v.length)%v.length;const p=v[lbI];const im=$('#lbImg');im.src=pub(p.path);im.alt=p.caption||'Photo';
   const cn=catName(p.cat);$('#lbCap').textContent=(cn?cn.toUpperCase()+'  ·  ':'')+(p.caption?p.caption+'  ·  ':'')+(lbI+1)+' / '+v.length;
-  $('#lbMeta').textContent=phMeta(p);$('#lbRx').innerHTML=rxHtml('photo:'+p.id);rxLoad(['photo:'+p.id]);$('#lbCapIn').value=p.caption||'';$('#lbDate').value=/^\d{4}-\d{2}-\d{2}$/.test(p.taken||'')?p.taken:'';$('#lbPlace').value=p.place||'';
+  $('#lbMeta').textContent=phMeta(p);$('#lbRx').innerHTML=rxHtml('photo:'+p.id);rxLoad(['photo:'+p.id]);$('#lbCapIn').value=p.caption||'';$('#lbDate').value=/^\d{4}-\d{2}-\d{2}$/.test(p.taken||'')?p.taken:'';$('#lbPlace').value=p.place||'';$('#lbFeat').textContent=p.featured?'★ FEATURED':'☆ FEATURE';
   $('#lbCat').value=cn?p.cat:'';im.style.animation='none';void im.offsetWidth;im.style.animation='';
   let d=lb.querySelector('.del');if(owner){if(!d){d=document.createElement('button');d.className='del';d.setAttribute('aria-label','Delete photo');d.style.cssText='top:16px;left:16px;font-size:14px';lb.append(d)}d.hidden=false;d.textContent='DEL';delete d.dataset.sure}else if(d)d.hidden=true};
 $('#grid').addEventListener('click',e=>{const c=e.target.closest('.ph-card');if(c){showLb(+c.dataset.i);lb.classList.add('open')}});
@@ -962,9 +974,7 @@ function closePost(){const ov=$('#postOv');if(!ov.classList.contains('open'))ret
 const postTitle0=document.title;
 function routePost(){const m=/^#post\/([0-9a-f-]{36})$/i.exec(location.hash);if(m){if(!openPost(m[1]))return false}else{const ov=$('#postOv');if(ov.classList.contains('open')){ov.classList.remove('open');document.documentElement.style.overflow='';document.title=postTitle0}}return true}
 addEventListener('hashchange',routePost);
-function routePhoto(){const m=/^#photo\/([0-9a-f-]{36})$/i.exec(location.hash);if(!m||!photos.length)return;
-  if(!view().some(p=>String(p.id)===m[1])){curCat='all';renderCats();renderAlbum()}const i=view().findIndex(p=>String(p.id)===m[1]);if(i<0)return;
-  setTimeout(()=>{$('#album').scrollIntoView();showLb(i);lb.classList.add('open')},300)}
+function routePhoto(){if(/^#photo\//.test(location.hash))location.replace('album.html'+location.hash)}
 addEventListener('hashchange',routePhoto);
 $('#postOv').addEventListener('click',async e=>{
   if(e.target.closest('[data-pclose]'))return closePost();
@@ -991,7 +1001,12 @@ lb.addEventListener('click',e=>{if(e.target.closest('.play')){slideshow(!lb.clas
 new MutationObserver(()=>{if(!lb.classList.contains('open')){slideshow(false);try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}}).observe(lb,{attributes:true,attributeFilter:['class']});
 addEventListener('keydown',e=>{if(lb.classList.contains('open')&&e.key===' '&&!/INPUT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();slideshow(!lb.classList.contains('show'))}});
 $('#lbShare').onclick=e=>{e.stopPropagation();const p=view()[lbI];if(p)shareLink('photo',p,p.caption||'Photo',$('#lbShare'))};
+$('#lbFeat').onclick=async e=>{e.stopPropagation();const p=view()[lbI];if(!p||!sb)return;const v=!p.featured;
+  try{chk(await sb.from('photos').update({featured:v}).eq('id',p.id));p.featured=v;$('#lbFeat').textContent=v?'★ FEATURED':'☆ FEATURE';renderAlbum()}catch(err){$('#lbFeat').textContent='FAILED'}};
+async function geocode(q){q=String(q||'').trim();if(!q)return null;try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language=en&q='+encodeURIComponent(q));const j=await r.json();
+  return j&&j[0]?{lat:+(+j[0].lat).toFixed(5),lng:+(+j[0].lon).toFixed(5)}:null}catch(e){return null}}
 $('#lbSave').onclick=async()=>{const p=view()[lbI];if(!p||!sb)return;const d={caption:$('#lbCapIn').value.trim().slice(0,120),taken:$('#lbDate').value||'',place:$('#lbPlace').value.trim().slice(0,60)};
+  if(d.place!==(p.place||'')){const g=d.place?await geocode(d.place):null;d.lat=g?g.lat:null;d.lng=g?g.lng:null}
   $('#lbSave').textContent='SAVING…';try{chk(await sb.from('photos').update(d).eq('id',p.id));Object.assign(p,d);showLb(lbI);renderAlbum();shareRebuild();$('#lbSave').textContent='SAVED ✓'}catch(err){$('#lbSave').textContent='FAILED'}
   setTimeout(()=>$('#lbSave').textContent='SAVE',1500)};
 
@@ -1125,6 +1140,7 @@ adm.addEventListener('click',e=>{if(e.target===adm||e.target.closest('[data-x]')
 $('#pNews').addEventListener('reset',()=>{setTimeout(()=>{newsImgsFill(null);$('#pNews').eid.value='';$('#pNews').date.value=today();$('#nSave').textContent='PUBLISH'})});
 if(location.hash==='#admin')setTimeout(()=>openAdmin('news'),300);
 if(location.hash==='#tiers')setTimeout(()=>openAdmin(owner?'tiers':'login'),900);
+if(location.hash==='#addphotos')setTimeout(()=>openAdmin(owner?'photos':'login'),1200);
 
 async function refreshAuth(){
   let em='';try{const r=await sb.auth.getSession();em=(r.data.session&&r.data.session.user.email)||''}catch(e){}
@@ -1222,14 +1238,15 @@ async function upHD(blob){const path='album/'+Date.now()+'-'+Math.random().toStr
 $('#pPhotos').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=$('#pMsg');if(!sb)return say(m,'Database not connected.',1);
   const fs=[...f.files.files],cat=f.cat.value||null,small=f.small.checked;let added=0,skipped=0,tooSmall=0,failed=0;
   try{for(let i=0;i<fs.length;i++){const file=fs[i];say(m,`Photo ${i+1} of ${fs.length}…`);
+      if(f.place.value.trim()&&!f._geo)f._geo=(await geocode(f.place.value))||{lat:null,lng:null};
       const taken=f.taken.value||await exifDate(file);let bm;try{bm=await decodeImg(file)}catch(err){failed++;continue}
       const plan=hdPlan(bm.width,bm.height,small);
       if(plan==='small'){tooSmall++;continue}
       let box={x:0,y:0,w:bm.width,h:bm.height};
       if(plan==='crop'){const res=await cropUI(bm,file.name,i+1,fs.length,small?1:HD_W);if(res==='cancel')break;if(res==='skip'){skipped++;continue}box=res}
       say(m,`Uploading ${i+1} of ${fs.length}…`);
-      const path=await upHD(await toHD(bm,box));chk(await sb.from('photos').insert({path,caption:f.cap.value.trim(),cat,ts:Date.now(),taken,place:f.place.value.trim().slice(0,60)}));added++}
-    f.files.value='';f.cap.value='';f.taken.value='';f.place.value='';$('#pPrev').innerHTML='';
+      const path=await upHD(await toHD(bm,box));chk(await sb.from('photos').insert({path,caption:f.cap.value.trim(),cat,ts:Date.now(),taken,place:f.place.value.trim().slice(0,60),...(f._geo&&f._geo.lat!=null?{lat:f._geo.lat,lng:f._geo.lng}:{})}));added++}
+    f.files.value='';f.cap.value='';f.taken.value='';f.place.value='';f._geo=null;$('#pPrev').innerHTML='';
     const bits=[`Added ${added} HD photo${added===1?'':'s'}${catName(cat)&&added?' to '+catName(cat):''}`];if(skipped)bits.push(`${skipped} skipped`);
     if(tooSmall)bits.push(`${tooSmall} too small for HD (needs at least 1920×1080 — tick “Allow smaller photos” to upload anyway)`);if(failed)bits.push(`${failed} couldn’t be read`);
     say(m,bits.join(' · ')+'.',tooSmall||failed);if(added)shareRebuild();await loadAlbum()}

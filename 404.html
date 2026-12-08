@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.write('<base href="'+(location.pathname.indexOf('/fhirzo-web/')===0?'/fhirzo-web/':'/')+'">')</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>LOST? · フィルゾ WEB</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;700;900&family=Mr+Dafoe&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Mistrully';src:url(fonts/Mistrully.ttf) format('truetype');font-display:swap}
+:root{--red:#ff3131;--grey:#838484}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:#fff;color:#000;font:500 17px/1.6 Barlow,system-ui,sans-serif;display:flex;flex-direction:column;min-height:100vh;overflow-x:hidden}
+a{color:inherit}
+.bar{background:#000;height:72px;display:flex;align-items:center;padding:0 clamp(16px,3vw,40px);gap:18px}
+.bar img{height:30px;filter:invert(1)}
+.bar span{color:var(--grey);font:900 13px Barlow;letter-spacing:.2em}
+main{flex:1;display:grid;place-items:center;padding:clamp(30px,6vw,80px) clamp(16px,4vw,48px);position:relative}
+main::before{content:"";position:absolute;inset:0;background:radial-gradient(#e2e2e2 1.4px,transparent 1.8px) 0 0/16px 16px;z-index:-1}
+.box{text-align:center;max-width:760px;width:100%}
+.num{position:relative;font:900 clamp(140px,30vw,330px)/.85 Barlow;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:clamp(3px,.6vw,6px) #000;margin:0;user-select:none}
+.num::before,.num::after{content:"404";position:absolute;inset:0;-webkit-text-stroke:0}
+.num::before{color:var(--red);clip-path:inset(0 0 55% 0);animation:g1 2.4s infinite steps(1)}
+.num::after{color:#000;clip-path:inset(62% 0 0 0);animation:g2 3.1s infinite steps(1)}
+@keyframes g1{0%,100%{transform:none}8%{transform:translate(-14px,4px)}10%{transform:translate(10px,-3px)}12%{transform:none}55%{transform:translate(8px,0)}57%{transform:none}}
+@keyframes g2{0%,100%{transform:none}30%{transform:translate(16px,0)}33%{transform:translate(-10px,2px)}35%{transform:none}80%{transform:translate(-6px,0)}82%{transform:none}}
+.lost{font-family:'Mistrully','Mr Dafoe',cursive;color:var(--red);font-size:clamp(64px,10vw,120px);line-height:1;transform:rotate(-8deg);margin:-.3em 0 .3em;position:relative;z-index:2}
+h1{font:900 clamp(24px,3vw,34px)/1.15 Barlow;margin:0 0 8px}
+.msg{color:#444;margin:0 auto 26px;max-width:560px}
+.msg b{color:#000}
+.note{border:3px solid #000;background:#fff;box-shadow:6px 6px 0 var(--red);padding:12px 16px;text-align:left;font-weight:700;margin:0 auto 26px;max-width:560px}
+form{display:flex;max-width:520px;margin:0 auto 24px;border:3px solid #000;box-shadow:6px 6px 0 #000;background:#fff}
+form input{flex:1;border:0;font:700 18px Barlow;padding:14px 16px;min-width:0;outline:none}
+form button{background:var(--red);color:#fff;border:0;font:900 16px Barlow;letter-spacing:.08em;padding:0 22px;cursor:pointer}
+form button:hover{background:#000}
+.links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.links a{font:900 18px Barlow;letter-spacing:.06em;text-decoration:none;background:#000;color:#fff;padding:12px 20px 9px;border-bottom:4px solid var(--red);transition:transform .2s,background .2s}
+.links a:hover{background:var(--red);transform:translateY(-3px) rotate(-1.5deg)}
+footer{background:#000;color:var(--grey);font-size:14px;padding:18px clamp(16px,3vw,40px);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer b{color:#fff}
+@media (prefers-reduced-motion:reduce){.num::before,.num::after{animation:none}}
+</style>
+</head>
+<body>
+<div class="bar"><a href="index.html"><img src="logo.png" alt="フィルゾ"></a><span>PAGE NOT FOUND</span></div>
+<main><div class="box">
+  <p class="num" aria-hidden="true">404</p>
+  <p class="lost" aria-hidden="true">Lost?</p>
+  <h1>This page went off-stage.</h1>
+  <p class="msg" id="msg">The link might be old, mistyped, or the page was moved. Try searching, or jump back in below.</p>
+  <p class="note" id="note" hidden></p>
+  <form id="f" role="search"><input id="q" type="search" placeholder="Search news, anime, places, words…" aria-label="Search the site"><button type="submit">SEARCH</button></form>
+  <nav class="links" aria-label="Pages"><a href="index.html">HOME</a><a href="album.html">ALBUM</a><a href="anime.html">ANIME</a><a href="japan.html">JAPAN</a></nav>
+</div></main>
+<footer><span>© <span id="yr">2026</span> <b>@fhirzo</b></span><span id="path"></span></footer>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="search.js"></script>
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+var p=location.pathname.replace(/^\/fhirzo-web/,'');document.getElementById('path').textContent=p;
+var m=/^\/(v|n|p)\/([A-Za-z0-9]+)/.exec(p),note=document.getElementById('note');
+if(m){note.hidden=false;note.textContent=({v:'This video',n:'This news post',p:'This photo'})[m[1]]+' link isn’t ready yet, or it was deleted. New links go live within about 5 minutes — try again shortly.';}
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var v=document.getElementById('q').value.trim();
+  if(window.FZSearch)FZSearch.open(v);else location.href='index.html';});
+</script>
+</body>
+</html>

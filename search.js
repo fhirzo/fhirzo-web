@@ -5,7 +5,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const norm=s=>String(s||'').normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase();
 function client(){if(sb)return sb;if(!C.SUPABASE_URL||!C.SUPABASE_KEY||!window.supabase)return null;
   sb=window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'fz-search'}});return sb}
-const PAGES=[['Home','index.html','profile about me fhirzo welcome'],['News','index.html#news','announcements updates'],['Album','index.html#album','photos pictures gallery'],
+const PAGES=[['Home','index.html','profile about me fhirzo welcome'],['News','index.html#news','announcements updates'],['Album','album.html','photos pictures gallery memories'],['Photo map','album.html#map','album map places where'],
   ['Visitors','index.html#visitors','map countries world'],['Guestbook','index.html#guestbook','messages sign say hi'],['Anime','anime.html','myanimelist mal watching favourites top rated'],
   ['Anime stats','anime.html#charts','charts genres scores numbers'],['Road to Japan','japan.html','journey route jlpt'],['Departures','japan.html#departures','countdown'],
   ['Right now in Japan','japan.html#jnow','clock time weather trip fund yen ringgit exchange rate'],['Word of the day','japan.html#word','japanese words quiz kanji'],
@@ -14,7 +14,7 @@ async function load(){if(data)return data;if(loading)return loading;
   return loading=(async()=>{const out=PAGES.map(([t,u,k])=>({g:'PAGES',t,s:'',u,k}));const s=client();
     const jobs=[];
     if(s){jobs.push(s.from('news').select('title,body,tag,date').order('ts',{ascending:false}).limit(200).then(r=>(r.data||[]).forEach(n=>out.push({g:'NEWS',t:n.title,s:(n.date?n.date+' · ':'')+String(n.body||'').slice(0,90),u:'index.html#news',k:n.tag+' '+n.body}))));
-      jobs.push(s.from('photos').select('caption').neq('caption','').limit(300).then(r=>(r.data||[]).forEach(p=>out.push({g:'ALBUM',t:p.caption,s:'Photo',u:'index.html#album',k:''}))));
+      jobs.push(s.from('photos').select('id,caption,place').neq('caption','').limit(300).then(r=>(r.data||[]).forEach(p=>out.push({g:'ALBUM',t:p.caption,s:'Photo',u:'album.html#photo/'+p.id,k:p.place||''}))));
       jobs.push(s.from('jp_items').select('kind,data').in('kind',['spot','diary','word','dest','countdown']).limit(800).then(r=>(r.data||[]).forEach(({kind,data:d})=>{d=d||{};
         if(kind==='spot')out.push({g:'JAPAN',t:d.name,s:(d.status||'Planned')+(d.area?' · '+d.area:''),u:'japan.html#jmapSec',k:(d.note||'')+' '+(d.pref||'')});
         else if(kind==='dest')out.push({g:'JAPAN',t:d.name,s:'Dream place'+(d.kind?' · '+d.kind:''),u:'japan.html#places',k:d.note});
@@ -56,7 +56,7 @@ async function run(){const q=norm(inp.value.trim());if(!data){list.innerHTML='<l
     return h+`<li><a href="${esc(o.u)}" ${o.ext?'target="_blank" rel="noopener"':''} data-i="${i}"><b>${hl(o.t,q)}</b>${o.s?`<small>${esc(o.s)}</small>`:''}</a></li>`}).join(''):'<li class="em">Nothing found. Try another word.</li>';
   list.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>close()));paint()}
 function paint(){list.querySelectorAll('a').forEach((a,i)=>{a.classList.toggle('on',i===sel);if(i===sel)a.scrollIntoView({block:'nearest'})})}
-function open(){build();ov.classList.add('open');inp.value='';run();setTimeout(()=>inp.focus(),30);document.documentElement.style.overflow='hidden'}
+function open(q){build();ov.classList.add('open');inp.value=typeof q==='string'?q:'';run();setTimeout(()=>inp.focus(),30);document.documentElement.style.overflow='hidden'}
 function close(){if(!ov)return;ov.classList.remove('open');document.documentElement.style.overflow=''}
 addEventListener('keydown',e=>{const t=e.target,typing=t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
   if((e.key==='k'&&(e.ctrlKey||e.metaKey))||(e.key==='/'&&!typing)){e.preventDefault();open()}});

@@ -6,6 +6,18 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>ANIME · フィルゾ WEB</title>
+<!-- link preview -->
+<meta name="description" content="What Fhirzo is watching right now, favourites, tier list and stats — synced live from MyAnimeList.">
+<meta property="og:site_name" content="フィルゾ WEB · @fhirzo">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ANIME · フィルゾ WEB">
+<meta property="og:description" content="What Fhirzo is watching right now, favourites, tier list and stats — synced live from MyAnimeList.">
+<meta property="og:url" content="https://fhirzo.dpdns.org/anime.html">
+<meta property="og:image" content="https://fhirzo.dpdns.org/og-anime.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff3131">
+<!-- /link preview -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700;900&family=Mr+Dafoe&display=swap" rel="stylesheet">
@@ -110,7 +122,7 @@ main{border-right:20px solid #000;min-height:100vh}
   <nav class="tabs" aria-label="Sections">
     <a href="index.html" style="--i:0"><span>HOME</span></a>
     <a href="index.html#news" style="--i:1"><span>NEWS</span></a>
-    <a href="index.html#album" style="--i:2"><span>ALBUM</span></a>
+    <a href="album.html" style="--i:2"><span>ALBUM</span></a>
     <a href="anime.html" class="on" aria-current="page" style="--i:3"><span>ANIME</span></a>
     <a href="japan.html" style="--i:4"><span>JAPAN</span></a>
     <button class="snd" id="sndBtn" aria-pressed="true" aria-label="Toggle click sounds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>SOUND ON</span></button>
@@ -326,7 +338,7 @@ main{border-right:20px solid #000;min-height:100vh}
 <aside class="rail" id="rail" aria-label="Menu">
   <button class="x" id="railX" aria-label="Close menu">×</button>
   <p class="vmenu" aria-hidden="true">MENU<span class="script">Contents</span></p>
-  <nav><a href="index.html">HOME</a><a href="index.html#news">NEWS</a><a href="index.html#album">ALBUM</a><a href="anime.html" class="on" aria-current="page">ANIME</a><a href="japan.html">JAPAN</a></nav>
+  <nav><a href="index.html">HOME</a><a href="index.html#news">NEWS</a><a href="album.html">ALBUM</a><a href="anime.html" class="on" aria-current="page">ANIME</a><a href="japan.html">JAPAN</a></nav>
   <div class="soc"><h3>SOCIALS</h3><div>
     <a id="ig" href="https://www.instagram.com/fhirzo" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a>
     <a id="xx" href="https://x.com/fhirzo" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 2.5h3.3l-7.2 8.2 8.4 11h-6.6l-5.2-6.8-5.9 6.8H1.3l7.7-8.8L1 2.5h6.8l4.7 6.2 5.3-6.2zm-1.2 17.3h1.8L6.6 4.3H4.6l12 15.5z"/></svg></a>
@@ -362,7 +374,7 @@ body.isowner .fab{display:grid}.fab:hover{background:var(--red);transform:transl
   <div class="fmq" aria-hidden="true"><div id="fmq"></div></div>
   <div class="fin">
     <img src="logo.png" alt="フィルゾ">
-    <nav aria-label="Footer"><a href="index.html">HOME</a><a href="index.html#news">NEWS</a><a href="index.html#album">ALBUM</a><a href="anime.html">ANIME</a><a href="japan.html">JAPAN</a></nav>
+    <nav aria-label="Footer"><a href="index.html">HOME</a><a href="index.html#news">NEWS</a><a href="album.html">ALBUM</a><a href="anime.html">ANIME</a><a href="japan.html">JAPAN</a></nav>
     <div class="soc"><div>
       <a id="ig2" href="https://www.instagram.com/fhirzo" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a>
       <a id="xx2" href="https://x.com/fhirzo" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 2.5h3.3l-7.2 8.2 8.4 11h-6.6l-5.2-6.8-5.9 6.8H1.3l7.7-8.8L1 2.5h6.8l4.7 6.2 5.3-6.2zm-1.2 17.3h1.8L6.6 4.3H4.6l12 15.5z"/></svg></a>
