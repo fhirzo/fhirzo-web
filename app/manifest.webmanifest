@@ -1,0 +1,23 @@
+{
+  "name": "フィルゾ Admin",
+  "short_name": "フィルゾ",
+  "description": "Fhirzo's private dashboard and toolbox.",
+  "id": "../admin.html",
+  "start_url": "../admin.html?app=1",
+  "scope": "../",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "New post", "url": "../admin.html#news", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Add photos", "url": "../admin.html#photos", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Toolbox", "url": "../tools.html", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Video links", "url": "../tools.html#vlink", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+  ]
+}
