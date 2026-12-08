@@ -20,6 +20,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Keep Supabase awake
+        run: node scripts/keepalive.mjs
+        continue-on-error: true
       - name: Fetch MyAnimeList data
         run: node scripts/fetch-mal.mjs
         continue-on-error: true
