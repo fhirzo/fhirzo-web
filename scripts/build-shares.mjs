@@ -112,7 +112,7 @@ try {
     const meta = [fmtDate(p.taken), p.place ? '📍 ' + p.place : '', catName(p.cat)].filter(Boolean).join('  ·  ');
     files[code(p.id) + '.html'] = redirectPage({
       title: short(p.caption, 90) || 'Photo from Fhirzo’s album', desc: meta || 'From the フィルゾ WEB album',
-      image: pub(p.path), url: `${BASE}/p/${code(p.id)}`, type: 'website', target: `../index.html#photo/${p.id}`,
+      image: pub(p.path), url: `${BASE}/p/${code(p.id)}`, type: 'website', target: `../album.html#photo/${p.id}`,
     });
   }
   status.photos = Object.keys(files);
