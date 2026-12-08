@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>ADMIN · フィルゾ WEB</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="app/manifest.webmanifest">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="フィルゾ">
+<link rel="apple-touch-icon" href="app/apple-icon-180.png">
+<script>try{sessionStorage.setItem('fz-intro','1')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700;900&family=Mr+Dafoe&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loud, playful band-poster energy; a student's personal fan site.
+   IDEA: an anime band's official site — tabbed header, side MENU rail, stamped tags.
+   PICTURE: the profile spread (avatar, name block, tags) + the character on the rail.
+   COLOUR and TYPE: white field, black slabs, #ff3131 accent, #838484 quiet grey; Barlow 900 + a signature script.
+   LAYOUT: main column with black tab bar, sticky right rail with vertical MENU, black footer. */
+@font-face{font-family:'Mistrully';src:url(fonts/Mistrully.ttf) format('truetype');font-display:swap}
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+:root{--red:#ff3131;--ink:#000;--bg:#fff;--grey:#838484;--script:'Mistrully','Mr Dafoe',cursive;--rail:min(380px,26vw)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.b9{font-family:Barlow,sans-serif;font-weight:900;line-height:1.05;margin:0}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+button,input,select,textarea{color:#000}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.script{font-family:var(--script);color:var(--red);font-weight:400;line-height:1}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+body:not(.go) .shell,body:not(.go) .shell *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+<style>html.fz-in::after{content:"";position:fixed;inset:0;background:#000;z-index:299;animation:fzSafe 0s 1.6s forwards}@keyframes fzSafe{to{visibility:hidden}}</style>
+<script>try{if(sessionStorage.getItem('fz-trans')==='1')document.documentElement.classList.add('fz-in')}catch(e){}</script>
+<script src="fx.js" defer></script>
+<style>
+/* ===== ADMIN DASHBOARD LAYOUT ===== */
+body.adminpg{background:#f3f3f3}
+body.adminpg .shell,body.adminpg footer,body.adminpg #top,body.adminpg .fab,body.adminpg #intro,body.adminpg .fzday{display:none!important}
+body.adminpg #admin{position:static!important;display:block!important;background:#f3f3f3;min-height:100vh;padding:0!important;animation:none!important}
+#admin .panel{width:100%;max-width:none;max-height:none;overflow:visible;border-top:0;display:grid;grid-template-columns:250px minmax(0,1fr);align-items:start;min-height:100vh;background:#f3f3f3;animation:none!important;transform:none!important}
+#admin .panel>.close{display:none}
+#admin .panel>header{grid-column:1;grid-row:1/span 40;position:sticky;top:0;height:100vh;overflow:auto;background:#000;color:#fff;padding:20px 12px 20px;display:flex;flex-direction:column;gap:16px;border:0;margin:0}
+#admin .panel>header h2{display:flex;align-items:center;gap:10px;font:900 18px Barlow;letter-spacing:.16em;color:#838484;padding:0 8px}
+#admin .panel>header h2 img{height:26px;filter:invert(1)}
+#admin .ptabs{flex-direction:column;flex-wrap:nowrap;gap:2px}
+#admin .ptabs button,#admin .ptabs a{display:flex;align-items:center;gap:10px;text-align:left;background:none;color:#ddd;border:0;border-left:4px solid transparent;font:900 15px Barlow;letter-spacing:.06em;padding:11px 12px;min-height:42px;text-decoration:none}
+#admin .ptabs button:hover,#admin .ptabs a:hover{background:#1a1a1a;color:#fff}
+#admin .ptabs button.on{background:#1d0c0c;color:#fff;border-left-color:var(--red)}
+#admin .ptabs .sep{height:1px;background:#262626;margin:8px 0}
+#admin .ptabs .badge{margin-left:auto;background:var(--red);color:#fff;font:900 11px Barlow;padding:2px 7px;border-radius:999px}
+#admin .ptabs #logout{margin:6px 0 0!important;color:#838484}
+#admin .pane{grid-column:2;padding:clamp(18px,3vw,44px);max-width:1150px;width:100%}
+#admin .pane .ph{font:900 clamp(38px,4.4vw,64px)/1 Barlow;letter-spacing:-.01em;margin:0 0 22px;display:flex;align-items:baseline;gap:12px}
+#admin .pane .ph::after{content:"";flex:1;height:4px;background:#000;align-self:center}
+#admin #pLogin{max-width:520px}
+.sub{font:900 18px Barlow;letter-spacing:.1em;margin:30px 0 12px}
+.card{background:#fff;border:3px solid #000;padding:18px 20px;margin-bottom:18px;box-shadow:6px 6px 0 #000}
+.ovgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:14px}
+.ovc{display:block;background:#fff;border:3px solid #000;padding:16px 18px;text-decoration:none;color:#000;box-shadow:6px 6px 0 #000;transition:transform .2s,box-shadow .2s;cursor:default}
+a.ovc{cursor:pointer}a.ovc:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--red)}
+.ovc b{display:block;font:900 clamp(40px,4vw,58px)/1 Barlow}
+.ovc span{display:block;font:900 12px Barlow;letter-spacing:.14em;color:#838484;margin-top:4px}
+.ovc small{display:block;font:700 13px Barlow;color:#555;margin-top:4px}
+.ovc.alert b{color:var(--red)}
+.meter{display:block;height:10px;background:#e5e5e5;margin-top:8px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:#000;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.meter.big{height:16px;border:2px solid #000;background:repeating-linear-gradient(-45deg,#fff 0 6px,#eee 6px 12px)}
+.meter i.warn{background:var(--red)}
+.meterrow{display:flex;justify-content:space-between;font:900 13px Barlow;letter-spacing:.1em;margin-top:14px}
+.qa{display:flex;flex-wrap:wrap;gap:8px}
+.qa button,.qa a{background:#000;color:#fff;border:0;border-bottom:4px solid var(--red);font:900 14px Barlow;letter-spacing:.05em;padding:12px 16px 9px;text-decoration:none;transition:transform .2s,background .2s}
+.qa button:hover,.qa a:hover{background:var(--red);transform:translateY(-2px)}
+.alist{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.alist li{display:flex;gap:12px;align-items:center;background:#fff;border:2px solid #000;padding:10px 12px;flex-wrap:wrap}
+.alist li .t{flex:1 1 260px;min-width:0}.alist li .t b{display:block;font:900 17px/1.2 Barlow}.alist li .t small{color:#777;font-weight:700}
+.alist li .t p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.alist li .b{display:flex;gap:6px;flex-wrap:wrap}
+.alist button,.alist a.sm{background:#fff;color:#000;border:2px solid #000;font:900 12px Barlow;letter-spacing:.06em;padding:6px 10px;text-decoration:none}
+.alist button:hover,.alist a.sm:hover{background:#000;color:#fff}
+.alist button.ok{background:#0a7a2f;color:#fff;border-color:#0a7a2f}.alist button.dl:hover{background:var(--red);border-color:var(--red)}
+.tagw{font:900 11px Barlow;letter-spacing:.1em;padding:3px 7px;background:#ffd400}.tags2{font:900 11px Barlow;letter-spacing:.1em;padding:3px 7px;background:#000;color:#fff}
+.chipb{background:#fff;border:2px solid #000;font:900 13px Barlow;padding:8px 12px;letter-spacing:.06em}.chipb.on{background:#000;color:#fff}
+.gbtools{display:flex;gap:6px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-top:14px}
+.pcard{position:relative;background:#000;aspect-ratio:16/9;overflow:hidden;border:3px solid transparent}
+.pcard.feat{border-color:#ffd400}
+.pcard img{width:100%;height:100%;object-fit:cover;display:block;opacity:.92}
+.pcard .pb{position:absolute;inset:auto 0 0 0;display:flex;gap:4px;padding:5px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.pcard .pb button,.pcard .pb a{flex:1;background:rgba(255,255,255,.92);border:0;font:900 11px Barlow;padding:5px 0;text-align:center;text-decoration:none;color:#000}
+.pcard .pb button:hover,.pcard .pb a:hover{background:var(--red);color:#fff}
+.pcard .cap{position:absolute;top:0;left:0;right:0;padding:5px 7px;font:700 11px Barlow;color:#fff;background:linear-gradient(rgba(0,0,0,.7),transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ck{display:flex;gap:8px;align-items:center;font:700 15px Barlow;margin:8px 0 14px}.ck input{width:auto;margin:0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.steps div{border:2px solid #000;padding:12px}.steps p{margin:6px 0 0;font-size:15px}
+.mtop{position:sticky;top:0;z-index:3;display:none}
+@media(max-width:860px){
+  #admin .panel{grid-template-columns:1fr}
+  #admin .panel>header{grid-row:auto;position:sticky;top:0;z-index:5;height:auto;flex-direction:row;align-items:center;padding:8px;gap:8px;overflow:visible}
+  #admin .panel>header h2 span{display:none}
+  #admin .panel>header h2{flex:0 0 auto;padding:0 4px}#admin .panel>header h2 img{height:20px}
+  #admin .ptabs{flex-direction:row;overflow-x:auto;flex:1;scrollbar-width:none}
+  #admin .ptabs button,#admin .ptabs a{flex:0 0 auto;white-space:nowrap;border-left:0;border-bottom:3px solid transparent;padding:8px 10px;min-height:38px;font-size:13px}
+  #admin .ptabs button.on{border-bottom-color:var(--red)}
+  #admin .ptabs .sep{display:none}
+  #admin .pane{grid-column:1}
+}
+</style>
+</head>
+<body class="adminpg">
+
+<style>
+#intro{position:fixed;inset:0;z-index:100;background:#000;color:#fff;overflow:hidden;transition:background 0s .5s}
+#intro.clear{background:transparent}
+#intro.clear>:not(.islash){visibility:hidden}
+.istr{position:absolute;inset:26% 0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.istr i{height:2px;background:#2a2a2a;transition:background .3s}
+.istr.hit i{animation:vib .45s ease-out}
+.istr.hit i:nth-child(2n){animation-delay:.04s}
+.istr.red i{background:var(--red)}
+@keyframes vib{20%{transform:translateY(3px) scaleY(2)}45%{transform:translateY(-2px)}70%{transform:translateY(1px)}}
+.ic{position:absolute;margin:0;font:900 14px/1 Barlow;letter-spacing:.25em}
+.ic.tl{top:26px;left:28px}.ic.tr{top:26px;right:28px;color:var(--red)}.ic.br{bottom:26px;right:28px;color:var(--grey)}
+.ilogo{position:absolute;left:50%;top:44%;width:min(70vw,580px);aspect-ratio:949/240;transform:translate(-50%,-50%)}
+.ilogo i{position:absolute;inset:0;background:#fff;-webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat;clip-path:inset(0 calc(100% - var(--p,0%)) 0 0)}
+.ilogo i.r{background:var(--red);opacity:0}
+.ilogo.slam{animation:slamk .5s cubic-bezier(.2,1.6,.4,1)}
+.ilogo.slam i.r{animation:glitch .9s steps(2) 2}
+@keyframes wipe{to{clip-path:inset(0 0 0 0)}}
+@keyframes slamk{0%{transform:translate(-50%,-50%) scale(1.35)}60%{transform:translate(-50%,-50%) scale(.96) rotate(-1deg)}100%{transform:translate(-50%,-50%)}}
+@keyframes glitch{0%{opacity:.9;transform:translate(-8px,4px)}25%{opacity:.9;transform:translate(6px,-3px)}50%{opacity:0}75%{opacity:.8;transform:translate(-3px,-5px)}100%{opacity:0}}
+.inum{position:absolute;left:18px;bottom:-.14em;font:900 clamp(110px,22vw,340px)/1 Barlow;color:transparent;-webkit-text-stroke:2px var(--red);letter-spacing:-.03em;pointer-events:none}
+.ienter{position:absolute;left:50%;top:calc(44% + min(13vw,110px));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:14px}
+#iGo{position:relative;background:var(--red);color:#fff;border:0;font:900 clamp(26px,3vw,38px)/1 Barlow;letter-spacing:.12em;padding:18px 46px 15px;animation:pop .4s}
+#iGo::after{content:"";position:absolute;inset:0;border:3px solid var(--red);animation:ring 1.4s ease-out infinite}
+#iGo:hover{background:#fff;color:#000}
+@keyframes ring{to{inset:-16px;opacity:0}}
+#iMute{background:none;border:0;color:var(--grey);font:700 13px Barlow;letter-spacing:.2em;text-decoration:underline;padding:10px;min-height:44px}
+#iMute:hover{color:#fff}
+.islash{position:absolute;inset:0;pointer-events:none}
+.islash b{position:absolute;top:-20%;bottom:-20%;left:-20%;width:150vw;transform:translateX(-130%) skewX(-18deg)}
+.islash b:nth-child(1){background:var(--red)}.islash b:nth-child(2){background:#fff}.islash b:nth-child(3){background:#000}
+#intro.leave .islash b{animation:sweep .95s cubic-bezier(.7,0,.25,1) forwards}
+#intro.leave .islash b:nth-child(2){animation-delay:.07s}#intro.leave .islash b:nth-child(3){animation-delay:.14s}
+@keyframes sweep{to{transform:translateX(130%) skewX(-18deg)}}
+</style>
+<div id="intro" role="dialog" aria-label="Loading">
+  <div class="istr" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <p class="ic tl">FHIRZO WEB</p><p class="ic tr" id="iStat">LOADING</p><p class="ic br">© @fhirzo</p>
+  <div class="ilogo" aria-hidden="true"><i></i><i class="r"></i></div>
+  <div class="inum" id="iNum" aria-hidden="true">000</div>
+  <div class="ienter" id="iEnter" hidden><button id="iGo">ENTER</button><button id="iMute">ENTER WITHOUT SOUND</button></div>
+  <div class="islash" aria-hidden="true"><b></b><b></b><b></b></div>
+</div>
+
+<style>
+.shell{display:grid;grid-template-columns:minmax(0,1fr) var(--rail)}
+main{border-right:20px solid #000;min-height:100vh}
+.tabs{display:flex;background:#000;height:80px;position:sticky;top:0;z-index:20}
+.tabs a{position:relative;flex:0 1 230px;display:grid;place-items:center;color:#fff;text-decoration:none;font:900 clamp(22px,2.6vw,46px)/1 Barlow;border-right:1px solid #333;overflow:hidden;transform:translateY(-100%);animation:drop .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*.09s + var(--start,0s))}
+.tabs a span{position:relative;z-index:1}
+.tabs a::before{content:"";position:absolute;inset:0;background:var(--red);transform:scaleY(0);transform-origin:bottom;transition:transform .35s cubic-bezier(.7,0,.2,1)}
+.tabs a:hover::before{transform:scaleY(1)}
+.tabs a.on{overflow:visible}
+.tabs a.on::before{transform:none}
+.tabs a.on::after{content:"";position:absolute;bottom:-16px;left:50%;margin-left:-11px;border:11px solid transparent;border-top:9px solid var(--red);border-bottom:0;height:0}
+.snd{margin-left:auto;display:flex;align-items:center;gap:8px;background:#000;color:#fff;border:0;border-left:1px solid #333;padding:0 20px;font:900 14px Barlow;letter-spacing:.08em;transition:background .2s}
+.snd:hover{background:var(--red)}.snd svg{width:22px;height:22px}.snd .w{transition:opacity .2s}.snd.off .w{opacity:0}.snd.off{color:var(--grey)}
+.tabs .burger{display:none;background:var(--red);color:#fff;border:0;padding:0 22px;font:900 20px Barlow}
+@keyframes drop{to{transform:none}}
+.wrap{padding:0 clamp(18px,3vw,56px)}
+.logo{display:flex;align-items:flex-end;gap:10px;padding:38px 0 34px;border-bottom:2px solid var(--grey)}
+.logo img{height:clamp(48px,7vw,86px);width:auto;clip-path:inset(0 100% 0 0);animation:wipe .8s cubic-bezier(.7,0,.2,1) forwards;animation-delay:calc(var(--start,0s) + .3s)}
+.logo b{font:900 clamp(22px,2.6vw,40px)/.9 Barlow;opacity:0;animation:pop .5s forwards;animation-delay:calc(var(--start,0s) + 1s)}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+<div class="shell">
+<main>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#home" class="on" style="--i:0"><span>HOME</span></a>
+    <a href="#news" style="--i:1"><span>NEWS</span></a>
+    <a href="album.html" style="--i:2"><span>ALBUM</span></a>
+    <a href="anime.html" style="--i:3"><span>ANIME</span></a>
+    <a href="japan.html" style="--i:4"><span>JAPAN</span></a>
+    <button class="snd" id="sndBtn" aria-pressed="true" aria-label="Toggle click sounds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>SOUND ON</span></button>
+    <button class="burger" id="burger" aria-label="Open menu">MENU</button>
+  </nav>
+  <div class="wrap">
+    <header class="logo" id="home"><img src="logo.png" alt="フィルゾ" width="949" height="240"><b>WEB</b></header>
+
+<style>
+.profile{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.15fr) minmax(0,1.2fr);gap:clamp(20px,3vw,56px);align-items:center;padding:clamp(36px,5vw,72px) 0;border-bottom:2px solid var(--grey)}
+.avatar{aspect-ratio:1;border:10px solid #000;border-radius:50%;overflow:hidden;position:relative;background:#fff radial-gradient(#000 1.3px,transparent 1.6px) 0 0/9px 9px;display:grid;place-items:center;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.avatar:hover{transform:rotate(-6deg) scale(1.03)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar .ph{background:#fff;padding:14px 18px;border:4px solid #000;width:62%}
+.avatar .ph img{height:auto}
+.lbl{font:900 clamp(22px,2vw,32px)/1 Barlow;margin:0 0 6px}
+.name{position:relative;padding-left:34px}
+.name .script{position:absolute;left:-10px;top:30px;writing-mode:vertical-rl;font-size:46px}
+.nbox{display:inline-block;background:#000;color:#fff;border-bottom:5px solid var(--red);padding:18px clamp(28px,4vw,74px) 14px;text-align:center;transition:transform .3s,box-shadow .3s}
+.nbox:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--red)}
+.nbox h1{font-size:clamp(34px,3.6vw,54px)}
+.nbox small{display:block;color:var(--grey);font-size:19px;letter-spacing:.12em}
+.tags{display:flex;flex-wrap:wrap;gap:8px 10px;margin:0 0 26px;padding:0;list-style:none}
+.tags li{background:#000;color:#fff;font:900 clamp(17px,1.6vw,27px)/1 Barlow;padding:10px 12px 8px;border-bottom:4px solid var(--red);transition:transform .25s cubic-bezier(.3,1.8,.5,1),background .2s;opacity:0;animation:pop .45s forwards;animation-delay:calc(var(--start,0s) + 1.1s + var(--i)*.06s)}
+.tags li:hover{transform:translateY(-5px) rotate(-2deg);background:var(--red);border-color:#000}
+.welcome .script{font-size:clamp(40px,3.9vw,66px);white-space:nowrap;text-align:right;margin:0 0 .3em;clip-path:inset(-20% 100% -20% 0);transition:clip-path 1.4s cubic-bezier(.6,0,.2,1) .3s}
+.welcome.in .script{clip-path:inset(-20% -5% -20% 0)}
+.welcome p{margin:0 0 1.2em;text-align:justify;font-weight:400;font-size:clamp(16px,1.35vw,21px);letter-spacing:.02em}
+@media(max-width:1180px){.profile{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.welcome{grid-column:1/-1}}
+@media(max-width:600px){.profile{grid-template-columns:1fr;justify-items:start}.avatar{width:min(68vw,280px);justify-self:center}.welcome .script{text-align:left}}
+</style>
+    <section class="profile" aria-label="Profile">
+      <div class="avatar rv" id="avatar"><div class="ph"><img src="logo.png" alt="フィルゾ avatar"></div></div>
+      <div class="rv" style="--d:.1s">
+        <div class="name"><span class="script" aria-hidden="true">Name</span>
+          <p class="lbl">NAME</p>
+          <div class="nbox"><h1>FHIRZO</h1><small>フィルゾ</small></div>
+        </div>
+        <p class="lbl" style="margin-top:30px">PROFILE</p>
+        <ul class="tags"><li style="--i:0">17</li><li style="--i:1">6 JAN</li><li style="--i:2">166cm</li><li style="--i:3">MALAYSIA</li></ul>
+        <p class="lbl">HOBBY</p>
+        <ul class="tags"><li style="--i:4">MUSIC</li><li style="--i:5">ANIME</li><li style="--i:6">CODING</li><li style="--i:7">CULTURE</li></ul>
+      </div>
+      <div class="welcome rv" style="--d:.2s">
+        <p class="script">Welcome to my web!</p>
+        <p>Hi! Welcome to my little web. People call me fhirzo, a Malaysian student currently working towards SPM 2026. I'm interested in technology, aviation, Japan, Japanese language &amp; culture, and of course anime.</p>
+        <p>I'm currently learning Japanese and hope to continue my studies in Japan in the future.</p>
+      </div>
+    </section>
+    <section class="nowstrip" aria-label="What I'm up to">
+      <div class="cur rv"><p class="lbl">CURRENTLY</p><ul id="curList"><li class="ld">Loading…</li></ul></div>
+      <div class="np rv" style="--d:.1s" id="np" hidden>
+        <div class="npart" id="npArt"></div>
+        <div class="npt"><p class="lbl"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="npLbl">NOW PLAYING</span></p>
+          <a id="npSong" target="_blank" rel="noopener"></a><span id="npArtist"></span><small id="npWhen"></small></div>
+      </div>
+    </section>
+<style>
+.nowstrip{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,2vw,28px);padding:clamp(24px,3vw,40px) 0;border-bottom:2px solid var(--grey)}
+.nowstrip .lbl{margin:0 0 10px}
+.cur ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.cur li{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:baseline;font:900 clamp(17px,1.4vw,22px)/1.2 Barlow;border-bottom:1px dashed #ccc;padding-bottom:7px}
+.cur li span{font:900 12px Barlow;letter-spacing:.16em;color:var(--red)}
+.cur li.ld{display:block;color:var(--grey);border:0}
+.np{display:grid;grid-template-columns:clamp(84px,9vw,120px) 1fr;gap:16px;align-items:center;background:#0b0b0b;color:#fff;padding:14px;box-shadow:8px 8px 0 var(--red);align-self:start}
+.npart{aspect-ratio:1;background:#1c1c1c center/cover;display:grid;place-items:center;font:900 30px Barlow;color:#444}
+.np.on .npart{animation:spinin .8s cubic-bezier(.3,1.5,.5,1)}
+@keyframes spinin{from{transform:rotate(-12deg) scale(.8);opacity:0}}
+.np .lbl{color:var(--grey)!important;display:flex;align-items:center;gap:8px}
+.np.on .lbl{color:var(--red)!important}
+.npt a{display:block;font:900 clamp(20px,1.8vw,28px)/1.1 Barlow;color:#fff;text-decoration:none;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.npt a:hover{color:var(--red)}
+.npt span{display:block;font:700 15px Barlow;color:#ccc;margin-top:3px}
+.npt small{display:block;font:700 12px Barlow;color:var(--grey);margin-top:5px;letter-spacing:.06em}
+.npbar{display:block;height:4px;background:#333;margin-top:6px;max-width:260px}.npbar i{display:block;height:100%;background:var(--red);transition:width 1s linear}
+.eq{display:none;gap:2px;align-items:flex-end;height:14px}.np.on .eq{display:inline-flex}
+.eq i{width:3px;background:var(--red);animation:eq .9s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}.eq i:nth-child(4){animation-delay:-.15s}
+@keyframes eq{from{height:3px}to{height:14px}}
+@media(max-width:760px){.nowstrip{grid-template-columns:1fr}.cur li{grid-template-columns:100px 1fr}}
+</style>
+  </div>
+
+<style>
+.marq{background:var(--red);color:#000;overflow:hidden;white-space:nowrap;padding:12px 0;margin-top:clamp(40px,5vw,70px);transform:rotate(-1.2deg) scale(1.03)}
+.marq div{display:inline-block;font:900 clamp(22px,2.4vw,36px)/1 Barlow;animation:mq 26s linear infinite}
+.marq span{-webkit-text-stroke:1.5px #000;color:transparent}
+@keyframes mq{to{transform:translateX(-50%)}}
+.sec{padding:clamp(48px,6vw,96px) 0 0}
+.shead{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;border-bottom:2px solid var(--grey);padding-bottom:16px;position:relative}
+.shead h2{font-size:clamp(48px,6vw,92px);letter-spacing:-.01em}
+.shead .script{font-size:clamp(40px,4vw,64px);position:relative;z-index:1;margin:0 0 .18em -.55em;transform:rotate(-8deg);white-space:nowrap}
+.shead .act{margin-left:auto;display:flex;gap:8px}
+@media(max-width:600px){.shead .script{margin-left:0;margin-top:-.25em}}
+.btn{background:#000;color:#fff;border:0;border-bottom:4px solid var(--red);padding:12px 18px 9px;font:900 16px/1 Barlow;letter-spacing:.04em;min-height:44px;transition:transform .2s,background .2s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{background:var(--red);transform:translateY(-3px)}
+.btn.red{background:var(--red)}.btn.red:hover{background:#000}
+.btn.ghost{background:#fff;color:#000;border:2px solid #000;border-bottom-width:4px}
+.empty{color:var(--grey);padding:28px 0;font-weight:500}
+.owner{display:none}body.isowner .owner{display:inline-flex}
+</style>
+  <div class="marq" aria-hidden="true"><div id="mq"></div></div>
+
+<style>
+.news{list-style:none;margin:0;padding:0}
+.news li{border-bottom:1px solid #d6d6d6;position:relative}
+.news li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--red);transform:scaleY(0);transition:transform .3s;transform-origin:top}
+.news li:hover::before,.news li.open::before{transform:none}
+.nrow{color:#000;width:100%;display:grid;grid-template-columns:130px auto minmax(0,1fr) 28px;gap:18px;align-items:center;background:none;border:0;text-align:left;padding:20px 8px 20px 22px;transition:padding .3s}
+.news li:hover .nrow{padding-left:30px}
+.nrow time{font:900 18px Barlow;color:var(--grey);white-space:nowrap}
+.chip{background:#000;color:#fff;font:900 13px/1 Barlow;padding:6px 9px 5px;letter-spacing:.06em;border-bottom:3px solid var(--red)}
+.nrow strong{font:700 clamp(17px,1.5vw,21px)/1.35 Barlow}
+.nrow i{font-style:normal;font:900 26px Barlow;transition:transform .3s;color:var(--red)}
+.news li.open .nrow i{transform:rotate(45deg)}
+.nbody{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s}
+.news li.open .nbody{grid-template-rows:1fr}
+.nbody>div{overflow:hidden;padding:0 22px 0 170px}
+.nbody p{margin:0 0 18px;white-space:pre-wrap;font-weight:400;max-width:70ch}
+.nbody img{max-width:min(100%,520px);display:block;margin:0 0 18px;border:4px solid #000}
+.mini{display:flex;gap:8px;margin:0 0 18px}
+.mini button{background:none;border:2px solid #000;font:900 13px Barlow;padding:6px 10px;min-height:36px}
+.mini button:hover{background:#000;color:#fff}
+.mini .del:hover{background:var(--red);border-color:var(--red)}
+@media(max-width:700px){.nrow{grid-template-columns:auto minmax(0,1fr) 24px;gap:6px 12px}.nrow time{grid-column:1}.nrow .chip{grid-column:2;justify-self:start}.nrow strong{grid-column:1/3}.nrow i{grid-row:1/3;grid-column:3}.nbody>div{padding:0 12px 0 22px}}
+</style>
+  <div class="wrap">
+    <section class="sec" id="news">
+      <div class="shead rv"><h2>NEWS</h2><span class="script" aria-hidden="true">Information</span>
+        <div class="act"><button class="btn red owner" data-open="news">+ POST</button></div></div>
+      <ul class="news" id="newsList"></ul>
+      <p class="empty" id="newsEmpty">Loading news…</p>
+      <p><button class="btn" id="newsMore" hidden>VIEW ALL NEWS</button></p>
+    </section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:clamp(10px,1.4vw,18px);margin-top:28px}
+.ph-card{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000;border:0;padding:0;display:block;width:100%}
+.ph-card img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transform:scale(1.02);transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .5s}
+.ph-card:hover img,.ph-card:focus-visible img{filter:none;transform:scale(1.1)}
+.ph-card span{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;font:900 15px/1.2 Barlow;text-align:left;padding:26px 12px 10px;transform:translateY(100%);transition:transform .35s}
+.ph-card:hover span,.ph-card:focus-visible span{transform:none}
+.ph-card::after{content:"";position:absolute;inset:0;border:0 solid var(--red);transition:border-width .25s}
+.ph-card:hover::after{border-width:6px}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.cats button{background:#fff;color:#000;border:2px solid #000;font:900 15px/1 Barlow;text-transform:uppercase;padding:10px 14px 8px;min-height:44px;letter-spacing:.04em;transition:transform .2s cubic-bezier(.3,1.8,.5,1),background .2s,color .2s}
+.cats button:hover{transform:translateY(-3px) rotate(-1.5deg);background:var(--red);color:#fff;border-color:var(--red)}
+.cats button.on{background:#000;color:#fff;box-shadow:0 4px 0 var(--red)}
+.cats small{font-size:12px;color:var(--red);margin-left:7px}
+.ph-card em{display:block;font-style:normal;color:var(--red);font-size:12px;letter-spacing:.12em;margin-bottom:2px}
+.grid .slot{aspect-ratio:16/9;background:repeating-linear-gradient(-45deg,#f1f1f1 0 10px,#fff 10px 20px);border:2px dashed #cfcfcf}
+</style>
+    <section class="sec" id="album">
+      <div class="shead rv"><h2>FEATURED</h2><span class="script" aria-hidden="true">Photographs</span>
+        <div class="act"><button class="btn" id="playAlbum" type="button">▶ SLIDESHOW</button><button class="btn red owner" data-open="photos">+ PHOTOS</button></div></div>
+      <div class="cats" id="cats" role="toolbar" aria-label="Album categories" hidden></div>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="albumEmpty">Loading album…</p>
+      <p class="amore"><a class="btn red" id="albumMore" href="album.html" hidden>VIEW FULL ALBUM →</a></p>
+<style>.amore{margin-top:26px}.amore .btn{font-size:clamp(17px,1.5vw,22px);padding:16px 26px 13px;text-decoration:none;display:inline-flex}</style>
+    </section>
+
+<style>
+.vwrap{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:clamp(16px,2.5vw,32px);margin-top:26px;align-items:start}
+#vmap{position:relative;background:#0b0b0b;border:3px solid #000;aspect-ratio:2/1;overflow:hidden}
+#vmap canvas{position:absolute;inset:0;width:100%;height:100%}
+.vpins{position:absolute;inset:0}
+.vpin{position:absolute;width:var(--s);height:var(--s);transform:translate(-50%,-50%) scale(0);animation:vpop .6s cubic-bezier(.2,1.6,.4,1) forwards;animation-delay:calc(var(--d) + .3s);outline:none}
+.vpin i{position:absolute;inset:0;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px #000,0 0 18px rgba(255,49,49,.8)}
+.vpin::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--red);animation:vring 2.2s ease-out infinite;animation-delay:var(--d)}
+.vpin b{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%) translateY(4px);background:#fff;color:#000;font:900 13px Barlow;white-space:nowrap;padding:5px 8px 4px;border-bottom:3px solid var(--red);opacity:0;pointer-events:none;transition:.2s}
+.vpin:hover b,.vpin:focus b{opacity:1;transform:translateX(-50%)}.vpin:hover,.vpin:focus{z-index:2}
+@keyframes vpop{to{transform:translate(-50%,-50%) scale(1)}}
+@keyframes vring{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.8);opacity:0}}
+.vside .sum{font:500 17px Barlow;margin:0 0 14px}.vside .sum b{font:900 clamp(28px,3vw,40px)/1 Barlow;color:var(--red)}
+.vtop{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.vtop li{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 10px;border:2px solid #000;overflow:hidden}
+.vtop li i{position:absolute;left:0;bottom:0;height:4px;background:var(--red)}
+.vtop span{font:900 13px Barlow;color:var(--grey)}.vtop b{font:900 16px Barlow;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vtop em{font-style:normal;font:900 16px Barlow}
+.vnote{color:var(--grey);font-size:13px;margin:12px 0 0}
+@media(max-width:860px){.vwrap{grid-template-columns:1fr}}
+</style>
+    <section class="sec" id="visitors">
+      <div class="shead rv"><h2>VISITORS</h2><span class="script" aria-hidden="true">Hello world</span></div>
+      <div class="vwrap rv">
+        <div id="vmap" role="img" aria-label="World map of where visitors come from"><canvas></canvas><div class="vpins"></div></div>
+        <div class="vside"><p class="sum" id="vsum">Loading…</p><ol class="vtop" id="vtop"></ol>
+          <p class="vnote">Counted once a day per visitor, by country only — worked out from your device’s time zone. No IP addresses or personal details are stored.</p></div>
+      </div>
+    </section>
+    <section class="sec" id="guestbook">
+      <div class="shead rv"><h2>GUESTBOOK</h2><span class="script" aria-hidden="true">Say hi!</span></div>
+      <div class="gbwrap">
+        <form class="gbform rv" id="gbForm" novalidate>
+          <label>YOUR NAME<input name="gname" maxlength="40" required autocomplete="nickname"></label>
+          <label>MESSAGE<textarea name="gmsg" maxlength="500" rows="4" required placeholder="Leave a message for Fhirzo…"></textarea></label>
+          <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+          <div class="gbrow"><button class="btn red" type="submit">SIGN THE GUESTBOOK</button><span id="gbCount">0 / 500</span></div>
+          <p class="msg" id="gbMsg"></p>
+        </form>
+        <ul class="gblist" id="gbList"></ul>
+      </div>
+    </section>
+    <section class="sec" id="pollSec" hidden>
+      <div class="shead rv"><h2>POLLS</h2><span class="script" aria-hidden="true">Your vote</span>
+        <div class="act"><button class="btn red owner" data-open="polls">+ POLL</button></div></div>
+      <div class="polls" id="pollList"></div>
+    </section>
+<style>
+.gbwrap{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.2fr);gap:clamp(16px,2.6vw,40px);margin-top:26px;align-items:start}
+.gbform{border:3px solid #000;padding:18px;box-shadow:8px 8px 0 var(--red);background:#fff}
+.gbform label{display:block;font:900 13px Barlow;letter-spacing:.08em;margin-bottom:12px}
+.gbform input,.gbform textarea{display:block;width:100%;margin-top:5px;font:500 16px Barlow;padding:10px 12px;border:2px solid #000;border-radius:0;background:#fff;color:#000;resize:vertical}
+.gbform input:focus,.gbform textarea:focus{outline:none;border-color:var(--red);box-shadow:3px 3px 0 var(--red)}
+.gbform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.gbrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.gbrow span{font:700 13px Barlow;color:var(--grey);margin-left:auto}
+.gblist{list-style:none;margin:0;padding:0;display:grid;gap:12px;max-height:620px;overflow:auto;padding-right:4px}
+.gblist li{border-left:6px solid #000;padding:10px 14px;background:#f4f4f4;transform:rotate(var(--r,0deg));transition:transform .25s}
+.gblist li:hover{transform:none;border-color:var(--red)}
+.gblist b{font:900 17px Barlow}.gblist time{font:700 12px Barlow;color:var(--grey);margin-left:8px}
+.gblist p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-weight:400}
+.gblist .none{border:0;background:none;color:var(--grey)}
+@media(max-width:860px){.gbwrap{grid-template-columns:1fr}}
+</style>
+  </div>
+  <div style="height:clamp(60px,8vw,120px)"></div>
+</main>
+
+<style>
+.rail{position:sticky;top:0;height:100vh;overflow:hidden;background:#fff}
+.rail nav{position:absolute;left:clamp(24px,3vw,54px);top:62px;display:flex;flex-direction:column;gap:14px}
+.rail nav a{font:900 clamp(22px,1.7vw,32px)/1.1 Barlow;text-decoration:none;position:relative;width:max-content;transition:transform .25s,color .2s}
+.rail nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:5px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.rail nav a:hover{transform:translateX(6px);color:var(--red)}
+.rail nav a.on::after,.rail nav a:hover::after{transform:none}
+.rail .soc{position:absolute;left:clamp(24px,3vw,54px);top:370px}
+.soc h3{font-size:clamp(22px,1.7vw,30px);margin-bottom:12px}
+.soc div{display:flex;flex-wrap:wrap;gap:10px 14px;max-width:300px}
+.sico{display:block;width:40px;height:40px;object-fit:contain}
+.soc a{display:grid;place-items:center;width:44px;height:44px;transition:transform .3s cubic-bezier(.3,1.8,.5,1),color .2s}
+.soc a:hover{transform:translateY(-4px) rotate(-8deg);color:var(--red)}
+.soc svg{width:40px;height:40px}
+.vmenu{position:absolute;right:0;top:0;writing-mode:vertical-rl;display:flex;align-items:flex-end;font:900 clamp(70px,5.6vw,108px)/.8 Barlow;letter-spacing:-.02em;margin:0;opacity:0;transform:translateY(-40px);animation:pop2 .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--start,0s) + .4s)}
+.vmenu .script{font-family:var(--script);font-weight:400;letter-spacing:0;font-size:clamp(48px,3.6vw,72px);margin-top:-.32em;margin-right:-.12em;transform:rotate(6deg);transform-origin:top center;clip-path:inset(0 -20% 100% -20%);animation:drawv 1.1s cubic-bezier(.6,0,.2,1) forwards;animation-delay:calc(var(--start,0s) + 1.1s)}
+@keyframes drawv{to{clip-path:inset(0 -20% -10% -20%)}}
+@keyframes pop2{to{opacity:1;transform:none}}
+.chara{position:absolute;right:-6%;bottom:-2%;height:66%;max-width:none;transform:translateX(110%);animation:slide 1s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--start,0s) + .6s)}
+.chara img{height:100%;width:auto;display:block;animation:float 6s ease-in-out infinite 2s}
+.chara.none{right:10px;bottom:16px;height:auto;width:calc(100% - 20px)}
+.stamp{border:6px solid #000;padding:18px;text-align:center;background:var(--red);transform:rotate(-4deg)}
+.stamp img{width:100%;filter:invert(0)}
+.stamp p{margin:8px 0 0;font:900 16px Barlow;letter-spacing:.2em}
+@keyframes slide{to{transform:none}}
+@keyframes float{50%{transform:translateY(-12px) rotate(-1deg)}}
+.rail .x{display:none}
+@media(max-width:1100px){
+ .shell{grid-template-columns:1fr}main{border-right:0}
+ .tabs .burger{display:block}
+ .rail{position:fixed;inset:0 0 0 auto;width:min(380px,88vw);z-index:60;transform:translateX(100%);transition:transform .45s cubic-bezier(.7,0,.2,1);border-left:14px solid #000}
+ .rail.open{transform:none;box-shadow:-30px 0 0 rgba(0,0,0,.4)}
+ .rail .x{display:grid;place-items:center;position:absolute;left:12px;top:12px;width:44px;height:44px;background:#000;color:#fff;border:0;font:900 22px Barlow;z-index:2}
+ .rail nav{top:80px}.rail .soc{top:360px}
+}
+@media(max-width:600px){.snd span{display:none}.snd{padding:0 12px}.tabs{height:60px}.tabs a{flex:1;font-size:clamp(16px,5vw,22px)}.tabs a:not(.on){display:none}.tabs .burger{padding:0 14px;font-size:16px}.tabs a.on::after{bottom:-12px}}
+</style>
+<aside class="rail" id="rail" aria-label="Menu">
+  <button class="x" id="railX" aria-label="Close menu">×</button>
+  <p class="vmenu" aria-hidden="true">MENU<span class="script">Contents</span></p>
+  <nav><a href="#home" class="on">HOME</a><a href="#news">NEWS</a><a href="album.html">ALBUM</a><a href="anime.html">ANIME</a><a href="japan.html">JAPAN</a></nav>
+  <div class="soc"><h3>SOCIALS</h3><div>
+    <a id="ig" href="https://www.instagram.com/fhirzo" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a>
+    <a id="xx" href="https://x.com/fhirzo" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 2.5h3.3l-7.2 8.2 8.4 11h-6.6l-5.2-6.8-5.9 6.8H1.3l7.7-8.8L1 2.5h6.8l4.7 6.2 5.3-6.2zm-1.2 17.3h1.8L6.6 4.3H4.6l12 15.5z"/></svg></a>
+  </div></div>
+  <div class="chara none" id="chara"><div class="stamp"><img src="logo.png" alt=""><p>FHIRZO WEB</p></div></div>
+</aside>
+</div>
+
+<style>
+footer{background:#000;color:#fff;overflow:hidden}
+.fmq{white-space:nowrap;border-bottom:1px solid #333;padding:22px 0}
+.fmq div{display:inline-block;font:900 clamp(48px,7vw,120px)/1 Barlow;animation:mq 40s linear infinite reverse}
+.fmq span{color:transparent;-webkit-text-stroke:2px var(--red)}
+.fin{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.fin img{height:52px;filter:invert(1)}
+.fin nav{display:flex;gap:26px;flex-wrap:wrap;justify-content:center}
+.fin nav a{font:900 20px Barlow;text-decoration:none;transition:color .2s}
+.fin nav a:hover{color:var(--red)}
+.fin .soc a{color:#fff}
+.copy{border-top:1px solid #333;padding:18px max(5vw,16px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--grey);font-size:14px}
+.copy b{color:#fff;font-weight:900}
+.copy button{background:none;border:1px solid #444;color:var(--grey);font:700 12px Barlow;padding:6px 10px;letter-spacing:.1em}
+.copy button:hover{border-color:var(--red);color:var(--red)}
+#top{position:fixed;right:calc(var(--rail) + 34px);bottom:24px;width:52px;height:52px;background:var(--red);color:#fff;border:0;font:900 22px Barlow;z-index:30;opacity:0;pointer-events:none;transform:translateY(20px);transition:.3s}
+.fab{position:fixed;left:18px;bottom:24px;z-index:30;width:52px;height:52px;background:#000;color:#fff;display:none;place-items:center;border:3px solid var(--red);transition:transform .25s cubic-bezier(.3,1.8,.5,1),background .2s}
+body.isowner .fab{display:grid}.fab:hover{background:var(--red);transform:translateY(-3px) rotate(-6deg)}.fab svg{width:24px;height:24px}
+#top.show{opacity:1;pointer-events:auto;transform:none}#top:hover{background:#000}
+@media(max-width:1100px){#top{right:18px}}
+@media(max-width:700px){.fin{grid-template-columns:1fr;justify-items:center;text-align:center}}
+</style>
+<footer>
+  <div class="fmq" aria-hidden="true"><div id="fmq"></div></div>
+  <div class="fin">
+    <img src="logo.png" alt="フィルゾ">
+    <nav aria-label="Footer"><a href="#home">HOME</a><a href="#news">NEWS</a><a href="album.html">ALBUM</a><a href="anime.html">ANIME</a><a href="japan.html">JAPAN</a></nav>
+    <div class="soc"><div>
+      <a id="ig2" href="https://www.instagram.com/fhirzo" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a>
+      <a id="xx2" href="https://x.com/fhirzo" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 2.5h3.3l-7.2 8.2 8.4 11h-6.6l-5.2-6.8-5.9 6.8H1.3l7.7-8.8L1 2.5h6.8l4.7 6.2 5.3-6.2zm-1.2 17.3h1.8L6.6 4.3H4.6l12 15.5z"/></svg></a>
+    </div></div>
+  </div>
+  <div class="copy"><span>© <span id="yr">2026</span> <b>@fhirzo</b>. All rights reserved.</span><button data-open="overview">ADMIN</button></div>
+</footer>
+<button id="top" aria-label="Back to top">↑</button>
+<a class="fab" href="tools.html" aria-label="Private toolbox" title="Toolbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="7" width="18" height="13"/><path d="M9 7V4h6v3M3 12h18M10 12v2h4v-2"/></svg></a>
+
+<style>
+.ov{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:16px}
+.ov.open{display:flex;animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+.lb figure{margin:0;max-width:min(1100px,92vw);text-align:center}
+.lb img{max-width:100%;max-height:78vh;border:6px solid #fff;animation:zoom .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes zoom{from{transform:scale(.94);opacity:0}}
+.lb select{margin-left:10px;font:700 14px Barlow;padding:6px 8px;border:2px solid #fff;background:#000;color:#fff;border-radius:0}
+.lb figcaption{color:#fff;font:700 18px Barlow;margin-top:12px}
+.lb button,.panel .close{position:absolute;background:var(--red);color:#fff;border:0;width:52px;height:52px;font:900 24px Barlow}
+.lb button:hover,.panel .close:hover{background:#fff;color:#000}
+.lb .close{top:16px;right:16px}.lb .pv{left:16px;top:50%}.lb .nx{right:16px;top:50%}
+.panel{position:relative;background:#fff;width:min(720px,100%);max-height:92vh;overflow:auto;border-top:10px solid var(--red)}
+.panel .close{top:0;right:0}
+.panel header{background:#000;color:#fff;padding:18px 70px 0 22px}
+.panel header h2{font-size:30px;margin-bottom:14px}
+.ptabs{display:flex;gap:4px;flex-wrap:wrap}
+.ptabs button{background:#222;color:#fff;border:0;font:900 15px Barlow;padding:12px 16px;min-height:44px}
+.ptabs button.on{background:var(--red)}
+.pane{padding:22px;display:none}.pane.on{display:block}
+.pane label{display:block;font:900 14px Barlow;letter-spacing:.06em;margin:0 0 14px}
+.pane input,.pane select,.pane textarea{display:block;width:100%;margin-top:6px;font:500 16px Barlow;padding:11px 12px;border:2px solid #000;border-radius:0;background:#fff}
+.pane textarea{min-height:150px;resize:vertical}
+.pane input:focus,.pane select:focus,.pane textarea:focus{outline:none;border-color:var(--red);box-shadow:4px 4px 0 var(--red)}
+.catman{border:2px solid #000;padding:14px;margin:0 0 20px;background:#fafafa}
+.catman .h{font:900 14px Barlow;letter-spacing:.06em;margin:0 0 8px}
+.addrow{display:flex;gap:8px}.addrow input{margin:0;flex:1}
+#catList{list-style:none;margin:12px 0 10px;padding:0;display:flex;flex-direction:column;gap:6px}
+#catList li{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #ddd;padding:6px 6px 6px 12px}
+#catList li span{font:900 16px Barlow;text-transform:uppercase}#catList li small{color:var(--grey);margin-right:auto}
+#catList .cdel{background:none;border:2px solid #000;font:900 12px Barlow;padding:6px 10px;min-height:36px}#catList .cdel:hover{background:var(--red);border-color:var(--red);color:#fff}
+.pane input,.pane select,.pane textarea{color:#000}
+.avrow{display:flex;gap:16px;align-items:center;margin-bottom:14px}.avprev{width:84px;height:84px;border-radius:50%;border:4px solid #000;overflow:hidden;flex:none;background:#eee}.avprev img{width:100%;height:100%;object-fit:cover}
+.pane textarea[rows]{min-height:0}
+.slist{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:6px}
+.slist li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;border:2px solid #000;padding:6px 6px 6px 8px}
+.slist .sic{width:40px;height:40px;display:grid;place-items:center;color:#000}.slist .sic svg,.slist .sic .sico{width:32px;height:32px}
+.slist b{display:block;font:900 15px Barlow}.slist small{display:block;color:var(--grey);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slist .acts{display:flex;gap:4px}.slist .acts button{background:none;border:2px solid #000;font:900 12px Barlow;min-width:34px;min-height:34px;padding:0 8px}
+.slist .acts button:hover{background:#000;color:#fff}.slist .acts .del:hover{background:var(--red);border-color:var(--red)}
+.sadd{border:2px solid #000;padding:14px;background:#fafafa}.sadd .h{font:900 14px Barlow;letter-spacing:.06em;margin:0 0 10px}
+.pane label.chk{display:flex;align-items:center;gap:8px;font:700 14px Barlow;letter-spacing:0;margin:0 0 14px}.pane label.chk input{display:inline-block;width:20px;height:20px;margin:0;accent-color:var(--red)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hint{color:var(--grey);font-size:14px;margin:-6px 0 14px}
+.msg{font:700 15px Barlow;margin:12px 0 0;min-height:1.4em}.msg.err{color:var(--red)}
+.prev{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 14px}.prev img{width:72px;height:72px;object-fit:cover;border:2px solid #000}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
+</style>
+<style>
+/* reactions */
+.rx{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.rx button{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid #000;border-radius:999px;padding:4px 11px 3px;font:900 14px Barlow;color:#000;min-height:34px;transition:transform .2s cubic-bezier(.3,1.8,.5,1),background .2s,border-color .2s}
+.rx button span{font-size:17px;line-height:1}
+.rx button:hover{transform:translateY(-2px)}
+.rx button.on{background:#000;color:#fff;border-color:var(--red);box-shadow:2px 2px 0 var(--red)}
+.rx button.pop span{animation:rxpop .5s cubic-bezier(.3,1.8,.5,1)}
+@keyframes rxpop{40%{transform:scale(1.7) rotate(-12deg)}}
+.rx button b{min-width:1ch}
+.lb .rx{justify-content:center}.lb .rx button{position:static;width:auto;height:auto;border-radius:999px;font:900 14px Barlow;background:#111;color:#fff;border:2px solid #444}.lb .rx button:hover{background:#222;color:#fff}.lb.show #lbRx,.lb.show #lbCat,.lb.show .lbshare{display:none}
+.lb .lbshare{position:static;width:auto;height:auto;margin-top:10px;padding:8px 14px;font:900 13px Barlow;letter-spacing:.08em;background:#fff;color:#000}.lb .lbshare:hover{background:var(--red);color:#fff}.lb .rx button.on{background:var(--red);border-color:#fff;box-shadow:none}
+/* news extras */
+.nbody .gal{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.nbody .gal img{width:110px;height:68px;object-fit:cover;border:2px solid #000;cursor:zoom-in}
+.nbody .openp{display:inline-flex;gap:6px;font:900 14px Barlow;letter-spacing:.08em;color:#000;text-decoration:none;border-bottom:3px solid var(--red);padding-bottom:2px;margin-top:6px}
+.nbody .openp:hover{color:var(--red)}
+.nbody .shr{background:none;border:0;border-bottom:3px solid #000;margin-left:14px;cursor:pointer;padding:0 0 2px}
+.nimgs{display:flex;flex-wrap:wrap;gap:6px;margin:-6px 0 14px}
+.nimgs label{position:relative;width:80px;height:56px;margin:0;cursor:pointer}
+.nimgs img{width:100%;height:100%;object-fit:cover;border:2px solid #000;display:block}
+.nimgs input{position:absolute;opacity:0}.nimgs span{position:absolute;top:2px;right:2px;background:#000;color:#fff;font:900 11px Barlow;padding:2px 5px}
+.nimgs input:checked+img{opacity:.25;border-color:var(--red)}.nimgs input:checked~span{background:var(--red)}
+/* post reader */
+#postOv{position:fixed;inset:0;z-index:85;background:#fff;overflow:auto;display:none;overscroll-behavior:contain}
+#postOv.open{display:block;animation:postin .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes postin{from{opacity:0;transform:translateY(30px)}}
+.pbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;background:#000;color:#fff;padding:0 0 0 clamp(16px,3vw,40px);height:64px}
+.pbar img{height:26px;filter:invert(1)}
+.pbar .sp{flex:1}
+.pbar button,.pbar a{background:none;border:0;border-left:1px solid #333;color:#fff;font:900 14px Barlow;letter-spacing:.1em;height:100%;padding:0 20px;text-decoration:none;display:flex;align-items:center}
+.pbar button:hover,.pbar a:hover{background:var(--red)}
+.pbar .x{background:var(--red);font-size:24px;padding:0 22px}
+.pwrap2{max-width:820px;margin:0 auto;padding:clamp(28px,5vw,70px) clamp(16px,3vw,32px) 90px}
+.pmeta{display:flex;gap:10px;align-items:center;font:900 16px Barlow;color:var(--grey)}
+.pmeta .chip{background:var(--red);color:#fff;padding:5px 10px 4px;font-size:13px;letter-spacing:.1em}
+.pwrap2 h1{font:900 clamp(36px,5.6vw,72px)/1.02 Barlow;margin:14px 0 26px;letter-spacing:-.01em}
+.pcover{width:100%;border:4px solid #000;box-shadow:12px 12px 0 var(--red);display:block;margin-bottom:34px}
+.ptext p{font:400 clamp(17px,1.4vw,20px)/1.75 Barlow;margin:0 0 1.1em;white-space:pre-wrap;overflow-wrap:anywhere}
+.ptext a{color:var(--red);font-weight:700}
+.pgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px;margin:26px 0}
+.pgal button{padding:0;border:3px solid #000;background:#000;aspect-ratio:16/10;overflow:hidden;cursor:zoom-in}
+.pgal img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.pgal button:hover img{transform:scale(1.08)}
+.pnav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px;border-top:3px solid #000;padding-top:20px}
+.pnav a{display:block;text-decoration:none;color:#000;border:2px solid #000;padding:12px 14px;transition:background .2s,color .2s}
+.pnav a:hover{background:#000;color:#fff}.pnav small{display:block;font:900 11px Barlow;letter-spacing:.14em;color:var(--red)}
+.pnav b{font:900 17px/1.2 Barlow}.pnav a.nx{text-align:right;grid-column:2}
+.pzoom{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.94);display:none;place-items:center;cursor:zoom-out;padding:20px}
+.pzoom.open{display:grid}.pzoom img{max-width:100%;max-height:92vh;border:5px solid #fff}
+.pshare{font:700 14px Barlow;color:#0a7a2f;margin-left:6px}
+/* album extras */
+.ph-card span small{display:block;font:700 11px Barlow;letter-spacing:.08em;opacity:.85;margin-top:2px}
+.lbmeta{display:block;color:#bbb;font:700 14px Barlow;margin-top:6px;letter-spacing:.04em}
+.lbedit{display:none;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+body.isowner .lbedit{display:flex}
+.lbedit input{font:600 14px Barlow;padding:6px 8px;border:2px solid #fff;background:#000;color:#fff;border-radius:0;width:auto}
+.lb .lbedit button{position:static;width:auto;height:auto;padding:7px 12px;font:900 13px Barlow}
+.lb .play{left:50%;top:16px;transform:translateX(-50%);width:auto;padding:0 18px;font-size:15px;letter-spacing:.1em}
+.lbprog{position:absolute;left:0;right:0;bottom:0;height:4px;background:transparent}
+.lbprog i{display:block;height:100%;background:var(--red);width:0}
+.lb.show .lbprog i{animation:lbp var(--dur,4s) linear forwards}
+@keyframes lbp{to{width:100%}}
+.lb.show figcaption .lbedit,.lb.show .del{display:none!important}
+/* polls */
+.polls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(14px,2vw,26px);margin-top:26px}
+.poll{border:3px solid #000;padding:18px 18px 16px;background:#fff;box-shadow:8px 8px 0 #000;position:relative}
+.poll.closed{box-shadow:8px 8px 0 var(--grey)}
+.poll h3{font:900 clamp(20px,1.8vw,26px)/1.15 Barlow;margin-bottom:14px}
+.poll .st{position:absolute;top:-12px;right:12px;background:var(--red);color:#fff;font:900 11px Barlow;letter-spacing:.12em;padding:4px 8px 3px}
+.poll.closed .st{background:#000}
+.popt{position:relative;display:block;width:100%;text-align:left;background:#fff;border:2px solid #000;margin-bottom:8px;padding:11px 14px;font:900 16px Barlow;color:#000;overflow:hidden;transition:transform .2s}
+.popt:hover:not(:disabled){transform:translateX(4px);border-color:var(--red)}
+.popt i{position:absolute;inset:0 auto 0 0;background:#ececec;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1);z-index:0}
+.popt.mine i{background:#ffd2d2}
+.popt span,.popt em{position:relative;z-index:1}
+.popt em{float:right;font-style:normal;color:#000}
+.popt.mine{border-color:var(--red)}.popt.mine span::after{content:" ✓";color:var(--red)}
+.popt:disabled{cursor:default}
+.poll .pf{font:700 13px Barlow;color:var(--grey);margin:6px 0 0}
+.plist2{list-style:none;margin:0 0 14px;padding:0}
+.plist2 li{display:flex;gap:8px;align-items:center;border-bottom:1px solid #ddd;padding:8px 0;font:700 15px Barlow}
+.plist2 li span{flex:1}
+.plist2 button{background:none;border:2px solid #000;font:900 11px Barlow;padding:5px 8px}
+.plist2 button:hover{background:var(--red);border-color:var(--red);color:#fff}
+</style>
+<div id="postOv" role="dialog" aria-modal="true" aria-label="News post">
+  <div class="pbar"><img src="logo.png" alt="フィルゾ"><span class="sp"></span><span class="pshare" id="pShareMsg" aria-live="polite"></span><button id="pShare" type="button">SHARE ↗</button><button type="button" data-pclose>ALL NEWS</button><button class="x" type="button" data-pclose aria-label="Close">×</button></div>
+  <article class="pwrap2" id="postBody"></article>
+</div>
+<div class="pzoom" id="pzoom"><img id="pzImg" alt=""></div>
+<div class="ov lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="close" data-x aria-label="Close">×</button><button class="pv" aria-label="Previous">‹</button><button class="nx" aria-label="Next">›</button>
+  <figure><img id="lbImg" alt=""><figcaption><span id="lbCap"></span> <select id="lbCat" class="catSel owner" aria-label="Photo category"></select><span class="lbmeta" id="lbMeta"></span>
+    <div id="lbRx"></div>
+    <div class="lbedit"><input id="lbCapIn" maxlength="120" placeholder="Caption" aria-label="Caption"><input id="lbDate" type="date" aria-label="Date taken"><input id="lbPlace" maxlength="60" placeholder="Place, e.g. KLIA" aria-label="Place"><button type="button" id="lbSave">SAVE</button><button type="button" id="lbFeat">☆ FEATURE</button></div><button type="button" class="lbshare" id="lbShare">🔗 COPY LINK</button></figcaption></figure>
+  <button class="play" type="button">▶ PLAY</button><div class="lbprog"><i></i></div>
+</div>
+
+<div class="ov" id="admin" role="dialog" aria-modal="true" aria-label="Admin">
+  <div class="panel">
+    <button class="close" data-x aria-label="Close">×</button>
+    <header><h2><img src="logo.png" alt="フィルゾ"><span>ADMIN</span></h2><nav class="ptabs" aria-label="Dashboard">
+      <button data-p="overview">🏠 OVERVIEW</button><button data-p="news">✏️ NEWS</button><button data-p="photos">📸 PHOTOS</button><button data-p="polls">📊 POLLS</button><button data-p="guestbook">💬 GUESTBOOK</button>
+      <span class="sep"></span><button data-p="profile">👤 PROFILE</button><button data-p="socials">🔗 SOCIALS</button><button data-p="status">🎧 STATUS</button><button data-p="tiers">🏆 TIER LIST</button><button data-p="japan">🗾 JAPAN</button><button data-p="site">⚙️ SITE</button>
+      <span class="sep"></span><button data-p="backup">💾 STORAGE &amp; BACKUP</button><button data-p="app">📲 APP</button>
+      <span class="sep"></span><a href="tools.html">🧰 TOOLBOX</a><a href="index.html" target="_blank" rel="noopener">↗ VIEW SITE</a><button id="logout" type="button">⏻ LOG OUT</button></nav></header>
+    <section class="pane" id="pOverview">
+      <div class="ovgrid">
+        <a class="ovc" data-go="guestbook"><b id="ovGB">–</b><span>GUESTBOOK WAITING</span><small>tap to review</small></a>
+        <div class="ovc"><b id="ovV">–</b><span>VISITORS TODAY</span><small id="ovV7"></small></div>
+        <a class="ovc" data-go="backup"><b id="ovSt">–</b><span>STORAGE USED</span><span class="meter"><i id="ovStBar"></i></span><small id="ovSt2"></small></a>
+        <a class="ovc" data-go="news"><b id="ovN">–</b><span>NEWS POSTS</span><small id="ovN2"></small></a>
+        <a class="ovc" data-go="photos"><b id="ovP">–</b><span>PHOTOS</span><small id="ovP2"></small></a>
+        <div class="ovc"><b id="ovSh">–</b><span>SHARE PAGES LIVE</span><small id="ovSh2"></small></div>
+      </div>
+      <h3 class="sub">QUICK ACTIONS</h3>
+      <div class="qa">
+        <button type="button" data-go="news">✏️ NEW POST</button><button type="button" data-go="photos">📸 ADD PHOTOS</button><button type="button" data-go="polls">📊 NEW POLL</button>
+        <button type="button" data-go="status">💬 UPDATE STATUS</button><a href="tools.html#vlink">🎬 VIDEO LINK</a><a href="tools.html">🧰 TOOLBOX</a>
+        <a href="index.html" target="_blank" rel="noopener">🏠 VIEW SITE ↗</a><a href="album.html" target="_blank" rel="noopener">🖼️ ALBUM ↗</a><a href="japan.html" target="_blank" rel="noopener">🗾 JAPAN ↗</a>
+      </div>
+      <p class="hint" id="ovBackup"></p>
+    </section>
+
+    <section class="pane" id="pGuestbook">
+      <p class="hint" style="margin-top:0">New messages stay hidden until you approve them.</p>
+      <div class="gbtools"><button type="button" class="chipb on" data-gbf="wait">WAITING</button><button type="button" class="chipb" data-gbf="shown">SHOWN</button><button type="button" class="chipb" data-gbf="all">ALL</button></div>
+      <p class="msg" id="agMsg"></p>
+      <ul class="alist" id="agList"></ul>
+    </section>
+
+    <section class="pane" id="pJapan">
+      <p class="hint" style="margin-top:0">Your JLPT stats and trip fund on the Japan page. Pins, words, diary, countdowns and dream places are edited right on the Japan page while you’re logged in.</p>
+      <form id="jpProf" class="card">
+        <h3 class="sub" style="margin-top:0">JLPT & STUDY</h3>
+        <div class="row2"><label>HIGHEST LEVEL PASSED<select name="passed"><option value="">None yet</option><option>N5</option><option>N4</option><option>N3</option><option>N2</option><option>N1</option></select></label>
+          <label>NEXT TARGET<select name="target"><option>N5</option><option>N4</option><option>N3</option><option>N2</option><option>N1</option></select></label></div>
+        <div class="row2"><label>KANJI LEARNED<input type="number" name="kanji" min="0"></label><label>WORDS KNOWN<input type="number" name="words" min="0"></label></div>
+        <label>STARTED LEARNING JAPANESE ON<input type="date" name="started"></label>
+        <h3 class="sub">TRIP FUND</h3>
+        <div class="row2"><label>SAVINGS GOAL (RM)<input type="number" name="fund_goal" min="0" step="1"></label><label>SAVED SO FAR (RM)<input type="number" name="fund_saved" min="0" step="0.01"></label></div>
+        <label>WHAT IT’S FOR<input name="fund_for" maxlength="60" placeholder="first trip"></label>
+        <button class="btn red" type="submit">SAVE</button><p class="msg" id="jpMsg"></p>
+      </form>
+      <h3 class="sub">ON THE JAPAN PAGE</h3>
+      <div class="qa" id="jpLinks"></div>
+    </section>
+
+    <section class="pane" id="pBackup">
+      <div class="card">
+        <h3 class="sub" style="margin-top:0">STORAGE</h3>
+        <div class="meterrow"><span>FILES (PHOTOS, VIDEOS…)</span><b id="bkFiles">–</b></div><span class="meter big"><i id="bkFilesBar"></i></span>
+        <div class="meterrow"><span>DATABASE</span><b id="bkDb">–</b></div><span class="meter big"><i id="bkDbBar"></i></span>
+        <p class="hint" id="bkNote">Free plan: 1 GB of files and 500 MB of database.</p>
+      </div>
+      <div class="card">
+        <h3 class="sub" style="margin-top:0">BACKUP</h3>
+        <p class="hint" style="margin-top:0">Downloads everything as one ZIP: news, photo list, categories, site settings, Japan items, guestbook, polls, notes, habits, study, expenses, bookmarks, video list and visitor stats.</p>
+        <label class="ck"><input type="checkbox" id="bkMedia"> Also include every photo and video file <small id="bkMediaSize"></small></label>
+        <button class="btn red" type="button" id="bkGo">⬇ DOWNLOAD BACKUP</button>
+        <span class="meter big" id="bkProg" hidden><i></i></span>
+        <p class="msg" id="bkMsg"></p>
+      </div>
+    </section>
+
+    <section class="pane" id="pApp">
+      <div class="card">
+        <h3 class="sub" style="margin-top:0">INSTALL AS AN APP</h3>
+        <p class="hint" style="margin-top:0">Puts a “フィ ADMIN” icon on your phone or PC that opens this dashboard full-screen. Only this page and the toolbox offer it, so visitors never see an install prompt.</p>
+        <button class="btn red" type="button" id="appInstall" hidden>📲 INSTALL NOW</button>
+        <p class="msg ok" id="appState"></p>
+        <div class="steps">
+          <div><b>ANDROID (Chrome / Brave)</b><p>Tap ⋮ → <b>Install app</b> or <b>Add to Home screen</b>.</p></div>
+          <div><b>IPHONE / IPAD (Safari)</b><p>Tap the Share button → <b>Add to Home Screen</b> → Add.</p></div>
+          <div><b>PC (Chrome / Edge / Brave)</b><p>Click the install icon at the right of the address bar, or ⋮ → <b>Install フィルゾ Admin</b>.</p></div>
+        </div>
+        <p class="hint">Long-press the app icon for shortcuts: New post, Add photos, Toolbox, Video links.</p>
+      </div>
+    </section>
+
+    <form class="pane" id="pLogin">
+      <p class="hint" style="margin:0 0 16px">Owner login. Only the site owner can post news and photos.</p>
+      <label>EMAIL<input name="em" type="email" autocomplete="username" required></label>
+      <label>PASSWORD<input name="pw" type="password" autocomplete="current-password" required></label>
+      <button class="btn red" type="submit">LOG IN</button>
+      <p class="msg" id="lMsg"></p>
+    </form>
+    <form class="pane" id="pNews">
+      <input type="hidden" name="eid">
+      <label>TITLE<input name="ttl" required maxlength="140"></label>
+      <div class="row2"><label>TAG<select name="tag"><option>NEWS</option><option>UPDATE</option><option>INFO</option><option>EVENT</option></select></label>
+      <label>DATE<input type="date" name="date" required></label></div>
+      <label>MESSAGE<textarea name="body" maxlength="6000"></textarea></label>
+      <label>COVER IMAGE (optional)<input type="file" name="img" accept="image/*"></label>
+      <label>MORE PHOTOS IN THE POST (optional, up to 10)<input type="file" name="imgs" accept="image/*" multiple></label>
+      <div class="nimgs" id="nImgs" hidden></div>
+      <button class="btn red" type="submit" id="nSave">PUBLISH</button> <button class="btn ghost" type="reset">CLEAR</button>
+      <p class="msg" id="nMsg"></p>
+          <h3 class="sub">ALL POSTS</h3><ul class="alist" id="admNews"></ul>
+    </form>
+    <form class="pane" id="pPhotos">
+      <div class="catman"><p class="h">CATEGORIES</p><div class="addrow"><input id="newCat" maxlength="40" placeholder="e.g. Cars, Planes, Japan trip" aria-label="New category name"><button type="button" class="btn" id="addCat">+ ADD</button></div><ul id="catList"></ul><p class="hint">Deleting a category keeps its photos; they move to “Other”.</p></div>
+      <label>PHOTOS<input type="file" name="files" accept="image/*,.heic,.heif" multiple required></label>
+      <div class="prev" id="pPrev"></div>
+      <label>CATEGORY<select name="cat" class="catSel"></select></label>
+      <label>CAPTION (applies to each)<input name="cap" maxlength="120"></label>
+      <div class="row2"><label>DATE TAKEN (empty = read from the photo)<input type="date" name="taken"></label><label>PLACE (optional)<input name="place" maxlength="60" placeholder="e.g. KLIA, Tokyo"></label></div>
+      <p class="hint">Every photo is saved as a 1920×1080 HD landscape. If a photo isn’t 16:9 you’ll crop it yourself before it uploads.</p>
+      <label class="chk"><input type="checkbox" name="small"> Allow photos smaller than 1920×1080 (they’ll be stretched and look blurry)</label>
+      <button class="btn red" type="submit">UPLOAD</button>
+      <p class="msg" id="pMsg"></p>
+          <h3 class="sub">MANAGE PHOTOS</h3><p class="hint" id="pmCount"></p><button type="button" class="chipb" id="pmFeat">★ FEATURED ONLY</button><div class="pgrid" id="admPhotos"></div>
+    </form>
+    <form class="pane" id="pProfile">
+      <div class="avrow"><div class="avprev" id="avPrev"></div><label style="flex:1">PROFILE PICTURE<input type="file" name="avatar" accept="image/*"></label></div>
+      <div class="row2"><label>NAME<input name="pname" maxlength="40"></label><label>NAME IN JAPANESE<input name="kana" maxlength="40"></label></div>
+      <div class="row2"><label>PROFILE TAGS (one per line)<textarea name="tags" rows="5" placeholder="17&#10;6 JAN&#10;166cm&#10;MALAYSIA"></textarea></label>
+      <label>HOBBIES (one per line)<textarea name="hobbies" rows="5" placeholder="MUSIC&#10;ANIME"></textarea></label></div>
+      <label>GREETING (the red handwriting)<input name="welcome" maxlength="60"></label>
+      <label>ABOUT ME (leave a blank line between paragraphs)<textarea name="bio" rows="7" maxlength="3000"></textarea></label>
+      <button class="btn red" type="submit">SAVE PROFILE</button> <button class="btn ghost" type="button" id="profReset">UNDO CHANGES</button>
+      <p class="msg" id="prMsg"></p>
+    </form>
+    <form class="pane" id="pSocials">
+      <ul class="slist" id="sList"></ul>
+      <div class="sadd">
+        <p class="h" id="sFormT">ADD A SOCIAL</p>
+        <input type="hidden" name="sid">
+        <div class="row2"><label>PLATFORM<select name="icon" id="sIcon"></select></label><label>LINK<input name="url" type="url" placeholder="https://…" inputmode="url"></label></div>
+        <div class="row2"><label>NAME (shown when you hover)<input name="label" maxlength="40"></label>
+        <label id="sFileW" hidden>ICON IMAGE (square PNG or SVG works best)<input type="file" name="img" accept="image/png,image/svg+xml,image/webp,image/jpeg"></label></div>
+        <label class="chk" id="sTintW" hidden><input type="checkbox" name="tint"> Match the site's colours (best for a simple one-colour icon)</label>
+        <button class="btn red" type="submit" id="sSave">ADD</button> <button class="btn ghost" type="button" id="sCancel" hidden>CANCEL EDIT</button>
+      </div>
+      <p class="msg" id="soMsg"></p>
+    </form>
+    <form class="pane" id="pTiers">
+      <p class="hint" style="margin-top:0">Drag anime into a tier (or tap one, then tap a tier). Drag within a row to reorder. Shown on the ANIME page.</p>
+      <input type="search" id="tierQ" placeholder="Filter your anime…" style="margin-bottom:10px">
+      <div class="tedit" id="tierEdit"></div>
+      <p class="h" style="font:900 13px Barlow;letter-spacing:.1em;margin:14px 0 6px">NOT RANKED</p>
+      <div class="tpool" id="tierPool" data-tier="pool"></div>
+      <button class="btn red" type="submit" style="margin-top:14px">SAVE TIER LIST</button> <button class="btn ghost" type="button" id="tierClear">CLEAR ALL</button>
+      <p class="msg" id="tiMsg"></p>
+    </form>
+<style>
+.panel:has(#pTiers.on){width:min(1000px,100%)}
+.tedit{border:3px solid #000}
+.tedit .tr{display:grid;grid-template-columns:56px 1fr;border-bottom:2px solid #000}.tedit .tr:last-child{border-bottom:0}
+.tedit .tr>b{display:grid;place-items:center;color:#fff;font:900 28px Barlow;background:var(--c)}
+.tz{display:flex;flex-wrap:wrap;gap:4px;padding:5px;min-height:78px;background:#111;align-content:flex-start}
+.tz.over{background:#2a1111;outline:3px dashed var(--red);outline-offset:-3px}
+.tpool{display:flex;flex-wrap:wrap;gap:4px;padding:6px;min-height:80px;max-height:260px;overflow:auto;border:2px dashed #999;background:#f4f4f4}
+.tpool.over{border-color:var(--red);background:#ffecec}
+.ti{width:48px;aspect-ratio:2/3;background:#333 center/cover;border:0;padding:0;cursor:grab;position:relative;flex:0 0 auto;color:#fff;font:700 8px/1.1 Barlow;overflow:hidden}
+.ti.sel{outline:3px solid var(--red);outline-offset:1px}.ti.drag{opacity:.35}
+.ti.noimg{display:grid;place-items:center;padding:2px;text-align:center}
+.tedit .tr.pick>b{cursor:pointer;animation:tpick 1s ease-in-out infinite}@keyframes tpick{50%{filter:brightness(1.5)}}
+</style>
+    <form class="pane" id="pPolls">
+      <ul class="plist2" id="pollAdm"></ul>
+      <p class="h" style="font:900 15px Barlow;margin:0 0 8px">NEW POLL</p>
+      <label>QUESTION<input name="q" maxlength="160" placeholder="Which anime should I watch next?"></label>
+      <label>OPTIONS (one per line, 2–8)<textarea name="opts" rows="5" placeholder="Frieren&#10;Bocchi the Rock!&#10;Mushoku Tensei"></textarea></label>
+      <button class="btn red" type="submit">POST POLL</button>
+      <p class="msg" id="poMsg"></p>
+    </form>
+    <form class="pane" id="pStatus">
+      <p class="hint" style="margin-top:0">The CURRENTLY box under your profile. Leave a line empty to hide it.</p>
+      <div class="row2"><label>STUDYING<input name="c_study" maxlength="60" placeholder="JLPT N4 · SPM"></label><label>WATCHING<input name="c_watch" maxlength="60" placeholder="Empty = your MAL “watching” list"></label></div>
+      <div class="row2"><label>PLAYING<input name="c_play" maxlength="60" placeholder="MSFS 2024"></label><label>READING<input name="c_read" maxlength="60"></label></div>
+      <div class="row2"><label>MOOD<input name="c_mood" maxlength="60" placeholder="studying hard ✏️"></label><label>EXTRA LINE (label | text)<input name="c_extra" maxlength="80" placeholder="FLYING | VATSIM tonight"></label></div>
+      <p class="h" style="font:900 15px Barlow;margin:18px 0 6px">NOW PLAYING</p>
+      <p class="hint" style="margin-top:0">Easiest: Spotify connected to Discord + join the Lanyard server, then paste your Discord user ID. Last.fm also works if you have an API key (Discord is used first if both are filled in).</p>
+      <label>DISCORD USER ID (Lanyard)<input name="ly_id" maxlength="22" inputmode="numeric" autocomplete="off" placeholder="e.g. 123456789012345678"></label>
+      <div class="row2"><label>LAST.FM USERNAME<input name="lf_user" maxlength="40" autocomplete="off"></label><label>LAST.FM API KEY<input name="lf_key" maxlength="64" autocomplete="off" spellcheck="false"></label></div>
+      <button class="btn red" type="submit">SAVE</button>
+      <p class="msg" id="stMsg"></p>
+    </form>
+    <form class="pane" id="pSite">
+      <label>RAIL CHARACTER IMAGE (transparent PNG works best)<input type="file" name="chara" accept="image/png,image/webp,image/*"></label>
+      <button class="btn red" type="submit">SAVE</button> <button class="btn ghost" type="button" id="clrChara">REMOVE CHARACTER</button>
+      <p class="msg" id="sMsg"></p>
+    </form>
+  </div>
+</div>
+
+<style>
+#cropOv{position:fixed;inset:0;z-index:95;background:#0b0b0b;display:none;flex-direction:column;align-items:center;justify-content:center;padding:14px;gap:12px}
+#cropOv.open{display:flex}
+.cr-top{color:#fff;text-align:center;max-width:900px}
+.cr-top h2{font-size:clamp(22px,3vw,32px)}.cr-top p{margin:6px 0 0;font:500 15px Barlow;color:#bbb}
+.cr-stage{position:relative;touch-action:none;user-select:none;max-width:min(1100px,96vw)}
+.cr-stage img{display:block;max-width:100%;max-height:68vh;pointer-events:none}
+.cr-box{position:absolute;border:2px solid #fff;box-shadow:0 0 0 9999px rgba(0,0,0,.6);cursor:move;outline:2px solid var(--red);outline-offset:-4px}
+.cr-box::before,.cr-box::after{content:"";position:absolute;inset:33.33% 0;border-top:1px solid rgba(255,255,255,.45);border-bottom:1px solid rgba(255,255,255,.45);pointer-events:none}
+.cr-box::after{inset:0 33.33%;border:0;border-left:1px solid rgba(255,255,255,.45);border-right:1px solid rgba(255,255,255,.45)}
+.cr-box i{position:absolute;width:22px;height:22px;background:var(--red);border:2px solid #fff}
+.cr-box i[data-c=tl]{left:-11px;top:-11px;cursor:nwse-resize}.cr-box i[data-c=tr]{right:-11px;top:-11px;cursor:nesw-resize}
+.cr-box i[data-c=bl]{left:-11px;bottom:-11px;cursor:nesw-resize}.cr-box i[data-c=br]{right:-11px;bottom:-11px;cursor:nwse-resize}
+.cr-info{font:700 15px Barlow;color:#7dff9b;min-height:1.4em;text-align:center}.cr-info.bad{color:#ff8080}
+.cr-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.cr-btns .btn{min-width:120px;justify-content:center}
+.pv-it{display:flex;flex-direction:column;gap:3px;width:118px;font:700 11px/1.2 Barlow}.pv-it img{width:118px;height:66px;object-fit:cover;border:2px solid #000}
+.pv-it .ok{color:#178a3a}.pv-it .cr{color:#b26b00}.pv-it .no{color:var(--red)}
+</style>
+<div id="cropOv" role="dialog" aria-modal="true" aria-labelledby="crT">
+  <div class="cr-top"><h2 id="crT">CROP TO 16:9</h2><p id="crSub"></p></div>
+  <div class="cr-stage" id="crStage"><img id="crImg" alt="Photo to crop"><div class="cr-box" id="crBox"><i data-c="tl"></i><i data-c="tr"></i><i data-c="bl"></i><i data-c="br"></i></div></div>
+  <div class="cr-info" id="crInfo"></div>
+  <div class="cr-btns"><button class="btn red" type="button" id="crOk">USE THIS CROP</button><button class="btn ghost" type="button" id="crFill">BIGGEST CROP</button><button class="btn ghost" type="button" id="crSkip">SKIP THIS PHOTO</button><button class="btn ghost" type="button" id="crCancel">CANCEL ALL</button></div>
+</div>
+<script src="socials.js"></script>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="share.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmt=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?m[1]+'.'+m[2]+'.'+m[3]:''};
+const safeUrl=u=>/^https:\/\//.test(u||'')?u:null;
+$('#yr').textContent=new Date().getFullYear();
+const mq='FHIRZO WEB　<span>フィルゾ</span>　MUSIC　<span>ANIME</span>　CODING　<span>CULTURE</span>　JAPAN　<span>AVIATION</span>　';
+if($('#mq'))$('#mq').innerHTML=mq.repeat(4);$('#fmq').innerHTML=('FHIRZO <span>WEB</span>　フィルゾ　').repeat(6);
+
+/* ---------- sound: synthesized rock-band clicks (guitar plucks, power chords, drums) ---------- */
+const snd={on:true,ctx:null,ks:{}};
+try{snd.on=localStorage.getItem('fz-snd')!=='0'}catch(e){}
+function ac(){
+  if(!snd.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
+    try{snd.ctx=new C()}catch(e){return null}
+    const c=snd.ctx;snd.out=c.createGain();snd.out.gain.value=.4;snd.out.connect(c.destination);
+    snd.dist=c.createWaveShaper();const n=2048,cu=new Float32Array(n),k=60;
+    for(let i=0;i<n;i++){const x=i*2/n-1;cu[i]=(1+k)*x/(1+k*Math.abs(x))}
+    snd.dist.curve=cu;snd.dist.oversample='4x';
+    const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2800;const dg=c.createGain();dg.gain.value=.32;
+    snd.dist.connect(lp).connect(dg).connect(snd.out);
+    const nb=c.createBuffer(1,c.sampleRate*.3,c.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;snd.nb=nb}
+  if(snd.ctx.state==='suspended')snd.ctx.resume().catch(()=>{});
+  return snd.ctx}
+function ksBuf(f){const c=snd.ctx,key=Math.round(f*10);if(snd.ks[key])return snd.ks[key];
+  const sr=c.sampleRate,len=Math.floor(sr*1.6),b=c.createBuffer(1,len,sr),d=b.getChannelData(0),N=Math.max(2,Math.round(sr/f));
+  for(let i=0;i<N;i++)d[i]=Math.random()*2-1;d[N]=d[0];
+  for(let i=N+1;i<len;i++)d[i]=.4985*(d[i-N]+d[i-N-1]);
+  return snd.ks[key]=b}
+function pluck(f,{t=0,g=.5,dur=.7,dist=true}={}){const c=ac();if(!c)return;const now=c.currentTime+t;
+  const s=c.createBufferSource();s.buffer=ksBuf(f);const v=c.createGain();v.gain.setValueAtTime(g,now);v.gain.exponentialRampToValueAtTime(.001,now+dur);
+  s.connect(v).connect(dist?snd.dist:snd.out);s.start(now);s.stop(now+dur+.05)}
+const NOTES=[329.63,392,440,493.88,587.33,659.25,783.99];
+const pick=i=>pluck(NOTES[i??Math.floor(Math.random()*NOTES.length)],{g:.9,dur:.55});
+function strum(){const r=[82.41,110,98,73.42][Math.floor(Math.random()*4)];[r,r*1.4983,r*2].forEach((f,i)=>pluck(f,{t:i*.016,g:1,dur:1.5}))}
+function noise(t,hpF,g,dur){const c=snd.ctx,n=c.createBufferSource();n.buffer=snd.nb;const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=hpF;
+  const v=c.createGain();v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.001,t+dur);n.connect(hp).connect(v).connect(snd.out);n.start(t);n.stop(t+dur+.02)}
+function tone(t,type,f1,f2,g,dur){const c=snd.ctx,o=c.createOscillator();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur*.6);
+  const v=c.createGain();v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(v).connect(snd.out);o.start(t);o.stop(t+dur+.02)}
+function snare(){const c=ac();if(!c)return;const t=c.currentTime;noise(t,1500,.7,.17);tone(t,'triangle',210,120,.6,.1)}
+function kick(d=0){const c=ac();if(!c)return;tone(c.currentTime+d,'sine',150,42,1.2,.38)}
+function hat(){const c=ac();if(!c)return;noise(c.currentTime,7500,.35,.05)}
+document.addEventListener('click',e=>{
+  if(!snd.on)return;const el=e.target.closest('a,button,.tags li,.nbox,.avatar,select,input[type=file]');
+  if(!el||el.closest('#intro')||el.id==='sndBtn')return;
+  if(el.closest('.tabs a,.rail nav a,.fin nav a,#top'))snare();
+  else if(el.matches('.tags li'))pick((+el.style.getPropertyValue('--i')||0)%NOTES.length);
+  else if(el.matches('.nbox,.ph-card,[data-open],[type=submit],.btn.red,#iGo'))strum();
+  else if(el.matches('.avatar')){kick();setTimeout(snare,190)}
+  else if(el.closest('.cats')){hat();pick()}
+  else pick();
+},true);
+const sndB=$('#sndBtn');
+const paintSnd=()=>{sndB.setAttribute('aria-pressed',String(snd.on));sndB.querySelector('span').textContent=snd.on?'SOUND ON':'SOUND OFF';sndB.classList.toggle('off',!snd.on)};
+const setSnd=v=>{snd.on=v;try{localStorage.setItem('fz-snd',v?'1':'0')}catch(e){}paintSnd()};
+sndB.onclick=()=>{setSnd(!snd.on);if(snd.on)strum()};paintSnd();
+
+/* ---------- reveal, nav, welcome fit ---------- */
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.15});
+const watchRv=()=>$$('.rv:not(.in)').forEach(el=>ro.observe(el));
+const wel=$('.welcome .script');
+const fitWelcome=()=>{wel.style.fontSize='';let fs=parseFloat(getComputedStyle(wel).fontSize),n=0;
+  while(wel.scrollWidth>wel.clientWidth+1&&fs>16&&n++<80){fs-=1;wel.style.fontSize=fs+'px'}};
+let rzf;addEventListener('resize',()=>{cancelAnimationFrame(rzf);rzf=requestAnimationFrame(fitWelcome)});
+if(document.fonts)document.fonts.ready.then(fitWelcome);fitWelcome();
+const secs=['home','news','album'].map(id=>document.getElementById(id));
+const setOn=id=>$$('.tabs a,.rail nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
+const onScroll=()=>{let cur='home';for(const s of secs)if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id;setOn(cur);$('#top').classList.toggle('show',scrollY>600)};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+$('#top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const rail=$('#rail');$('#burger').onclick=()=>rail.classList.add('open');$('#railX').onclick=()=>rail.classList.remove('open');
+$$('.rail nav a').forEach(a=>a.addEventListener('click',()=>rail.classList.remove('open')));
+const go=()=>{document.body.classList.add('go');watchRv();fitWelcome()};
+
+/* ---------- intro ---------- */
+{
+const intro=$('#intro');let seen=null;try{seen=sessionStorage.getItem('fz-intro')}catch(e){}
+if(seen||matchMedia('(prefers-reduced-motion:reduce)').matches){intro.remove();go()}
+else{
+  document.documentElement.style.overflow='hidden';
+  let target=12,shown=0,band=0,done=false;const t0=performance.now();
+  const bump=v=>{target=Math.max(target,v)};
+  if(document.fonts)document.fonts.ready.then(()=>bump(70));
+  const li=new Image();li.onload=li.onerror=()=>bump(85);li.src='logo.png';
+  if(document.readyState==='complete')bump(100);else addEventListener('load',()=>bump(100));
+  setTimeout(()=>bump(100),4500);
+  const strs=$('.istr'),num=$('#iNum');
+  const ready=()=>{strs.classList.add('red');$('.ilogo').classList.add('slam');$('#iStat').textContent='READY';$('#iEnter').hidden=false;
+    try{$('#iGo').focus({preventScroll:true})}catch(e){}};
+  const tick=now=>{const goal=Math.min(target,(now-t0)/2200*100,100);shown=Math.min(goal,shown+Math.max(.35,(goal-shown)*.07));
+    const v=Math.floor(shown);num.textContent=String(v).padStart(3,'0');intro.style.setProperty('--p',shown+'%');
+    if(Math.floor(v/20)!==band){band=Math.floor(v/20);strs.classList.remove('hit');void strs.offsetWidth;strs.classList.add('hit')}
+    if(v>=100&&!done){done=true;ready();return}requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
+  const leave=withSound=>{try{sessionStorage.setItem('fz-intro','1')}catch(e){}
+    setSnd(withSound);if(withSound){strum();kick();kick(.36)}
+    intro.classList.add('leave');setTimeout(()=>intro.classList.add('clear'),520);
+    setTimeout(()=>{document.documentElement.style.overflow='';go()},560);setTimeout(()=>intro.remove(),1400)};
+  $('#iGo').onclick=()=>leave(true);$('#iMute').onclick=()=>leave(false);
+}
+}
+
+/* ---------- Supabase settings: fill these three in ---------- */
+const FZC=window.FZ_CONFIG||{};   // your keys live in config.js
+const SUPABASE_URL=FZC.SUPABASE_URL||'',SUPABASE_KEY=FZC.SUPABASE_KEY||'',OWNER_EMAIL=FZC.OWNER_EMAIL||'';
+
+/* ---------- state ---------- */
+let sb=null,owner=false,news=[],photos=[],cats=[],cfg={},allNews=false,allPh=false,lbI=0,curCat='all';
+let albumMsg='Loading album…';
+const pub=p=>sb&&p?sb.storage.from('media').getPublicUrl(p).data.publicUrl:'';
+const catName=id=>(cats.find(c=>c.id===id)||{}).name||'';
+const view=()=>{const f=photos.filter(p=>p.featured);return (f.length?f:photos).slice(0,9)};
+const chk=r=>{if(r&&r.error)throw r.error;return r&&r.data};
+
+function renderNews(){setTimeout(()=>{try{admNewsRender()}catch(e){}},0);
+  const list=allNews?news:news.slice(0,5);
+  $('#newsList').innerHTML=list.map(n=>`<li data-id="${esc(n.id)}"><button class="nrow" aria-expanded="false"><time>${esc(fmt(n.date))}</time><span class="chip">${esc(n.tag||'NEWS')}</span><strong>${esc(n.title)}</strong><i aria-hidden="true">+</i></button>
+   <div class="nbody"><div>${n.img?`<img src="${esc(pub(n.img))}" alt="">`:''}<p>${esc(n.body)}</p>${(n.imgs||[]).length?`<div class="gal">${n.imgs.map(p=>`<img src="${esc(pub(p))}" alt="" loading="lazy" data-post="${esc(n.id)}">`).join('')}</div>`:''}${rxHtml('news:'+n.id)}<a class="openp" href="#post/${esc(n.id)}">OPEN POST ↗</a> <button type="button" class="openp shr" data-share="${esc(n.id)}">🔗 COPY LINK</button>${owner?`<div class="mini"><button class="ed">EDIT</button><button class="del">DELETE</button></div>`:''}</div></div></li>`).join('');
+  $('#newsEmpty').hidden=news.length>0;rxLoad(list.map(n=>'news:'+n.id));
+  $('#newsMore').hidden=news.length<=5;$('#newsMore').textContent=allNews?'SHOW LESS':'VIEW ALL NEWS ('+news.length+')';
+}
+function renderCats(){
+  if(curCat!=='all'&&curCat!=='__other'&&!catName(curCat))curCat='all';
+  const cnt=id=>photos.filter(p=>p.cat===id).length,other=photos.filter(p=>!catName(p.cat)).length;
+  if(curCat==='__other'&&!other)curCat='all';
+  const chips=[['all','All',photos.length],...cats.map(c=>[c.id,c.name,cnt(c.id)])];
+  if(cats.length&&other)chips.push(['__other','Other',other]);
+  const box=$('#cats');box.hidden=true;
+  box.innerHTML=chips.map(([id,n,k])=>`<button data-c="${esc(id)}" class="${id===curCat?'on':''}" aria-pressed="${id===curCat}">${esc(n)}<small>${k}</small></button>`).join('');
+  const opts='<option value="">No category</option>'+cats.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+  $$('.catSel').forEach(s=>{const v=s.value;s.innerHTML=opts;s.value=catName(v)?v:''});
+  $('#catList').innerHTML=cats.length?cats.map(c=>`<li data-id="${esc(c.id)}"><span>${esc(c.name)}</span><small>${cnt(c.id)} photo${cnt(c.id)===1?'':'s'}</small><button type="button" class="cdel">DELETE</button></li>`).join(''):'<li class="hint">No categories yet. Add one above.</li>';
+}
+function renderAlbum(){setTimeout(()=>{try{admPhotosRender()}catch(e){}},0);
+  const v=view(),list=v;
+  $('#grid').innerHTML=list.map((p,i)=>{const cn=catName(p.cat);return `<button class="ph-card" data-i="${i}"><img src="${esc(pub(p.path))}" alt="${esc(p.caption||cn||'Photo')}" loading="lazy">${p.caption||cn||phMeta(p)?`<span>${cn?`<em>${esc(cn)}</em>`:''}${esc(p.caption||'')}${phMeta(p)?`<small>${esc(phMeta(p))}</small>`:''}</span>`:''}</button>`}).join('')
+    +(photos.length===0?'<div class="slot"></div>'.repeat(4):'');
+  const ae=$('#albumEmpty');ae.hidden=v.length>0;ae.textContent=photos.length?'Nothing in this category yet.':albumMsg;
+  $('#albumMore').hidden=!photos.length;$('#albumMore').textContent='VIEW FULL ALBUM ('+photos.length+') →';
+}
+$('#newsMore').onclick=()=>{allNews=!allNews;renderNews()};
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;curCat=b.dataset.c;allPh=false;renderCats();renderAlbum()});
+
+/* ---------- loading data ---------- */
+async function loadNews(){news=chk(await sb.from('news').select('*').order('date',{ascending:false}).order('ts',{ascending:false}))||[];
+  if(!news.length)$('#newsEmpty').textContent='No news yet — check back soon.';renderNews();routePost()}
+async function loadAlbum(){const [p,c]=await Promise.all([sb.from('photos').select('*').order('ts',{ascending:false}),sb.from('cats').select('*').order('ts',{ascending:true})]);
+  photos=(chk(p)||[]).filter(x=>x.path);cats=(chk(c)||[]).filter(x=>x.name);albumMsg='No photos yet.';renderCats();renderAlbum();routePhoto()}
+async function loadCfg(){const r=chk(await sb.from('site').select('data').eq('id',1).maybeSingle());cfg=(r&&r.data)||{};applyCfg()}
+
+$('#newsList').addEventListener('click',async e=>{
+  const li=e.target.closest('li');if(!li)return;const n=news.find(x=>String(x.id)===li.dataset.id);
+  if(e.target.closest('[data-share]')){const b=e.target.closest('[data-share]'),x=news.find(q=>String(q.id)===b.dataset.share);if(x)shareLink('news',x,x.title,b);return}
+  if(e.target.closest('[data-post]')){location.hash='post/'+e.target.closest('[data-post]').dataset.post;return}
+  if(e.target.closest('.nrow')){const o=li.classList.toggle('open');li.querySelector('.nrow').setAttribute('aria-expanded',o)}
+  else if(e.target.closest('.ed')&&n){openAdmin('news');const f=$('#pNews');f.eid.value=n.id;f.ttl.value=n.title||'';f.tag.value=n.tag||'NEWS';f.date.value=n.date||today();f.body.value=n.body||'';newsImgsFill(n);$('#nSave').textContent='SAVE CHANGES'}
+  else if(e.target.closest('.del')){const b=e.target.closest('.del');
+    if(b.dataset.sure){b.textContent='DELETING…';try{chk(await sb.from('news').delete().eq('id',li.dataset.id));if(n){const ps=[n.img,...(n.imgs||[])].filter(Boolean);if(ps.length)sb.storage.from('media').remove(ps)}await loadNews()}catch(err){b.textContent='FAILED'}}
+    else{b.dataset.sure=1;b.textContent='CLICK AGAIN TO DELETE';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='DELETE'}},3000)}}
+});
+
+/* ---------- lightbox ---------- */
+const lb=$('#lb');
+const showLb=i=>{const v=view();if(!v.length)return;lbI=(i+v.length)%v.length;const p=v[lbI];const im=$('#lbImg');im.src=pub(p.path);im.alt=p.caption||'Photo';
+  const cn=catName(p.cat);$('#lbCap').textContent=(cn?cn.toUpperCase()+'  ·  ':'')+(p.caption?p.caption+'  ·  ':'')+(lbI+1)+' / '+v.length;
+  $('#lbMeta').textContent=phMeta(p);$('#lbRx').innerHTML=rxHtml('photo:'+p.id);rxLoad(['photo:'+p.id]);$('#lbCapIn').value=p.caption||'';$('#lbDate').value=/^\d{4}-\d{2}-\d{2}$/.test(p.taken||'')?p.taken:'';$('#lbPlace').value=p.place||'';$('#lbFeat').textContent=p.featured?'★ FEATURED':'☆ FEATURE';
+  $('#lbCat').value=cn?p.cat:'';im.style.animation='none';void im.offsetWidth;im.style.animation='';
+  let d=lb.querySelector('.del');if(owner){if(!d){d=document.createElement('button');d.className='del';d.setAttribute('aria-label','Delete photo');d.style.cssText='top:16px;left:16px;font-size:14px';lb.append(d)}d.hidden=false;d.textContent='DEL';delete d.dataset.sure}else if(d)d.hidden=true};
+$('#grid').addEventListener('click',e=>{const c=e.target.closest('.ph-card');if(c){showLb(+c.dataset.i);lb.classList.add('open')}});
+lb.addEventListener('click',async e=>{
+  if(e.target===lb||e.target.closest('[data-x]'))lb.classList.remove('open');
+  else if(e.target.closest('.pv'))showLb(lbI-1);else if(e.target.closest('.nx'))showLb(lbI+1);
+  else if(e.target.closest('.del')){const d=e.target.closest('.del');if(!d.dataset.sure){d.dataset.sure=1;d.textContent='SURE?';return}
+    const p=view()[lbI];lb.classList.remove('open');if(!p)return;
+    try{chk(await sb.from('photos').delete().eq('id',p.id));sb.storage.from('media').remove([p.path]);await loadAlbum()}catch(err){}}
+});
+$('#lbCat').addEventListener('change',async e=>{const p=view()[lbI];if(!p||!sb)return;try{chk(await sb.from('photos').update({cat:e.target.value||null}).eq('id',p.id));await loadAlbum()}catch(err){}});
+addEventListener('keydown',e=>{if(lb.classList.contains('open')){if(e.key==='ArrowLeft')showLb(lbI-1);if(e.key==='ArrowRight')showLb(lbI+1);if(e.key==='Escape')lb.classList.remove('open')}
+  else if(e.key==='Escape'){$('#admin').classList.remove('open');rail.classList.remove('open')}});
+
+/* ---------- site config ---------- */
+function applyCfg(){
+  const av=$('#avatar');
+  if(cfg.avatar)av.innerHTML=`<img src="${esc(pub(cfg.avatar))}" alt="Fhirzo">`;
+  const ch=$('#chara');
+  if(cfg.chara){ch.className='chara';ch.innerHTML=`<img src="${esc(pub(cfg.chara))}" alt="">`}
+  else{ch.className='chara none';ch.innerHTML='<div class="stamp"><img src="logo.png" alt=""><p>FHIRZO WEB</p></div>'}
+  if(window.FZSoc)FZSoc.render(cfg,pub);
+  applyProfile();renderCurrently();if(!loadNP.started){loadNP.started=1;loadNP()}
+}
+/* profile text: defaults come from the page itself, saved changes override them */
+const PDEF={name:$('.nbox h1').textContent,kana:$('.nbox small').textContent,tags:$$('.profile ul.tags')[0].innerText.split('\n').map(t=>t.trim()).filter(Boolean),
+  hobbies:$$('.profile ul.tags')[1].innerText.split('\n').map(t=>t.trim()).filter(Boolean),welcome:$('.welcome .script').textContent,
+  bio:$$('.welcome p:not(.script)').map(p=>p.textContent).join('\n\n')};
+PDEF.tags=[...$$('.profile ul.tags')[0].children].map(li=>li.textContent);PDEF.hobbies=[...$$('.profile ul.tags')[1].children].map(li=>li.textContent);
+const prof=()=>({...PDEF,...(cfg.profile||{})});
+let profShown='';
+function applyProfile(){const P=prof(),key=JSON.stringify(P);if(key===profShown)return;profShown=key;
+  $('.nbox h1').textContent=P.name||'';$('.nbox small').textContent=P.kana||'';
+  const [t1,t2]=$$('.profile ul.tags'),tags=(P.tags||[]).filter(Boolean),hob=(P.hobbies||[]).filter(Boolean);
+  t1.innerHTML=tags.map((t,i)=>`<li style="--i:${i}">${esc(t)}</li>`).join('');
+  t2.innerHTML=hob.map((t,i)=>`<li style="--i:${tags.length+i}">${esc(t)}</li>`).join('');
+  t1.previousElementSibling.hidden=!tags.length;t2.previousElementSibling.hidden=!hob.length;
+  const w=$('.welcome');w.querySelector('.script').textContent=P.welcome||'';w.querySelectorAll('p:not(.script)').forEach(p=>p.remove());
+  String(P.bio||'').split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean).forEach(par=>{const p=document.createElement('p');p.textContent=par;w.append(p)});
+  fitWelcome()}
+
+
+/* ---------- visitor id (random, per browser) ---------- */
+const VID=(()=>{let v='';try{v=localStorage.getItem('fz-vid')||''}catch(e){}
+  if(!/^[a-z0-9]{16,40}$/.test(v)){v=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>(b%36).toString(36)).join('')+Date.now().toString(36);v=v.slice(0,32);try{localStorage.setItem('fz-vid',v)}catch(e){}}return v})();
+
+/* ---------- reactions ---------- */
+const RX=[['fire','🔥'],['laugh','😂'],['cry','🥹'],['heart','❤️']];
+const rxData={};
+const rxHtml=t=>`<div class="rx" data-rx="${esc(t)}">${RX.map(([k,e])=>{const d=(rxData[t]||{})[k]||{n:0,mine:false};
+  return `<button type="button" data-e="${k}" class="${d.mine?'on':''}" aria-pressed="${d.mine}" aria-label="React ${e}"><span>${e}</span><b>${d.n||''}</b></button>`}).join('')}</div>`;
+function rxPaint(t){$$(`.rx[data-rx="${CSS.escape(t)}"]`).forEach(el=>{RX.forEach(([k])=>{const b=el.querySelector(`[data-e="${k}"]`),d=(rxData[t]||{})[k]||{n:0,mine:false};
+  b.classList.toggle('on',!!d.mine);b.setAttribute('aria-pressed',!!d.mine);b.querySelector('b').textContent=d.n||''})})}
+async function rxLoad(targets){targets=[...new Set(targets)].filter(Boolean);if(!sb||!targets.length)return;
+  try{const r=await sb.rpc('reaction_counts',{p_targets:targets,p_vid:VID});if(r.error)throw r.error;
+    targets.forEach(t=>rxData[t]={});(r.data||[]).forEach(x=>{(rxData[x.target]=rxData[x.target]||{})[x.emoji]={n:+x.n,mine:!!x.mine}});targets.forEach(rxPaint)}catch(e){}}
+document.addEventListener('click',async e=>{const b=e.target.closest('.rx [data-e]');if(!b)return;e.stopPropagation();const t=b.closest('.rx').dataset.rx,k=b.dataset.e;if(!sb)return;
+  const d=((rxData[t]=rxData[t]||{})[k]=rxData[t][k]||{n:0,mine:false});d.mine=!d.mine;d.n=Math.max(0,d.n+(d.mine?1:-1));rxPaint(t);
+  if(d.mine){$$(`.rx[data-rx="${CSS.escape(t)}"] [data-e="${k}"]`).forEach(x=>{x.classList.remove('pop');void x.offsetWidth;x.classList.add('pop')});try{pluck&&pluck(660+RX.findIndex(r=>r[0]===k)*110)}catch(err){}}
+  try{const r=await sb.rpc('react',{p_target:t,p_emoji:k,p_vid:VID});if(r.error)throw r.error}catch(err){d.mine=!d.mine;d.n=Math.max(0,d.n+(d.mine?1:-1));rxPaint(t)}
+  rxLoad([t])},true);
+
+/* ---------- embed links (share pages built by the GitHub Action) ---------- */
+function shareLink(kind,item,title,btn){if(window.FZShare)FZShare.copy(kind==='news'?'n':'p',item.id,btn,title)}
+const shareRebuild=()=>{try{window.FZShare&&FZShare.build()}catch(e){}};
+
+/* ---------- news: own page for each post ---------- */
+const paras=s=>String(s||'').split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean).map(p=>`<p>${esc(p).replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)\]'"])/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')}</p>`).join('');
+const postUrl=n=>location.href.split('#')[0]+'#post/'+n.id;
+function openPost(id,push){const i=news.findIndex(x=>String(x.id)===String(id)),n=news[i];if(!n)return false;const ov=$('#postOv');
+  const prev=news[i+1],next=news[i-1],imgs=(n.imgs||[]).filter(Boolean);
+  $('#postBody').innerHTML=`<div class="pmeta"><span class="chip">${esc(n.tag||'NEWS')}</span><time>${esc(fmt(n.date))}</time></div><h1>${esc(n.title)}</h1>
+    ${n.img?`<img class="pcover" src="${esc(pub(n.img))}" alt="">`:''}<div class="ptext">${paras(n.body)}</div>
+    ${imgs.length?`<div class="pgal">${imgs.map(p=>`<button data-z="${esc(pub(p))}" aria-label="View photo"><img src="${esc(pub(p))}" alt="" loading="lazy"></button>`).join('')}</div>`:''}
+    ${rxHtml('news:'+n.id)}
+    <div class="pnav">${prev?`<a href="#post/${esc(prev.id)}"><small>← OLDER</small><b>${esc(prev.title)}</b></a>`:''}${next?`<a class="nx" href="#post/${esc(next.id)}"><small>NEWER →</small><b>${esc(next.title)}</b></a>`:''}</div>`;
+  ov.classList.add('open');ov.scrollTop=0;document.documentElement.style.overflow='hidden';document.title=n.title+' · フィルゾ WEB';
+  if(push&&location.hash!=='#post/'+n.id)history.pushState(null,'','#post/'+n.id);rxLoad(['news:'+n.id]);return true}
+function closePost(){const ov=$('#postOv');if(!ov.classList.contains('open'))return;ov.classList.remove('open');document.documentElement.style.overflow='';document.title=postTitle0;
+  if(/^#post\//.test(location.hash))history.pushState(null,'','#news')}
+const postTitle0=document.title;
+function routePost(){const m=/^#post\/([0-9a-f-]{36})$/i.exec(location.hash);if(m){if(!openPost(m[1]))return false}else{const ov=$('#postOv');if(ov.classList.contains('open')){ov.classList.remove('open');document.documentElement.style.overflow='';document.title=postTitle0}}return true}
+
+function routePhoto(){}
+addEventListener('hashchange',routePhoto);
+$('#postOv').addEventListener('click',async e=>{
+  if(e.target.closest('[data-pclose]'))return closePost();
+  const z=e.target.closest('[data-z]');if(z){$('#pzImg').src=z.dataset.z;$('#pzoom').classList.add('open');return}
+  if(e.target.closest('#pShare')){const m=/^#post\/(.+)$/.exec(location.hash),n=m&&news.find(x=>String(x.id)===m[1]);if(!n)return;shareLink('news',n,n.title,e.target.closest('#pShare'))}});
+$('#pzoom').onclick=()=>$('#pzoom').classList.remove('open');
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#pzoom').classList.contains('open'))$('#pzoom').classList.remove('open');else if($('#postOv').classList.contains('open'))closePost()});
+function newsImgsFill(n){const box=$('#nImgs'),g=(n&&n.imgs)||[];box.innerHTML=g.map((p,i)=>`<label title="Click to remove"><input type="checkbox" data-nrm="${i}"><img src="${esc(pub(p))}" alt=""><span>✕</span></label>`).join('');box.hidden=!g.length}
+
+/* ---------- album: EXIF date, slideshow ---------- */
+async function exifDate(file){try{const v=new DataView(await file.slice(0,262144).arrayBuffer());if(v.getUint16(0)!==0xFFD8)return '';let o=2;
+    while(o+4<=v.byteLength){const mk=v.getUint16(o);if((mk&0xFF00)!==0xFF00||mk===0xFFDA)return '';const len=v.getUint16(o+2);
+      if(mk===0xFFE1&&v.getUint32(o+4)===0x45786966){const t=o+10,le=v.getUint16(t)===0x4949,u16=p=>v.getUint16(t+p,le),u32=p=>v.getUint32(t+p,le);
+        const ifd=p=>{const n=u16(p),r={};for(let i=0;i<n;i++){const e=p+2+i*12;r[u16(e)]={c:u32(e+4),off:e+8}}return r};
+        const str=en=>{const p=en.c>4?u32(en.off):en.off;let s='';for(let i=0;i<en.c;i++){const c=v.getUint8(t+p+i);if(!c)break;s+=String.fromCharCode(c)}return s};
+        const i0=ifd(u32(4));let d='';if(i0[0x8769]){const ex=ifd(u32(i0[0x8769].off));if(ex[0x9003])d=str(ex[0x9003])}if(!d&&i0[0x0132])d=str(i0[0x0132]);
+        const m=/^(\d{4}):(\d{2}):(\d{2})/.exec(d);return m&&m[1]!=='0000'?`${m[1]}-${m[2]}-${m[3]}`:''}o+=2+len}}catch(e){}return ''}
+const phMeta=p=>[p.taken?fmt(p.taken):'',p.place?'📍 '+p.place:''].filter(Boolean).join('  ·  ');
+let showT=0;
+function slideshow(on){const b=lb.querySelector('.play');clearTimeout(showT);lb.classList.toggle('show',!!on);if(b)b.textContent=on?'❚❚ PAUSE':'▶ PLAY';
+  if(on){const step=()=>{const pr=lb.querySelector('.lbprog i');pr.style.animation='none';void pr.offsetWidth;pr.style.animation='';showT=setTimeout(()=>{showLb(lbI+1);step()},4000)};step()}}
+$('#playAlbum').onclick=()=>{if(!view().length)return;showLb(0);lb.classList.add('open');slideshow(true);try{lb.requestFullscreen&&lb.requestFullscreen().catch(()=>{})}catch(e){}};
+lb.addEventListener('click',e=>{if(e.target.closest('.play')){slideshow(!lb.classList.contains('show'));e.stopPropagation()}},true);
+new MutationObserver(()=>{if(!lb.classList.contains('open')){slideshow(false);try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}}).observe(lb,{attributes:true,attributeFilter:['class']});
+addEventListener('keydown',e=>{if(lb.classList.contains('open')&&e.key===' '&&!/INPUT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();slideshow(!lb.classList.contains('show'))}});
+$('#lbShare').onclick=e=>{e.stopPropagation();const p=view()[lbI];if(p)shareLink('photo',p,p.caption||'Photo',$('#lbShare'))};
+$('#lbFeat').onclick=async e=>{e.stopPropagation();const p=view()[lbI];if(!p||!sb)return;const v=!p.featured;
+  try{chk(await sb.from('photos').update({featured:v}).eq('id',p.id));p.featured=v;$('#lbFeat').textContent=v?'★ FEATURED':'☆ FEATURE';renderAlbum()}catch(err){$('#lbFeat').textContent='FAILED'}};
+async function geocode(q){q=String(q||'').trim();if(!q)return null;try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language=en&q='+encodeURIComponent(q));const j=await r.json();
+  return j&&j[0]?{lat:+(+j[0].lat).toFixed(5),lng:+(+j[0].lon).toFixed(5)}:null}catch(e){return null}}
+$('#lbSave').onclick=async()=>{const p=view()[lbI];if(!p||!sb)return;const d={caption:$('#lbCapIn').value.trim().slice(0,120),taken:$('#lbDate').value||'',place:$('#lbPlace').value.trim().slice(0,60)};
+  if(d.place!==(p.place||'')){const g=d.place?await geocode(d.place):null;d.lat=g?g.lat:null;d.lng=g?g.lng:null}
+  $('#lbSave').textContent='SAVING…';try{chk(await sb.from('photos').update(d).eq('id',p.id));Object.assign(p,d);showLb(lbI);renderAlbum();shareRebuild();$('#lbSave').textContent='SAVED ✓'}catch(err){$('#lbSave').textContent='FAILED'}
+  setTimeout(()=>$('#lbSave').textContent='SAVE',1500)};
+
+/* ---------- polls ---------- */
+let polls=[],pollRes={};
+async function loadPolls(){if(!sb)return;try{polls=chk(await sb.from('polls').select('*').order('ts',{ascending:false}))||[];
+    const r=await sb.rpc('poll_results',{p_vid:VID});pollRes={};(r.data||[]).forEach(x=>{const o=(pollRes[x.poll_id]=pollRes[x.poll_id]||{c:{},mine:null});o.c[x.choice]=+x.n;if(x.mine)o.mine=x.choice});
+    renderPolls();pollAdmin()}catch(e){$('#pollSec').hidden=!polls.length}}
+function renderPolls(){const show=polls.filter(p=>p.open).concat(polls.filter(p=>!p.open).slice(0,2)).slice(0,4);$('#pollSec').hidden=!show.length&&!owner;
+  $('#pollList').innerHTML=show.map(p=>{const r=pollRes[p.id]||{c:{},mine:null},opts=Array.isArray(p.options)?p.options:[],tot=opts.reduce((a,_,i)=>a+(r.c[i]||0),0),seen=r.mine!=null||!p.open;
+    return `<div class="poll ${p.open?'':'closed'}" data-poll="${esc(p.id)}"><span class="st">${p.open?'POLL · VOTE!':'CLOSED'}</span><h3>${esc(p.question)}</h3>
+      ${opts.map((o,i)=>{const n=r.c[i]||0,pc=tot?Math.round(n/tot*100):0;return `<button class="popt ${r.mine===i?'mine':''}" data-ch="${i}" ${p.open?'':'disabled'}><i style="width:${seen?pc:0}%"></i><span>${esc(o)}</span>${seen?`<em>${pc}%</em>`:''}</button>`}).join('')}
+      <p class="pf">${tot} vote${tot===1?'':'s'}${p.open?(r.mine!=null?' · tap another option to change your vote':' · results show after you vote'):''}</p></div>`}).join('')||'<p class="empty">No polls yet.</p>'}
+$('#pollList').addEventListener('click',async e=>{const b=e.target.closest('.popt');if(!b||b.disabled||!sb)return;const id=b.closest('[data-poll]').dataset.poll,ch=+b.dataset.ch;
+  const r=(pollRes[id]=pollRes[id]||{c:{},mine:null});if(r.mine===ch)return;if(r.mine!=null)r.c[r.mine]=Math.max(0,(r.c[r.mine]||0)-1);r.c[ch]=(r.c[ch]||0)+1;r.mine=ch;renderPolls();try{strum()}catch(err){}
+  try{const x=await sb.rpc('vote',{p_poll:id,p_vid:VID,p_choice:ch});if(x.error)throw x.error}catch(err){}loadPolls()});
+function pollAdmin(){const ul=$('#pollAdm');if(!ul)return;ul.innerHTML=polls.map(p=>{const r=pollRes[p.id]||{c:{}},tot=Object.values(r.c).reduce((a,b)=>a+b,0);
+  return `<li data-pid="${esc(p.id)}"><span>${esc(p.question)} <small style="color:var(--grey)">· ${tot} votes · ${p.open?'open':'closed'}</small></span><button type="button" data-pt>${p.open?'CLOSE':'REOPEN'}</button><button type="button" data-pd>DELETE</button></li>`}).join('')||'<li class="hint">No polls yet.</li>'}
+$('#pPolls').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=$('#poMsg');if(!sb)return say(m,'Database not connected.',1);
+  const q=f.q.value.trim(),opts=f.opts.value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,8);
+  if(!q)return say(m,'Write a question.',1);if(opts.length<2)return say(m,'Add at least 2 options (one per line).',1);
+  say(m,'Saving…');try{chk(await sb.from('polls').insert({question:q.slice(0,160),options:opts.map(o=>o.slice(0,80)),open:true,ts:Date.now()}));f.reset();say(m,'Poll is live!');await loadPolls()}catch(err){say(m,errTxt(err),1)}});
+$('#pollAdm').addEventListener('click',async e=>{const li=e.target.closest('[data-pid]');if(!li)return;const p=polls.find(x=>String(x.id)===li.dataset.pid);if(!p)return;
+  try{if(e.target.closest('[data-pt]'))chk(await sb.from('polls').update({open:!p.open}).eq('id',p.id));
+    else if(e.target.closest('[data-pd]')){const b=e.target.closest('[data-pd]');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='SURE?';return}chk(await sb.from('polls').delete().eq('id',p.id))}else return;await loadPolls()}
+  catch(err){say($('#poMsg'),errTxt(err),1)}});
+
+
+/* ---------- tier list editor ---------- */
+const TIERS=['S','A','B','C','D'],TCOL={S:'#ff3131',A:'#ff7a3d',B:'#c9a227',C:'#5c8f3a',D:'#4a6fa5'};
+let tierLib=null,tierState=null,tierSel=null;
+async function tierOpen(){const m=$('#tiMsg');if(!tierLib){say(m,'Loading your anime…');
+    for(const u of ['https://raw.githubusercontent.com/fhirzo/fhirzo-web/main/data/anime.json','data/anime.json']){try{const r=await fetch(u,{cache:'no-store'});if(!r.ok)continue;const d=await r.json();
+      const map=new Map();[...(d.library||[]),...(d.favorites||[]),...(d.top||[]),...(d.watching||[])].forEach(a=>{if(a&&a.id&&!map.has(a.id))map.set(a.id,{id:a.id,title:a.title,img:a.img||'',url:a.url||''})});tierLib=[...map.values()];break}catch(e){}}
+    if(!tierLib){say(m,'Couldn’t load your anime list.',1);return}say(m,tierLib.length<20?'Tip: after the next MAL sync, your whole completed list will appear here.':'')}
+  const saved=(cfg.tiers&&cfg.tiers.rows)||[];tierState={};TIERS.forEach(k=>tierState[k]=((saved.find(r=>r.k===k)||{}).items||[]).map(a=>a.id));
+  saved.forEach(r=>(r.items||[]).forEach(a=>{if(!tierLib.some(x=>x.id===a.id))tierLib.push(a)}));tierDraw()}
+const tierItem=id=>tierLib.find(a=>a.id===id);
+function tierDraw(){const q=($('#tierQ').value||'').trim().toLowerCase(),used=new Set(TIERS.flatMap(k=>tierState[k]));
+  const chip=a=>{const u=/^https:\/\//.test(a.img||'')?a.img:'';return `<button type="button" class="ti ${u?'':'noimg'} ${tierSel===a.id?'sel':''}" draggable="true" data-aid="${esc(a.id)}" title="${esc(a.title)}" style="${u?`background-image:url('${esc(u)}')`:''}">${u?'':esc(a.title.slice(0,24))}</button>`};
+  $('#tierEdit').innerHTML=TIERS.map(k=>`<div class="tr ${tierSel?'pick':''}" style="--c:${TCOL[k]}"><b data-pick="${k}">${k}</b><div class="tz" data-tier="${k}">${tierState[k].map(id=>tierItem(id)).filter(Boolean).map(chip).join('')}</div></div>`).join('');
+  $('#tierPool').innerHTML=tierLib.filter(a=>!used.has(a.id)&&(!q||a.title.toLowerCase().includes(q))).map(chip).join('')||'<span class="hint" style="margin:6px">Nothing here.</span>'}
+function tierMove(id,to,beforeId){TIERS.forEach(k=>tierState[k]=tierState[k].filter(x=>x!==id));
+  if(to!=='pool'){const arr=tierState[to],i=beforeId!=null?arr.indexOf(beforeId):-1;i<0?arr.push(id):arr.splice(i,0,id)}tierSel=null;tierDraw()}
+$('#tierQ').oninput=tierDraw;
+{const pane=$('#pTiers');let dragId=null;
+  pane.addEventListener('dragstart',e=>{const t=e.target.closest('.ti');if(!t)return;dragId=+t.dataset.aid||t.dataset.aid;t.classList.add('drag');try{e.dataTransfer.setData('text/plain',String(dragId));e.dataTransfer.effectAllowed='move'}catch(err){}});
+  pane.addEventListener('dragend',()=>{dragId=null;$$('#pTiers .over').forEach(x=>x.classList.remove('over'))});
+  pane.addEventListener('dragover',e=>{const z=e.target.closest('[data-tier]');if(!z||dragId==null)return;e.preventDefault();$$('#pTiers .over').forEach(x=>x!==z&&x.classList.remove('over'));z.classList.add('over')});
+  pane.addEventListener('drop',e=>{const z=e.target.closest('[data-tier]');if(!z||dragId==null)return;e.preventDefault();const b=e.target.closest('.ti');
+    tierMove(dragId,z.dataset.tier,b&&z.dataset.tier!=='pool'?(+b.dataset.aid||b.dataset.aid):null)});
+  pane.addEventListener('click',e=>{const t=e.target.closest('.ti'),pk=e.target.closest('[data-pick]'),z=e.target.closest('[data-tier]');
+    if(t){const id=+t.dataset.aid||t.dataset.aid;if(tierSel===id){tierSel=null;tierDraw();return}if(tierSel!=null&&z&&z.dataset.tier!=='pool'){tierMove(tierSel,z.dataset.tier,id);return}tierSel=id;tierDraw();return}
+    if(tierSel!=null&&pk){tierMove(tierSel,pk.dataset.pick);return}if(tierSel!=null&&z){tierMove(tierSel,z.dataset.tier)}});
+  $('#tierClear').onclick=()=>{const b=$('#tierClear');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='SURE?';setTimeout(()=>{delete b.dataset.sure;b.textContent='CLEAR ALL'},3000);return}TIERS.forEach(k=>tierState[k]=[]);tierDraw()};
+  pane.addEventListener('submit',async e=>{e.preventDefault();const m=$('#tiMsg');if(!sb||!tierState)return;say(m,'Saving…');
+    try{await saveCfg({tiers:{rows:TIERS.map(k=>({k,items:tierState[k].map(id=>tierItem(id)).filter(Boolean).map(a=>({id:a.id,title:String(a.title).slice(0,120),img:a.img,url:a.url}))}))}},m);say(m,'Saved! It’s live on the anime page.')}
+    catch(err){say(m,errTxt(err),1)}})}
+
+/* ---------- currently + now playing ---------- */
+let malWatch=null;
+async function loadMalWatch(){for(const u of ['https://raw.githubusercontent.com/fhirzo/fhirzo-web/main/data/anime.json','data/anime.json']){
+  try{const r=await fetch(u,{cache:'no-store'});if(!r.ok)continue;const d=await r.json();malWatch=(d.watching||[]).sort((a,b)=>(b.updated||0)-(a.updated||0));renderCurrently();return}catch(e){}}}
+function renderCurrently(){const c=cfg.currently||{},rows=[];
+  const w=c.watch||(malWatch&&malWatch.length?malWatch.slice(0,2).map(a=>a.title+(a.total||a.watched?` (ep ${a.watched}${a.total?'/'+a.total:''})`:'')).join(' · '):'');
+  [['STUDYING',c.study],['WATCHING',w],['PLAYING',c.play],['READING',c.read],['MOOD',c.mood]].forEach(r=>r[1]&&rows.push(r));
+  if(c.extra){const [a,b]=String(c.extra).split('|');if(b&&b.trim())rows.push([a.trim().toUpperCase(),b.trim()]);else if(a.trim())rows.push(['ALSO',a.trim()])}
+  $('#curList').innerHTML=rows.map(([k,v])=>`<li><span>${esc(k)}</span>${esc(v)}</li>`).join('')||`<li class="ld">${owner?'Set this up in ADMIN → STATUS.':'Nothing here right now.'}</li>`}
+let npT=0,npKey='';
+function npShow(now,song,artist,art,url,when){const box=$('#np'),key=song+'|'+artist;box.hidden=false;box.classList.toggle('on',now);$('#npLbl').textContent=now?'NOW PLAYING':'LAST PLAYED';
+  if(key!==npKey){npKey=key;const a=$('#npArt');a.style.backgroundImage=art?`url("${String(art).replace(/"/g,'')}")`:'';a.textContent=art?'':'♪';
+    $('#npSong').textContent=song||'';$('#npSong').href=url||'#';$('#npArtist').textContent=artist||'';if(now){box.classList.remove('on');void box.offsetWidth;box.classList.add('on')}}
+  $('#npWhen').textContent=when||''}
+let npProg=0;
+async function loadLanyard(id){const box=$('#np');
+  try{const j=await (await fetch('https://api.lanyard.rest/v1/users/'+encodeURIComponent(id))).json(),d=j&&j.data;
+    if(!d||!d.listening_to_spotify||!d.spotify){box.hidden=true;npKey='';clearInterval(npProg);return}
+    const sp=d.spotify,ts=sp.timestamps||{};npShow(true,sp.song,String(sp.artist||'').replace(/;/g,','),sp.album_art_url,sp.track_id?'https://open.spotify.com/track/'+sp.track_id:'',
+      'ON SPOTIFY');
+    clearInterval(npProg);const tick=()=>{if(!ts.start||!ts.end)return;const t=Math.min(ts.end,Date.now())-ts.start,L=ts.end-ts.start,f=ms=>Math.floor(ms/60000)+':'+String(Math.floor(ms/1000)%60).padStart(2,'0');
+      $('#npWhen').innerHTML=`ON SPOTIFY · ${f(Math.max(0,t))} / ${f(L)}<span class="npbar"><i style="width:${Math.max(0,Math.min(100,t/L*100))}%"></i></span>`;if(Date.now()>ts.end+3000){clearInterval(npProg);loadNP()}};tick();npProg=setInterval(tick,1000)}
+  catch(e){box.hidden=true}}
+async function loadNP(){const lf=cfg.lastfm||{},box=$('#np');clearTimeout(npT);
+  if(cfg.lanyard){await loadLanyard(cfg.lanyard);npT=setTimeout(loadNP,document.hidden?60000:15000);return}
+  if(!lf.user||!lf.key){box.hidden=true;return}
+  try{const r=await fetch(`https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${encodeURIComponent(lf.user)}&api_key=${encodeURIComponent(lf.key)}&format=json&limit=1`);
+    const j=await r.json(),t=j.recenttracks&&[].concat(j.recenttracks.track||[])[0];if(!t)throw 0;
+    const now=!!(t['@attr']&&t['@attr'].nowplaying==='true'),img=(t.image||[]).map(i=>i['#text']).filter(Boolean).pop()||'';
+    const art=/2a96cbd8b46e442fc41c2b86b821562f/.test(img)?'':img,key=t.name+'|'+(t.artist&&t.artist['#text']);
+    box.hidden=false;box.classList.toggle('on',now);$('#npLbl').textContent=now?'NOW PLAYING':'LAST PLAYED';
+    if(key!==npKey){npKey=key;const a=$('#npArt');a.style.backgroundImage=art?`url("${art.replace(/"/g,'')}")`:'';a.textContent=art?'':'♪';
+      $('#npSong').textContent=t.name||'';$('#npSong').href=t.url||'#';$('#npArtist').textContent=(t.artist&&t.artist['#text'])||'';
+      if(now){box.classList.remove('on');void box.offsetWidth;box.classList.add('on')}}
+    const ts=t.date&&+t.date.uts;$('#npWhen').textContent=now?'LIVE':ts?(s=>s<3600?Math.max(1,Math.round(s/60))+' MIN AGO':s<86400?Math.round(s/3600)+' H AGO':Math.round(s/86400)+' DAYS AGO')(Date.now()/1000-ts):''}
+  catch(e){box.hidden=true}
+  npT=setTimeout(loadNP,document.hidden?120000:30000)}
+function statusFill(){const f=$('#pStatus'),c=cfg.currently||{},lf=cfg.lastfm||{};
+  f.c_study.value=c.study||'';f.c_watch.value=c.watch||'';f.c_play.value=c.play||'';f.c_read.value=c.read||'';f.c_mood.value=c.mood||'';f.c_extra.value=c.extra||'';
+  f.lf_user.value=lf.user||'';f.lf_key.value=lf.key||'';f.ly_id.value=cfg.lanyard||'';say($('#stMsg'),'')}
+$('#pStatus').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=$('#stMsg');if(!sb)return say(m,'Database not connected.',1);
+  const v=n=>f[n].value.trim();say(m,'Saving…');
+  try{await saveCfg({currently:{study:v('c_study'),watch:v('c_watch'),play:v('c_play'),read:v('c_read'),mood:v('c_mood'),extra:v('c_extra')},lastfm:{user:v('lf_user'),key:v('lf_key')},lanyard:v('ly_id').replace(/\D/g,'')},m);loadNP()}catch(err){say(m,errTxt(err),1)}});
+
+/* ---------- guestbook ---------- */
+async function loadGB(){if(!sb)return;try{const r=chk(await sb.from('guestbook').select('id,name,msg,ts,approved').eq('approved',true).order('ts',{ascending:false}).limit(40));
+    $('#gbList').innerHTML=(r||[]).map((g,i)=>`<li style="--r:${((i*37)%5-2)*.35}deg"><b>${esc(g.name)}</b><time>${esc(new Date(g.ts).toLocaleDateString('en',{day:'numeric',month:'short',year:'numeric'}))}</time><p>${esc(g.msg)}</p></li>`).join('')||'<li class="none">No messages yet — be the first!</li>'}
+  catch(e){$('#gbList').innerHTML='<li class="none">The guestbook isn’t available right now.</li>'}}
+{const f=$('#gbForm');f.gmsg.addEventListener('input',()=>$('#gbCount').textContent=f.gmsg.value.length+' / 500');
+ f.addEventListener('submit',async e=>{e.preventDefault();const m=$('#gbMsg'),n=f.gname.value.trim(),t=f.gmsg.value.trim();
+  if(f.website.value)return say(m,'Thanks!');if(!n||!t)return say(m,'Please fill in your name and a message.',1);
+  let last=0;try{last=+localStorage.getItem('fz-gb')||0}catch(err){}if(Date.now()-last<60000)return say(m,'You just posted — wait a minute before sending another.',1);
+  if(!sb)return say(m,'The guestbook isn’t connected yet.',1);say(m,'Sending…');
+  try{chk(await sb.from('guestbook').insert({name:n.slice(0,40),msg:t.slice(0,500)}));try{localStorage.setItem('fz-gb',Date.now())}catch(err){}
+    f.gmsg.value='';$('#gbCount').textContent='0 / 500';say(m,'Thanks! Your message will appear once Fhirzo approves it. ✌️')}
+  catch(err){say(m,/Too many/.test(err.message||'')?'Lots of messages right now — try again in a few minutes.':'Couldn’t send that. Try again later.',1)}})}
+/* ---------- admin panel + login ---------- */
+const adm=$('#admin');
+function openAdmin(p){adm.classList.add('open');if(!owner)p='login';
+  $('.ptabs').hidden=!owner;$$('.ptabs button[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+  $$('#admin .pane').forEach(x=>x.classList.toggle('on',x.id.toLowerCase()==='p'+p));
+  if(p==='login'){$('#lMsg').textContent=sb?'':'The site’s database isn’t connected yet.';setTimeout(()=>{try{$('#pLogin').em.focus()}catch(e){}},50)}
+  if(p==='news'&&!$('#pNews').date.value)$('#pNews').date.value=today();
+  if(p==='photos'&&curCat!=='all'&&curCat!=='__other')$('#pPhotos').cat.value=curCat;
+  if(p==='profile')profFill();
+  if(p==='status')statusFill();
+  if(p==='tiers')tierOpen();
+  if(p==='socials'){socEditing=null;socFormReset();socList()}
+  admHook(p)}
+$$('[data-open]').forEach(b=>b.addEventListener('click',()=>openAdmin(b.dataset.open)));
+$$('.ptabs button[data-p]').forEach(b=>b.addEventListener('click',()=>openAdmin(b.dataset.p)));
+adm.addEventListener('click',e=>{if(e.target===adm||e.target.closest('[data-x]'))adm.classList.remove('open')});
+$('#pNews').addEventListener('reset',()=>{setTimeout(()=>{newsImgsFill(null);$('#pNews').eid.value='';$('#pNews').date.value=today();$('#nSave').textContent='PUBLISH'})});
+
+async function refreshAuth(){
+  let em='';try{const r=await sb.auth.getSession();em=(r.data.session&&r.data.session.user.email)||''}catch(e){}
+  owner=!!em&&!!OWNER_EMAIL&&em.toLowerCase()===OWNER_EMAIL.trim().toLowerCase();
+  document.body.classList.toggle('isowner',owner);renderNews();if(typeof renderPolls==='function'&&polls)renderPolls();
+  adminRoute();
+}
+$('#pLogin').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=$('#lMsg');if(!sb)return say(m,'The site’s database isn’t connected yet.',1);
+  say(m,'Logging in…');const r=await sb.auth.signInWithPassword({email:f.em.value.trim(),password:f.pw.value});
+  if(r.error)return say(m,'Wrong email or password.',1);
+  f.pw.value='';await refreshAuth();if(!owner){say(m,'This account is not the site owner.',1);await sb.auth.signOut()}else{say(m,'');adminRoute()}});
+$('#logout').onclick=async()=>{if(sb)await sb.auth.signOut();await refreshAuth();openAdmin('login')};
+
+async function shrink(file,max,type){
+  if(!/^image\/(jpeg|png|webp)$/.test(file.type))return file;
+  try{const bm=await createImageBitmap(file);const k=Math.min(1,max/Math.max(bm.width,bm.height));if(k===1&&file.size<1.5e6)return file;
+    const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+    return await new Promise(r=>c.toBlob(b=>r(b||file),type,.88))}catch(e){return file}}
+async function up(file,folder,max=2000,type='image/jpeg'){
+  const b=await shrink(file,max,type),ct=b.type||file.type||'application/octet-stream';
+  const ext=({'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif'})[ct]||'bin';
+  const path=folder+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.'+ext;
+  chk(await sb.storage.from('media').upload(path,b,{contentType:ct,upsert:false}));return path}
+const say=(el,t,err)=>{el.textContent=t;el.classList.toggle('err',!!err)};
+const errTxt=e=>'Something went wrong ('+((e&&(e.message||e.code))||'error')+'). Try again.';
+
+$('#pNews').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=$('#nMsg');if(!sb)return say(m,'Database not connected.',1);
+  say(m,'Saving…');try{
+    const id=f.eid.value,old=news.find(n=>String(n.id)===id)||{};
+    const d={title:f.ttl.value.trim(),tag:f.tag.value,date:f.date.value,body:f.body.value.trim(),img:old.img||'',ts:old.ts||Date.now()};
+    if(f.img.files[0])d.img=await up(f.img.files[0],'news');
+    {const oldG=old.imgs||[],rm=new Set($$('#nImgs [data-nrm]:checked').map(c=>+c.dataset.nrm)),keep=oldG.filter((_,i)=>!rm.has(i)),add=[...(f.imgs.files||[])].slice(0,Math.max(0,10-keep.length));
+      for(let i=0;i<add.length;i++){say(m,`Uploading photo ${i+1} of ${add.length}…`);keep.push(await up(add[i],'news'))}d.imgs=keep;const gone=oldG.filter((_,i)=>rm.has(i));if(gone.length)sb.storage.from('media').remove(gone)}
+    chk(await (id?sb.from('news').update(d).eq('id',id):sb.from('news').insert(d)));
+    f.reset();say(m,id?'Updated.':'Published! It is live for everyone.');shareRebuild();await loadNews()}catch(err){say(m,errTxt(err),1)}});
+
+async function addCat(){const i=$('#newCat'),m=$('#pMsg'),n=i.value.trim().slice(0,40);if(!n)return i.focus();
+  if(cats.some(c=>c.name.toLowerCase()===n.toLowerCase()))return say(m,'That category already exists.',1);
+  try{const r=chk(await sb.from('cats').insert({name:n,ts:Date.now()}).select().single());i.value='';say(m,'Category “'+n+'” added.');
+    await loadAlbum();if(r)$('#pPhotos').cat.value=r.id}catch(err){say(m,errTxt(err),1)}}
+$('#addCat').onclick=addCat;
+$('#newCat').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addCat()}});
+$('#catList').addEventListener('click',async e=>{const b=e.target.closest('.cdel');if(!b)return;
+  if(!b.dataset.sure){b.dataset.sure=1;b.textContent='SURE?';return}
+  const id=b.closest('li').dataset.id;b.textContent='…';
+  try{chk(await sb.from('photos').update({cat:null}).eq('cat',id));chk(await sb.from('cats').delete().eq('id',id));await loadAlbum()}catch(err){say($('#pMsg'),errTxt(err),1)}});
+
+/* ---------- HD photos: every album photo becomes 1920×1080 (16:9 landscape) ---------- */
+const HD_W=1920,HD_H=1080,HD_R=16/9;
+async function decodeImg(file){let b=file;
+  if(/hei[cf]/i.test(file.type)||/\.hei[cf]$/i.test(file.name))throw new Error('HEIC photos aren’t supported here — convert them to JPG in your Toolbox first.');
+  try{return await createImageBitmap(b,{imageOrientation:'from-image'})}catch(e){}
+  return await new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(new Error('Can’t read this image.'));im.src=URL.createObjectURL(b)})}
+const hdPlan=(w,h,small)=>{const maxW=Math.min(w,h*HD_R);if(Math.abs(w/h-HD_R)<.01&&w>=HD_W)return 'ok';if(maxW<HD_W&&!small)return 'small';return 'crop'};
+$('#pPhotos').files.addEventListener('change',async e=>{const box=$('#pPrev');box.innerHTML='';const small=$('#pPhotos').small.checked;
+  for(const f of [...e.target.files].slice(0,30)){const d=document.createElement('div');d.className='pv-it';box.append(d);
+    try{const bm=await decodeImg(f),plan=hdPlan(bm.width,bm.height,small),url=URL.createObjectURL(f);
+      d.innerHTML=`<img src="${url}" alt=""><span>${bm.width}×${bm.height}</span><span class="${plan==='ok'?'ok':plan==='crop'?'cr':'no'}">${plan==='ok'?'✓ HD — ready':plan==='crop'?'✂ you’ll crop it':'✕ too small for HD'}</span>`}
+    catch(err){d.innerHTML=`<span class="no">${esc(f.name)}: ${esc(err.message)}</span>`}}});
+$('#pPhotos').small.addEventListener('change',()=>$('#pPhotos').files.dispatchEvent(new Event('change')));
+
+/* cropper */
+let crop=null;
+function cropUI(bm,name,idx,total,minW){return new Promise(res=>{
+  const W=bm.width,H=bm.height,maxW=Math.min(W,H*HD_R);
+  crop={W,H,minW:Math.min(minW,maxW),done:res};const c={w:maxW,h:maxW/HD_R};c.x=(W-c.w)/2;c.y=(H-c.h)/2;crop.box=c;
+  const cv=document.createElement('canvas'),k=Math.min(1,2000/Math.max(W,H));cv.width=Math.round(W*k);cv.height=Math.round(H*k);cv.getContext('2d').drawImage(bm,0,0,cv.width,cv.height);
+  $('#crImg').src=cv.toDataURL('image/jpeg',.85);$('#crT').textContent=`CROP TO 16:9 — PHOTO ${idx} OF ${total}`;
+  $('#crSub').textContent=`${name} · ${W}×${H}. Drag the box to move it, drag a red corner to resize. The area inside is saved as 1920×1080.`;
+  $('#cropOv').classList.add('open');crDraw()})}
+function crDraw(){const b=crop.box,el=$('#crBox');Object.assign(el.style,{left:b.x/crop.W*100+'%',top:b.y/crop.H*100+'%',width:b.w/crop.W*100+'%',height:b.h/crop.H*100+'%'});
+  const w=Math.round(b.w),h=Math.round(b.h),hd=w>=HD_W,i=$('#crInfo');i.className='cr-info'+(hd?'':' bad');
+  i.textContent=hd?`Crop ${w}×${h} px → saved as 1920×1080 HD ✓`:`Crop ${w}×${h} px is smaller than HD — it will be stretched to 1920×1080`}
+function crEnd(v){$('#cropOv').classList.remove('open');const d=crop&&crop.done;crop=null;if(d)d(v)}
+$('#crOk').onclick=()=>crEnd({...crop.box});$('#crSkip').onclick=()=>crEnd('skip');$('#crCancel').onclick=()=>crEnd('cancel');
+$('#crFill').onclick=()=>{const maxW=Math.min(crop.W,crop.H*HD_R),b=crop.box,cx=b.x+b.w/2,cy=b.y+b.h/2;b.w=maxW;b.h=maxW/HD_R;
+  b.x=Math.min(crop.W-b.w,Math.max(0,cx-b.w/2));b.y=Math.min(crop.H-b.h,Math.max(0,cy-b.h/2));crDraw()};
+let crDrag=null;
+$('#crStage').addEventListener('pointerdown',e=>{if(!crop||!e.target.closest('#crBox'))return;e.preventDefault();const r=$('#crImg').getBoundingClientRect();
+  crDrag={c:e.target.dataset.c||'',sx:e.clientX,sy:e.clientY,k:crop.W/r.width,o:{...crop.box}};$('#crStage').setPointerCapture(e.pointerId)});
+$('#crStage').addEventListener('pointermove',e=>{if(!crDrag||!crop)return;const d=crDrag,o=d.o,dx=(e.clientX-d.sx)*d.k,dy=(e.clientY-d.sy)*d.k,b=crop.box;
+  if(!d.c){b.x=Math.min(crop.W-o.w,Math.max(0,o.x+dx));b.y=Math.min(crop.H-o.h,Math.max(0,o.y+dy))}
+  else{const right=d.c[1]==='r',down=d.c[0]==='b',ax=right?o.x:o.x+o.w,ay=down?o.y:o.y+o.h;
+    const want=Math.max(right?o.w+dx:o.w-dx,(down?o.h+dy:o.h-dy)*HD_R);
+    const lim=Math.min(right?crop.W-ax:ax,(down?crop.H-ay:ay)*HD_R);
+    const w=Math.max(Math.min(crop.minW,lim),Math.min(want,lim));b.w=w;b.h=w/HD_R;b.x=right?ax:ax-w;b.y=down?ay:ay-b.h}
+  crDraw()});
+['pointerup','pointercancel'].forEach(t=>$('#crStage').addEventListener(t,()=>crDrag=null));
+addEventListener('keydown',e=>{if(!crop)return;if(e.key==='Enter'){e.preventDefault();$('#crOk').click()}else if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();$('#crCancel').click()}},true);
+
+async function toHD(bm,box){const c=document.createElement('canvas');c.width=HD_W;c.height=HD_H;const x=c.getContext('2d');x.imageSmoothingQuality='high';
+  x.drawImage(bm,box.x,box.y,box.w,box.h,0,0,HD_W,HD_H);return await new Promise(r=>c.toBlob(b=>r(b),'image/jpeg',.9))}
+async function upHD(blob){const path='album/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.jpg';
+  chk(await sb.storage.from('media').upload(path,blob,{contentType:'image/jpeg',upsert:false}));return path}
+$('#pPhotos').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=$('#pMsg');if(!sb)return say(m,'Database not connected.',1);
+  const fs=[...f.files.files],cat=f.cat.value||null,small=f.small.checked;let added=0,skipped=0,tooSmall=0,failed=0;
+  try{for(let i=0;i<fs.length;i++){const file=fs[i];say(m,`Photo ${i+1} of ${fs.length}…`);
+      if(f.place.value.trim()&&!f._geo)f._geo=(await geocode(f.place.value))||{lat:null,lng:null};
+      const taken=f.taken.value||await exifDate(file);let bm;try{bm=await decodeImg(file)}catch(err){failed++;continue}
+      const plan=hdPlan(bm.width,bm.height,small);
+      if(plan==='small'){tooSmall++;continue}
+      let box={x:0,y:0,w:bm.width,h:bm.height};
+      if(plan==='crop'){const res=await cropUI(bm,file.name,i+1,fs.length,small?1:HD_W);if(res==='cancel')break;if(res==='skip'){skipped++;continue}box=res}
+      say(m,`Uploading ${i+1} of ${fs.length}…`);
+      const path=await upHD(await toHD(bm,box));chk(await sb.from('photos').insert({path,caption:f.cap.value.trim(),cat,ts:Date.now(),taken,place:f.place.value.trim().slice(0,60),...(f._geo&&f._geo.lat!=null?{lat:f._geo.lat,lng:f._geo.lng}:{})}));added++}
+    f.files.value='';f.cap.value='';f.taken.value='';f.place.value='';f._geo=null;$('#pPrev').innerHTML='';
+    const bits=[`Added ${added} HD photo${added===1?'':'s'}${catName(cat)&&added?' to '+catName(cat):''}`];if(skipped)bits.push(`${skipped} skipped`);
+    if(tooSmall)bits.push(`${tooSmall} too small for HD (needs at least 1920×1080 — tick “Allow smaller photos” to upload anyway)`);if(failed)bits.push(`${failed} couldn’t be read`);
+    say(m,bits.join(' · ')+'.',tooSmall||failed);if(added)shareRebuild();await loadAlbum()}
+  catch(err){say(m,errTxt(err),1);loadAlbum()}});
+
+async function saveCfg(patch,m){const next={...cfg,...patch};chk(await sb.from('site').upsert({id:1,data:next}));cfg=next;applyCfg();say(m,'Saved.')}
+$('#pSite').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=$('#sMsg');if(!sb)return say(m,'Database not connected.',1);
+  if(!f.chara.files[0])return say(m,'Choose an image first.',1);
+  say(m,'Saving…');try{const p={chara:await up(f.chara.files[0],'site',1800,'image/png')};await saveCfg(p,m);f.chara.value=''}catch(err){say(m,errTxt(err),1)}});
+/* profile editor */
+function profFill(){const f=$('#pProfile'),P=prof();f.pname.value=P.name||'';f.kana.value=P.kana||'';f.tags.value=(P.tags||[]).join('\n');f.hobbies.value=(P.hobbies||[]).join('\n');
+  f.welcome.value=P.welcome||'';f.bio.value=P.bio||'';f.avatar.value='';say($('#prMsg'),'');
+  $('#avPrev').innerHTML=cfg.avatar?`<img src="${esc(pub(cfg.avatar))}" alt="">`:''}
+$('#profReset').onclick=profFill;
+$('#pProfile').avatar.addEventListener('change',e=>{const fl=e.target.files[0];if(fl)$('#avPrev').innerHTML=`<img src="${URL.createObjectURL(fl)}" alt="">`});
+$('#pProfile').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=$('#prMsg');if(!sb)return say(m,'Database not connected.',1);
+  const lines=v=>v.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,20);
+  const P={name:f.pname.value.trim(),kana:f.kana.value.trim(),tags:lines(f.tags.value),hobbies:lines(f.hobbies.value),welcome:f.welcome.value.trim(),bio:f.bio.value.trim()};
+  say(m,'Saving…');try{const patch={profile:P};if(f.avatar.files[0])patch.avatar=await up(f.avatar.files[0],'site',900);await saveCfg(patch,m);f.avatar.value='';say(m,'Saved! Your profile is updated.')}catch(err){say(m,errTxt(err),1)}});
+/* socials editor */
+let socEditing=null;
+const socs=()=>FZSoc.list(cfg).map((x,i)=>({id:x.id||('s'+i),...x}));
+$('#sIcon').innerHTML=Object.entries(FZSoc.ICONS).map(([k,v])=>`<option value="${k}">${esc(v.n)}</option>`).join('')+'<option value="custom">Other — upload my own icon</option>';
+function socFormUI(){const custom=$('#sIcon').value==='custom';$('#sFileW').hidden=!custom;$('#sTintW').hidden=!custom}
+$('#sIcon').addEventListener('change',()=>{const f=$('#pSocials'),k=$('#sIcon').value;if(!f.label.value||Object.values(FZSoc.ICONS).some(v=>v.n===f.label.value))f.label.value=k==='custom'?'':(FZSoc.ICONS[k]||{}).n||'';socFormUI()});
+function socFormReset(){const f=$('#pSocials');f.sid.value='';f.url.value='';f.label.value='Instagram';f.img.value='';f.tint.checked=false;$('#sIcon').value='instagram';
+  $('#sFormT').textContent='ADD A SOCIAL';$('#sSave').textContent='ADD';$('#sCancel').hidden=true;socFormUI()}
+function socList(){const L=socs();$('#sList').innerHTML=L.length?L.map((x,i)=>`<li data-i="${i}"><span class="sic">${FZSoc.iconHtml(x,pub)}</span><div><b>${esc(x.label||'')}</b><small>${esc(x.url||'')}</small></div>
+  <div class="acts"><button type="button" data-a="up" aria-label="Move up">↑</button><button type="button" data-a="down" aria-label="Move down">↓</button><button type="button" data-a="edit">EDIT</button><button type="button" class="del" data-a="del">✕</button></div></li>`).join(''):'<li style="grid-template-columns:1fr;border-style:dashed">No socials yet — add one below.</li>'}
+async function socSave(list,m,msg){const clean=list.map(({id,icon,label,url,img,tint})=>({id,icon,label,url,img:img||'',tint:!!tint}));await saveCfg({socials:clean},m);socList();say(m,msg||'Saved.')}
+$('#sList').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const i=+b.closest('[data-i]').dataset.i,L=socs(),m=$('#soMsg'),a=b.dataset.a;
+  if(a==='edit'){const x=L[i],f=$('#pSocials');socEditing=x.id;f.sid.value=x.id;$('#sIcon').value=FZSoc.ICONS[x.icon]||x.icon==='custom'?x.icon:'link';f.url.value=x.url||'';f.label.value=x.label||'';f.tint.checked=!!x.tint;f.img.value='';
+    $('#sFormT').textContent='EDIT '+String(x.label||'SOCIAL').toUpperCase();$('#sSave').textContent='SAVE CHANGES';$('#sCancel').hidden=false;socFormUI();f.url.focus();return}
+  if(a==='del'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='SURE?';return}L.splice(i,1)}
+  else{const j=a==='up'?i-1:i+1;if(j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]]}
+  try{await socSave(L,m,a==='del'?'Removed.':'Order saved.')}catch(err){say(m,errTxt(err),1)}});
+$('#sCancel').onclick=()=>{socEditing=null;socFormReset()};
+$('#pSocials').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=$('#soMsg');if(!sb)return say(m,'Database not connected.',1);
+  const url=f.url.value.trim(),icon=$('#sIcon').value;if(!/^https:\/\//i.test(url))return say(m,'The link must start with https://',1);
+  const L=socs(),old=L.find(x=>x.id===f.sid.value),item={id:old?old.id:'s'+Date.now().toString(36),icon,url,label:f.label.value.trim()||(FZSoc.ICONS[icon]||{}).n||'Link',img:old&&old.icon==='custom'?old.img:'',tint:f.tint.checked};
+  if(icon==='custom'&&!f.img.files[0]&&!item.img)return say(m,'Choose an icon image for this one.',1);
+  say(m,'Saving…');try{if(icon==='custom'&&f.img.files[0]){const fl=f.img.files[0];item.img=/svg/i.test(fl.type)?await upRaw(fl,'icons'):await up(fl,'icons',256,'image/png')}
+    if(old)L[L.indexOf(old)]=item;else L.push(item);await socSave(L,m,old?'Updated.':'Added!');socEditing=null;socFormReset()}catch(err){say(m,errTxt(err),1)}});
+async function upRaw(file,folder){const path=folder+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.svg';chk(await sb.storage.from('media').upload(path,file,{contentType:'image/svg+xml',upsert:false}));return path}
+$('#clrChara').onclick=async()=>{const m=$('#sMsg');if(!sb)return;try{await saveCfg({chara:''},m)}catch(err){say(m,errTxt(err),1)}};
+
+/* ---------- start ---------- */
+renderNews();renderCats();renderAlbum();loadMalWatch();
+(async()=>{
+  const fail=t=>{$('#newsEmpty').textContent=t||'No news yet — check back soon.';albumMsg=t?'':'No photos yet.';renderAlbum()};
+  if(!SUPABASE_URL||!SUPABASE_KEY||!window.supabase){fail();renderCurrently();loadGB();return}
+  try{sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY)}catch(e){fail();return}
+  sb.auth.onAuthStateChange(()=>{refreshAuth()});
+  await refreshAuth();
+  const results=await Promise.allSettled([loadNews(),loadAlbum(),loadCfg(),loadGB(),loadPolls()]);
+  if(results[0].status==='rejected')$('#newsEmpty').textContent='News can’t be reached right now.';
+  if(results[1].status==='rejected'){albumMsg='Album can’t be reached right now.';renderAlbum()}
+})().catch(()=>{});
+/* =====================================================================
+   ADMIN DASHBOARD (admin.html only)
+   ===================================================================== */
+const PANES={overview:'OVERVIEW',news:'NEWS',photos:'PHOTOS',polls:'POLLS',guestbook:'GUESTBOOK',profile:'PROFILE',socials:'SOCIALS',status:'STATUS',tiers:'TIER LIST',japan:'JAPAN',site:'SITE',backup:'STORAGE & BACKUP',app:'APP'};
+Object.entries(PANES).forEach(([k,t])=>{const el=document.getElementById('p'+k[0].toUpperCase()+k.slice(1));if(el&&!el.querySelector('.ph'))el.insertAdjacentHTML('afterbegin',`<h2 class="ph">${t}</h2>`)});
+{const l=$('#pLogin');if(l&&!l.querySelector('.ph'))l.insertAdjacentHTML('afterbegin','<h2 class="ph">LOG IN</h2>')}
+const fmtBytes=b=>b>=1073741824?(b/1073741824).toFixed(2)+' GB':b>=1048576?(b/1048576).toFixed(1)+' MB':Math.max(0,Math.round(b/1024))+' KB';
+const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+let routeTries=0;
+function adminRoute(){if(!owner){openAdmin('login');return}
+  const h=decodeURIComponent(location.hash.slice(1)),m=/^news\/edit\/(.+)$/.exec(h);
+  if(m){openAdmin('news');const n=news.find(x=>String(x.id)===m[1]);if(n)fillNewsEdit(n);else if(routeTries++<20)setTimeout(adminRoute,400);return}
+  const p=h==='addphotos'?'photos':h;openAdmin(PANES[p]?p:'overview')}
+function fillNewsEdit(n){const f=$('#pNews');f.eid.value=n.id;f.ttl.value=n.title||'';f.tag.value=n.tag||'NEWS';f.date.value=n.date||today();f.body.value=n.body||'';newsImgsFill(n);$('#nSave').textContent='SAVE CHANGES';history.replaceState(null,'','#news');f.scrollIntoView({behavior:'smooth',block:'start'})}
+function admHook(p){if(owner&&p!=='login'&&!/^#news\/edit\//.test(location.hash))history.replaceState(null,'','#'+p);
+  if(p==='overview')ovLoad();if(p==='guestbook')agLoad();if(p==='japan')jpLoad();if(p==='backup')bkLoad();if(p==='app')appState();if(p==='news')admNewsRender();if(p==='photos')admPhotosRender();
+  scrollTo({top:0})}
+addEventListener('hashchange',()=>{routeTries=0;adminRoute()});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();openAdmin(g.dataset.go)}});
+
+/* ---- overview ---- */
+function ovCounts(){$('#ovN').textContent=news.length;$('#ovN2').textContent=news[0]?'Latest: '+news[0].title:'No posts yet';
+  $('#ovP').textContent=photos.length;$('#ovP2').textContent=photos.filter(p=>p.featured).length+' featured'}
+async function ovLoad(){if(!sb)return;const t=dkey(new Date()),w=dkey(new Date(Date.now()-6*864e5));ovCounts();
+  try{const [a,b]=await Promise.all([sb.from('visits').select('id',{count:'exact',head:true}).gte('ts',t+'T00:00:00'),sb.from('visits').select('id',{count:'exact',head:true}).gte('ts',w+'T00:00:00')]);
+    $('#ovV').textContent=a.count??'–';$('#ovV7').textContent=(b.count??'–')+' in the last 7 days'}catch(e){}
+  try{const r=await sb.from('guestbook').select('id',{count:'exact',head:true}).eq('approved',false);const n=r.count||0;$('#ovGB').textContent=n;$('#ovGB').closest('.ovc').classList.toggle('alert',n>0);gbBadge(n)}catch(e){}
+  try{const r=await sb.rpc('storage_usage');if(r.error)throw r.error;const u=(r.data||[])[0]||{},pc=Math.min(100,(+u.bytes||0)/1073741824*100);
+    $('#ovSt').textContent=pc.toFixed(pc<10?1:0)+'%';$('#ovSt2').textContent=fmtBytes(+u.bytes||0)+' of 1 GB · '+(+u.files||0)+' files';const bar=$('#ovStBar');bar.style.width=pc+'%';bar.classList.toggle('warn',pc>80)}
+  catch(e){$('#ovSt').textContent='?';$('#ovSt2').textContent='Run admin-setup.sql to see this'}
+  try{const s=window.FZShare?await FZShare.status(true):null;const n=k=>s&&Array.isArray(s[k])?s[k].length:0;
+    $('#ovSh').textContent=s&&s.built?n('news')+n('photos')+n('videos'):'–';$('#ovSh2').textContent=s&&s.built?`${n('news')} news · ${n('photos')} photos · ${n('videos')} videos`+(s.errors&&s.errors.length?' · ⚠ '+s.errors[0]:''):'Not built yet'}catch(e){}
+  let lb='';try{lb=localStorage.getItem('fz-lastbackup')||''}catch(e){}
+  $('#ovBackup').innerHTML=lb?`Last backup: <b>${esc(new Date(+lb).toLocaleDateString('en',{day:'numeric',month:'short',year:'numeric'}))}</b>.`:'You haven’t made a backup from this device yet — <a href="#backup" data-go="backup">make one</a>.'}
+function gbBadge(n){const b=$('.ptabs [data-p=guestbook]');if(!b)return;let s=b.querySelector('.badge');if(!n){s&&s.remove();return}if(!s){s=document.createElement('span');s.className='badge';b.appendChild(s)}s.textContent=n}
+
+/* ---- news list ---- */
+function admNewsRender(){ovCounts();const ul=$('#admNews');if(!ul)return;
+  ul.innerHTML=news.map(n=>`<li data-nid="${esc(n.id)}"><div class="t"><b>${esc(n.title)}</b><small>${esc(fmt(n.date))} · ${esc(n.tag||'NEWS')}${(n.imgs||[]).length?' · '+(n.imgs.length+(n.img?1:0))+' photos':n.img?' · 1 photo':''}</small></div>
+    <div class="b"><button type="button" data-ne>EDIT</button><a class="sm" href="index.html#post/${esc(n.id)}" target="_blank" rel="noopener">VIEW ↗</a><button type="button" class="dl" data-nd>DELETE</button></div></li>`).join('')||'<li>No posts yet.</li>'}
+document.addEventListener('click',async e=>{const li=e.target.closest('[data-nid]');if(!li)return;const n=news.find(x=>String(x.id)===li.dataset.nid);if(!n)return;
+  if(e.target.closest('[data-ne]'))fillNewsEdit(n);
+  else if(e.target.closest('[data-nd]')){const b=e.target.closest('[data-nd]');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='SURE?';return}
+    b.textContent='…';try{chk(await sb.from('news').delete().eq('id',n.id));const ps=[n.img,...(n.imgs||[])].filter(Boolean);if(ps.length)sb.storage.from('media').remove(ps);await loadNews();try{FZShare.build()}catch(err){}}catch(err){b.textContent='FAILED'}}});
+
+/* ---- photos manager ---- */
+let pmFeatOnly=false;
+function admPhotosRender(){ovCounts();const g=$('#admPhotos');if(!g)return;const L=pmFeatOnly?photos.filter(p=>p.featured):photos;
+  $('#pmCount').textContent=`${photos.length} photos · ${photos.filter(p=>p.featured).length} featured on the home page`;
+  g.innerHTML=L.map(p=>`<div class="pcard ${p.featured?'feat':''}" data-pid="${esc(p.id)}"><img src="${esc(pub(p.path))}" alt="" loading="lazy"><span class="cap">${esc(p.caption||catName(p.cat)||'')}</span>
+    <div class="pb"><button type="button" data-pf title="Feature on the home page">${p.featured?'★':'☆'}</button><a href="album.html#photo/${esc(p.id)}" target="_blank" rel="noopener" title="Edit caption, date, place">EDIT ↗</a><button type="button" data-pd>DEL</button></div></div>`).join('')||'<p class="hint">No photos.</p>'}
+document.addEventListener('click',async e=>{const c=e.target.closest('[data-pid]');if(!c||!c.closest('#admPhotos'))return;const p=photos.find(x=>String(x.id)===c.dataset.pid);if(!p)return;
+  if(e.target.closest('[data-pf]')){const v=!p.featured;try{chk(await sb.from('photos').update({featured:v}).eq('id',p.id));p.featured=v;admPhotosRender();renderAlbum()}catch(err){}}
+  else if(e.target.closest('[data-pd]')){const b=e.target.closest('[data-pd]');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='SURE?';return}
+    try{chk(await sb.from('photos').delete().eq('id',p.id));sb.storage.from('media').remove([p.path]);await loadAlbum();admPhotosRender();try{FZShare.build()}catch(err){}}catch(err){b.textContent='FAILED'}}});
+{const t=$('#pmFeat');if(t)t.onclick=()=>{pmFeatOnly=!pmFeatOnly;t.classList.toggle('on',pmFeatOnly);admPhotosRender()}}
+
+/* ---- guestbook ---- */
+let agRows=[],agF='wait';
+async function agLoad(){try{agRows=chk(await sb.from('guestbook').select('*').order('ts',{ascending:false}).limit(300))||[];agRender();gbBadge(agRows.filter(g=>!g.approved).length)}catch(e){say($('#agMsg'),errTxt(e),1)}}
+function agRender(){const L=agRows.filter(g=>agF==='all'||(agF==='wait'?!g.approved:g.approved));
+  $('#agList').innerHTML=L.map(g=>`<li data-gid="${esc(g.id)}"><div class="t"><b>${esc(g.name)} ${g.approved?'<span class="tags2">SHOWN</span>':'<span class="tagw">WAITING</span>'}</b><small>${esc(new Date(g.ts).toLocaleString('en',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</small><p>${esc(g.msg)}</p></div>
+    <div class="b">${g.approved?'<button type="button" data-ga="0">HIDE</button>':'<button type="button" class="ok" data-ga="1">APPROVE</button>'}<button type="button" class="dl" data-gd>DELETE</button></div></li>`).join('')||`<li>${agF==='wait'?'Nothing waiting — all caught up! ✌️':'No messages.'}</li>`}
+$$('[data-gbf]').forEach(b=>b.onclick=()=>{agF=b.dataset.gbf;$$('[data-gbf]').forEach(x=>x.classList.toggle('on',x===b));agRender()});
+$('#agList').addEventListener('click',async e=>{const li=e.target.closest('[data-gid]');if(!li)return;const id=li.dataset.gid;
+  try{const a=e.target.closest('[data-ga]'),d=e.target.closest('[data-gd]');
+    if(a)chk(await sb.from('guestbook').update({approved:a.dataset.ga==='1'}).eq('id',id));
+    else if(d){if(!d.dataset.sure){d.dataset.sure=1;d.textContent='SURE?';return}chk(await sb.from('guestbook').delete().eq('id',id))}else return;await agLoad()}catch(err){say($('#agMsg'),errTxt(err),1)}});
+
+/* ---- japan ---- */
+let jpData={};
+async function jpLoad(){const f=$('#jpProf');try{const r=chk(await sb.from('site').select('data').eq('id',2).maybeSingle());jpData=(r&&r.data)||{}}catch(e){jpData={}}
+  ['passed','target','kanji','words','started','fund_goal','fund_saved','fund_for'].forEach(k=>{if(f[k])f[k].value=jpData[k]??(k==='target'?'N5':'')});
+  try{const r=chk(await sb.from('jp_items').select('kind'));const c={};(r||[]).forEach(x=>c[x.kind]=(c[x.kind]||0)+1);
+    const L=[['departures','⏳ COUNTDOWNS',c.countdown],['route','🚉 ROUTE STATIONS',c.station],['word','🈁 WORDS',c.word],['diary','📓 STUDY DIARY',c.diary],['jmapSec','📍 MAP PINS',c.spot],['places','🎓 DREAM PLACES',c.dest]];
+    $('#jpLinks').innerHTML=L.map(([id,t,n])=>`<a href="japan.html#${id}" target="_blank" rel="noopener">${t} (${n||0}) ↗</a>`).join('')}catch(e){}}
+$('#jpProf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=$('#jpMsg');const d={...jpData};
+  ['passed','target','started','fund_for'].forEach(k=>d[k]=f[k].value.trim());['kanji','words','fund_goal','fund_saved'].forEach(k=>d[k]=f[k].value===''?'':+f[k].value);
+  say(m,'Saving…');try{chk(await sb.from('site').upsert({id:2,data:d}));jpData=d;say(m,'Saved — it’s live on the Japan page.')}catch(err){say(m,errTxt(err),1)}});
+
+/* ---- storage + backup ---- */
+let bkUsage=null;
+async function bkLoad(){try{const r=await sb.rpc('storage_usage');if(r.error)throw r.error;const u=(r.data||[])[0]||{};bkUsage=u;
+    const fp=Math.min(100,(+u.bytes||0)/1073741824*100),dp=Math.min(100,(+u.db_bytes||0)/524288000*100);
+    $('#bkFiles').textContent=`${fmtBytes(+u.bytes||0)} of 1 GB · ${+u.files||0} files`;$('#bkFilesBar').style.width=fp+'%';$('#bkFilesBar').classList.toggle('warn',fp>80);
+    $('#bkDb').textContent=`${fmtBytes(+u.db_bytes||0)} of 500 MB`;$('#bkDbBar').style.width=dp+'%';$('#bkDbBar').classList.toggle('warn',dp>80);
+    $('#bkMediaSize').textContent=`(about ${fmtBytes(+u.bytes||0)})`;
+    $('#bkNote').textContent=fp>80?'⚠ Files are over 80% full — delete old videos or big photos soon.':'Free plan: 1 GB of files and 500 MB of database.'}
+  catch(e){$('#bkNote').textContent='Couldn’t read storage use — run admin-setup.sql in Supabase first.'}}
+const BK_TABLES=['news','photos','cats','site','jp_items','guestbook','polls','poll_votes','reactions','visits','study','habits','habit_ticks','notes','expenses','bookmarks','videos'];
+function loadZip(){if(window.JSZip)return Promise.resolve(window.JSZip);return new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js';s.onload=()=>res(window.JSZip);s.onerror=rej;document.head.appendChild(s)})}
+$('#bkGo').onclick=async()=>{const m=$('#bkMsg'),btn=$('#bkGo'),pr=$('#bkProg'),bar=pr.firstElementChild;if(!sb||!owner)return;btn.disabled=true;pr.hidden=false;bar.style.width='0';
+  const setP=(p,t)=>{bar.style.width=p+'%';say(m,t)};
+  try{const Z=await loadZip(),zip=new Z(),info={made:new Date().toISOString(),site:location.origin,tables:{},files:0,skipped:[]};
+    for(let i=0;i<BK_TABLES.length;i++){const t=BK_TABLES[i];setP(i/BK_TABLES.length*(($('#bkMedia').checked)?20:90),`Saving ${t}…`);
+      try{let all=[],from=0;for(;;){const r=await sb.from(t).select('*').range(from,from+999);if(r.error)throw r.error;all=all.concat(r.data||[]);if(!r.data||r.data.length<1000)break;from+=1000}
+        zip.file(`data/${t}.json`,JSON.stringify(all,null,1));info.tables[t]=all.length}catch(e){info.skipped.push(t)}}
+    if($('#bkMedia').checked){const r=await sb.rpc('storage_files');if(r.error)throw r.error;const L=(r.data||[]).filter(f=>f.name&&!f.name.endsWith('/.emptyFolderPlaceholder'));let done=0,bytes=0;
+      const tot=L.reduce((a,f)=>a+(+f.bytes||0),0)||1;
+      for(const f of L){try{const res=await fetch(pub(f.name));if(!res.ok)throw 0;const b=await res.blob();zip.file('media/'+f.name,b,{binary:true});bytes+=+f.bytes||b.size;info.files++}catch(e){info.skipped.push('media/'+f.name)}
+        done++;setP(20+bytes/tot*70,`Downloading files… ${done} / ${L.length} (${fmtBytes(bytes)})`)}}
+    zip.file('README.txt',`フィルゾ WEB backup\nMade: ${new Date().toLocaleString()}\n\ndata/  = every table as JSON (open with any text editor)\nmedia/ = your uploaded photos and videos${$('#bkMedia').checked?'':' (not included in this backup)'}\n\nRows saved: ${Object.entries(info.tables).map(([k,v])=>k+' '+v).join(', ')}\n${info.skipped.length?'Skipped: '+info.skipped.join(', ')+'\n':''}`);
+    zip.file('backup-info.json',JSON.stringify(info,null,1));
+    const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:5}},meta=>setP(90+meta.percent/10,'Packing the ZIP… '+Math.round(meta.percent)+'%'));
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`fhirzo-backup-${dkey(new Date())}.zip`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+    try{localStorage.setItem('fz-lastbackup',Date.now())}catch(e){}
+    setP(100,`Done — ${fmtBytes(blob.size)} downloaded.${info.skipped.length?' Skipped: '+info.skipped.slice(0,6).join(', ')+(info.skipped.length>6?'…':''):''}`)}
+  catch(e){say(m,'Backup failed: '+(e.message||e),1)}
+  btn.disabled=false};
+
+/* ---- app install ---- */
+let instEvt=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;appState()});
+addEventListener('appinstalled',()=>{instEvt=null;appState()});
+function appState(){const st=$('#appState'),b=$('#appInstall');if(!st)return;const inApp=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  b.hidden=!instEvt||inApp;st.textContent=inApp?'✓ You’re using the app right now.':instEvt?'Ready to install on this device.':'If there’s no install button, use the steps below.'}
+$('#appInstall').onclick=async()=>{if(!instEvt)return;instEvt.prompt();try{await instEvt.userChoice}catch(e){}instEvt=null;appState()};
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
+adminRoute();
+}
+</script>
+</body>
+</html>

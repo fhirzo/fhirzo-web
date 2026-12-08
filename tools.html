@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="app/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="フィルゾ">
+<link rel="apple-touch-icon" href="app/apple-icon-180.png">
 <title>TOOLBOX · フィルゾ WEB</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -54,7 +57,7 @@ input:focus,select:focus{outline:none;border-color:var(--red)}
 .big span{color:var(--red)}
 .sub{color:var(--grey);margin:10px 0 0;max-width:64ch}
 </style>
-<div class="top"><img src="logo.png" alt="フィルゾ"><span class="tag">PRIVATE · TOOLBOX</span><a href="index.html">← BACK TO SITE</a></div>
+<div class="top"><img src="logo.png" alt="フィルゾ"><span class="tag">PRIVATE · TOOLBOX</span><a href="admin.html">ADMIN</a><a href="index.html" style="margin-left:22px">← BACK TO SITE</a></div>
 <main>
 <p class="sub" id="checking">Checking your login…</p>
 <section id="gate" hidden>
@@ -1824,6 +1827,7 @@ async function shStatus(){const el=$('#shStat');if(!el)return;const s=await FZSh
 $('#ghSave').onclick=()=>{FZShare.setToken($('#ghTok').value.trim(),$('#ghRepo').value.trim()||'fhirzo/fhirzo-web');say($('#ghMsg'),$('#ghTok').value.trim()?'Saved in this browser.':'Token removed.','ok')};
 $('#ghBuild').onclick=async()=>{const r=await FZShare.build();say($('#ghMsg'),r==='ok'?'Build started — links refresh in about 1–2 minutes.':r==='no-token'?'Save a token first.':'Couldn’t start it ('+r+'). Check the token has Actions: Read and write on this repo.',r==='ok'?'ok':'err');setTimeout(shStatus,90000)};
 
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 </script>
 </body>
