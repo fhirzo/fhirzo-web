@@ -6,7 +6,7 @@ const norm=s=>String(s||'').normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase
 function client(){if(sb)return sb;if(!C.SUPABASE_URL||!C.SUPABASE_KEY||!window.supabase)return null;
   sb=window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'fz-search'}});return sb}
 const PAGES=[['Home','index.html','profile about me fhirzo welcome'],['News','index.html#news','announcements updates'],['Album','album.html','photos pictures gallery memories'],['Photo map','album.html#map','album map places where'],
-  ['Visitors','index.html#visitors','map countries world'],['Guestbook','index.html#guestbook','messages sign say hi'],['Anime','anime.html','myanimelist mal watching favourites top rated'],
+  ['Visitors','index.html#visitors','map countries world'],['Guestbook','index.html#guestbook','messages sign say hi tickets'],['Sticker wall','index.html#wall','stickers graffiti wall'],['Jam Room','jam.html','music play guitar bass drums keys piano midi loop band jam'],['Anime','anime.html','myanimelist mal watching favourites top rated'],
   ['Anime stats','anime.html#charts','charts genres scores numbers'],['Road to Japan','japan.html','journey route jlpt'],['Departures','japan.html#departures','countdown'],
   ['Right now in Japan','japan.html#jnow','clock time weather trip fund yen ringgit exchange rate'],['Word of the day','japan.html#word','japanese words quiz kanji'],
   ['Pin map','japan.html#jmapSec','places visited planned travel'],['47 prefectures','japan.html#prefSec','prefecture collection'],['Study diary','japan.html#diary','nikki'],['Dream places','japan.html#places','university']];

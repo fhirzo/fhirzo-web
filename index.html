@@ -313,6 +313,63 @@ main{border-right:20px solid #000;min-height:100vh}
           <p class="vnote">Counted once a day per visitor, by country only — worked out from your device’s time zone. No IP addresses or personal details are stored.</p></div>
       </div>
     </section>
+    <section class="sec" id="wall">
+      <div class="shead rv"><h2>STICKER WALL</h2><span class="script" aria-hidden="true">Leave a mark</span></div>
+      <p class="wlede rv">Grab a sticker, slap it on the wall. Everyone’s stickers pile up here (new ones show after Fhirzo checks them).</p>
+      <div class="swall" id="swall" aria-label="Sticker wall"><div class="sgrime"></div><div class="stks" id="stks"></div><div class="sghost" id="sghost" hidden></div><p class="sempty" id="sempty">The wall is empty — be the first!</p></div>
+      <div class="sctl" id="sctl" hidden>
+        <span class="lbl2">PLACE IT:</span><button type="button" data-sr="-15" aria-label="Rotate left">↺</button><button type="button" data-sr="15" aria-label="Rotate right">↻</button>
+        <button type="button" data-ss="-.15" aria-label="Smaller">−</button><button type="button" data-ss=".15" aria-label="Bigger">+</button>
+        <button type="button" class="go" id="sGo">STICK IT!</button><button type="button" id="sNo">CANCEL</button><span class="sh2">Drag it around to move it</span>
+      </div>
+      <div class="stray" id="stray" role="toolbar" aria-label="Stickers"></div>
+      <p class="msg" id="sMsg"></p>
+    </section>
+<style>
+.wlede{max-width:640px;color:#444;margin:18px 0 14px}
+.swall{position:relative;aspect-ratio:16/8;min-height:280px;overflow:hidden;border:4px solid #000;background:
+  radial-gradient(ellipse at 20% 30%,rgba(255,49,49,.08),transparent 40%),radial-gradient(ellipse at 80% 70%,rgba(255,255,255,.05),transparent 45%),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 2px,transparent 2px 120px),linear-gradient(135deg,#1c1c1c,#0e0e0e 60%,#161212);box-shadow:10px 10px 0 var(--red);touch-action:none;user-select:none;-webkit-user-select:none}
+.sgrime{position:absolute;inset:0;opacity:.22;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.swall::before{content:"フィルゾ WALL";position:absolute;left:3%;bottom:4%;font:900 clamp(26px,5vw,72px)/1 Barlow;color:rgba(255,255,255,.04);letter-spacing:-.02em;pointer-events:none}
+.stk{position:absolute;width:clamp(42px,9%,110px);aspect-ratio:1;transform:translate(-50%,-50%) rotate(var(--r)) scale(var(--s));filter:drop-shadow(2px 3px 0 rgba(0,0,0,.6));pointer-events:none}
+.stk svg{width:100%;height:100%;display:block}
+.stk.new{animation:slap .45s cubic-bezier(.3,1.6,.5,1) both}@keyframes slap{from{transform:translate(-50%,-50%) rotate(var(--r)) scale(calc(var(--s)*2.2));opacity:0}}
+.stk.pend{opacity:.75}.stk.pend::after{content:"WAITING";position:absolute;left:50%;bottom:-4px;transform:translateX(-50%) rotate(calc(var(--r)*-1));font:900 9px Barlow;letter-spacing:.1em;background:#ffd400;color:#000;padding:2px 4px;white-space:nowrap}
+.sghost{position:absolute;width:clamp(42px,9%,110px);aspect-ratio:1;transform:translate(-50%,-50%) rotate(var(--r)) scale(var(--s));cursor:grab;z-index:3;filter:drop-shadow(0 0 0 #fff) drop-shadow(4px 6px 0 rgba(0,0,0,.7));outline:2px dashed rgba(255,255,255,.7);outline-offset:6px;touch-action:none}
+.sghost svg{width:100%;height:100%;display:block;pointer-events:none}
+.sempty{position:absolute;inset:0;display:grid;place-items:center;color:#666;font:900 18px Barlow;margin:0;pointer-events:none}
+.stray{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding:10px;background:#000;border:3px solid #000}
+.stray button{width:58px;height:58px;padding:5px;background:#1a1a1a;border:2px solid #333;cursor:grab;touch-action:none;transition:transform .2s cubic-bezier(.3,1.8,.5,1),border-color .2s}
+.stray button:hover,.stray button.on{transform:translateY(-4px) rotate(-6deg);border-color:var(--red)}
+.stray svg{width:100%;height:100%;pointer-events:none}
+.sctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px}
+.sctl button{background:#fff;border:2px solid #000;font:900 16px Barlow;min-width:42px;min-height:40px;padding:4px 10px}
+.sctl button:hover{background:#000;color:#fff}
+.sctl .go{background:var(--red);color:#fff;border-color:var(--red);padding:4px 18px}
+.sctl .lbl2{font:900 12px Barlow;letter-spacing:.14em}.sctl .sh2{color:var(--grey);font:700 13px Barlow}
+/* ticket stubs on the guestbook wall */
+.gblist{display:block;columns:2 260px;column-gap:14px;max-height:none;overflow:visible}
+.gblist li.tk{break-inside:avoid;margin:0 0 14px;display:grid;grid-template-columns:1fr 62px;background:#f6f0e4;border:0;border-left:0;padding:0;transform:rotate(var(--r,0deg));box-shadow:4px 5px 0 rgba(0,0,0,.85);position:relative;transition:transform .25s}
+.gblist li.tk:hover{transform:rotate(0) translateY(-3px)}
+.tk .tm{padding:10px 14px 12px;border-right:3px dashed rgba(0,0,0,.35);position:relative}
+.tk .tm::before{content:"フィルゾ LIVE · ADMIT ONE";display:block;font:900 10px Barlow;letter-spacing:.18em;color:var(--red);margin-bottom:4px}
+.tk .ts{background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font:900 15px Barlow;letter-spacing:.12em}
+.tk .ts small{font-size:10px;opacity:.85;margin-bottom:6px}
+.tk::before,.tk::after{content:"";position:absolute;right:52px;width:20px;height:20px;border-radius:50%;background:#fff}
+.tk::before{top:-10px}.tk::after{bottom:-10px}
+/* ticket popup */
+.tkov{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.88);display:none;place-items:center;padding:16px}
+.tkov.open{display:grid;animation:tkf .3s}@keyframes tkf{from{opacity:0}}
+.tkbox{width:min(760px,100%);text-align:center;color:#fff}
+.tkbox h3{font:900 clamp(26px,4vw,40px) Barlow;margin:0 0 4px}.tkbox p{margin:0 0 16px;color:#ccc}
+.tkbox img{width:100%;display:block;filter:drop-shadow(10px 12px 0 rgba(255,49,49,.9));animation:tkin .7s cubic-bezier(.3,1.5,.5,1)}
+@keyframes tkin{from{transform:translateY(-60px) rotate(-8deg) scale(.8);opacity:0}}
+.tkbox .row{display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+.tkbox .row button{background:#fff;color:#000;border:0;font:900 16px Barlow;letter-spacing:.06em;padding:12px 18px}
+.tkbox .row button.r{background:var(--red);color:#fff}
+.tkbox .row button:hover{transform:translateY(-2px)}
+</style>
     <section class="sec" id="guestbook">
       <div class="shead rv"><h2>GUESTBOOK</h2><span class="script" aria-hidden="true">Say hi!</span></div>
       <div class="gbwrap">
@@ -570,6 +627,8 @@ body.isowner .lbedit{display:flex}
 .plist2 button{background:none;border:2px solid #000;font:900 11px Barlow;padding:5px 8px}
 .plist2 button:hover{background:var(--red);border-color:var(--red);color:#fff}
 </style>
+<div class="tkov" id="tkOv" role="dialog" aria-modal="true" aria-label="Your ticket"><div class="tkbox"><h3>HERE’S YOUR TICKET <span id="tkNo"></span></h3><p>Thanks for signing! Your message shows on the wall once Fhirzo approves it.</p>
+  <img id="tkImg" alt="Your フィルゾ LIVE ticket"><div class="row"><button type="button" class="r" id="tkDl">⬇ DOWNLOAD</button><button type="button" id="tkSh">📤 SHARE</button><button type="button" data-tkx>CLOSE</button></div></div></div>
 <div id="postOv" role="dialog" aria-modal="true" aria-label="News post">
   <div class="pbar"><img src="logo.png" alt="フィルゾ"><span class="sp"></span><span class="pshare" id="pShareMsg" aria-live="polite"></span><button id="pShare" type="button">SHARE ↗</button><button type="button" data-pclose>ALL NEWS</button><button class="x" type="button" data-pclose aria-label="Close">×</button></div>
   <article class="pwrap2" id="postBody"></article>
@@ -723,6 +782,7 @@ body.isowner .lbedit{display:flex}
 <script src="visits.js"></script>
 <script src="search.js"></script>
 <script src="share.js"></script>
+<script src="stickers.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1111,17 +1171,100 @@ $('#pStatus').addEventListener('submit',async e=>{e.preventDefault();const f=e.t
   try{await saveCfg({currently:{study:v('c_study'),watch:v('c_watch'),play:v('c_play'),read:v('c_read'),mood:v('c_mood'),extra:v('c_extra')},lastfm:{user:v('lf_user'),key:v('lf_key')},lanyard:v('ly_id').replace(/\D/g,'')},m);loadNP()}catch(err){say(m,errTxt(err),1)}});
 
 /* ---------- guestbook ---------- */
-async function loadGB(){if(!sb)return;try{const r=chk(await sb.from('guestbook').select('id,name,msg,ts,approved').eq('approved',true).order('ts',{ascending:false}).limit(40));
-    $('#gbList').innerHTML=(r||[]).map((g,i)=>`<li style="--r:${((i*37)%5-2)*.35}deg"><b>${esc(g.name)}</b><time>${esc(new Date(g.ts).toLocaleDateString('en',{day:'numeric',month:'short',year:'numeric'}))}</time><p>${esc(g.msg)}</p></li>`).join('')||'<li class="none">No messages yet — be the first!</li>'}
+async function loadGB(){if(!sb)return;try{const r=chk(await sb.from('guestbook').select('*').eq('approved',true).order('ts',{ascending:false}).limit(40));
+    $('#gbList').innerHTML=(r||[]).map((g,i)=>`<li class="tk" style="--r:${((i*37)%5-2)*.5}deg"><div class="tm"><b>${esc(g.name)}</b><time>${esc(new Date(g.ts).toLocaleDateString('en',{day:'numeric',month:'short',year:'numeric'}))}</time><p>${esc(g.msg)}</p></div><div class="ts"><small>No.</small>${esc(tkNo(g.ticket).slice(1))}</div></li>`).join('')||'<li class="none">No tickets yet — be the first to sign!</li>'}
   catch(e){$('#gbList').innerHTML='<li class="none">The guestbook isn’t available right now.</li>'}}
 {const f=$('#gbForm');f.gmsg.addEventListener('input',()=>$('#gbCount').textContent=f.gmsg.value.length+' / 500');
  f.addEventListener('submit',async e=>{e.preventDefault();const m=$('#gbMsg'),n=f.gname.value.trim(),t=f.gmsg.value.trim();
   if(f.website.value)return say(m,'Thanks!');if(!n||!t)return say(m,'Please fill in your name and a message.',1);
   let last=0;try{last=+localStorage.getItem('fz-gb')||0}catch(err){}if(Date.now()-last<60000)return say(m,'You just posted — wait a minute before sending another.',1);
   if(!sb)return say(m,'The guestbook isn’t connected yet.',1);say(m,'Sending…');
-  try{chk(await sb.from('guestbook').insert({name:n.slice(0,40),msg:t.slice(0,500)}));try{localStorage.setItem('fz-gb',Date.now())}catch(err){}
-    f.gmsg.value='';$('#gbCount').textContent='0 / 500';say(m,'Thanks! Your message will appear once Fhirzo approves it. ✌️')}
+  try{let no=null,at=null;const r=await sb.rpc('sign_guestbook',{p_name:n.slice(0,40),p_msg:t.slice(0,500)});
+    if(r.error){if(/sign_guestbook|function/i.test(r.error.message||'')&&!/Too many/.test(r.error.message||''))chk(await sb.from('guestbook').insert({name:n.slice(0,40),msg:t.slice(0,500)}));else throw r.error}
+    else{const row=Array.isArray(r.data)?r.data[0]:r.data;no=row&&row.t_no;at=row&&row.t_at}
+    try{localStorage.setItem('fz-gb',Date.now())}catch(err){}
+    f.gmsg.value='';$('#gbCount').textContent='0 / 500';say(m,'Thanks! Your message will appear once Fhirzo approves it. ✌️');showTicket(n.slice(0,40),t.slice(0,500),no,at)}
   catch(err){say(m,/Too many/.test(err.message||'')?'Lots of messages right now — try again in a few minutes.':'Couldn’t send that. Try again later.',1)}})}
+/* ---------- live-house tickets ---------- */
+const tkNo=n=>n!=null&&n!==''?'#'+String(n).padStart(4,'0'):'#----';
+function drawTicket(name,msg,no,when){return new Promise(async res=>{try{try{await document.fonts.ready}catch(e){}
+  const W=1400,H=520,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),SX=1060;
+  const F=(w,s)=>`${w} ${s}px Barlow, "Arial Black", sans-serif`;
+  // paper with notches
+  x.save();x.beginPath();x.rect(0,0,W,H);x.moveTo(SX+26,0);x.arc(SX,0,26,0,Math.PI*2);x.moveTo(SX+26,H);x.arc(SX,H,26,0,Math.PI*2);x.clip('evenodd');
+  x.fillStyle='#f6f0e4';x.fillRect(0,0,W,H);
+  for(let i=0;i<1800;i++){x.fillStyle=`rgba(0,0,0,${Math.random()*.05})`;x.fillRect(Math.random()*W,Math.random()*H,2,2)}
+  // stub
+  x.fillStyle='#ff3131';x.fillRect(SX,0,W-SX,H);
+  // header band
+  x.fillStyle='#111';x.fillRect(0,0,SX,96);x.fillStyle='#fff';x.font=F(900,44);x.textBaseline='middle';x.fillText('フィルゾ LIVE',40,50);
+  x.fillStyle='#ff3131';x.font=F(900,26);x.textAlign='right';x.fillText('ADMIT ONE',SX-36,50);x.textAlign='left';
+  // body
+  x.fillStyle='#838484';x.font=F(900,20);x.fillText('GUEST',40,140);
+  let fs=96;x.font=F(900,fs);const nm=String(name).toUpperCase();while(x.measureText(nm).width>SX-90&&fs>40){fs-=4;x.font=F(900,fs)}
+  x.fillStyle='#111';x.fillText(nm,36,140+fs*.62);
+  const y0=140+fs*1.15;x.fillStyle='#555';x.font=F(500,26);let line='',ly=y0;const words=String(msg).replace(/\s+/g,' ').split(' ');let lines=0;
+  for(const w of words){const t=line?line+' '+w:w;if(x.measureText('“'+t+'”').width>SX-330){x.fillText((lines?'':'“')+line,40,ly);ly+=34;line=w;if(++lines>=2){line+='…';break}}else line=t}
+  if(lines<3)x.fillText((lines?'':'“')+line+'”',40,ly);
+  // fields
+  const fy=H-118;x.strokeStyle='#111';x.lineWidth=3;x.beginPath();x.moveTo(40,fy-18);x.lineTo(SX-40,fy-18);x.stroke();
+  [['DATE',when],['VENUE','FHIRZO.DPDNS.ORG'],['SEAT','FREE STANDING']].forEach(([k,v],i)=>{const fx=40+i*330;x.fillStyle='#838484';x.font=F(900,18);x.fillText(k,fx,fy+6);x.fillStyle='#111';x.font=F(900,30);x.fillText(v,fx,fy+42)});
+  // barcode
+  let s=+String(no).replace(/\D/g,'')||7;x.fillStyle='#111';for(let bx=SX-250;bx<SX-40;){s=(s*9301+49297)%233280;const w=1+Math.floor(s/233280*5);x.fillRect(bx,116,w,34);bx+=w+1+Math.floor((s%7)/2)}
+  // stamp
+  x.save();x.translate(SX-160,262);x.rotate(-.28);x.strokeStyle='rgba(255,49,49,.85)';x.lineWidth=7;x.beginPath();x.arc(0,0,82,0,Math.PI*2);x.stroke();x.lineWidth=3;x.beginPath();x.arc(0,0,68,0,Math.PI*2);x.stroke();
+  x.fillStyle='rgba(255,49,49,.9)';x.font=F(900,30);x.textAlign='center';x.fillText('SIGNED',0,-4);x.font=F(900,16);x.fillText('GUESTBOOK',0,26);x.restore();
+  // perforation
+  x.setLineDash([10,10]);x.strokeStyle='rgba(0,0,0,.45)';x.lineWidth=3;x.beginPath();x.moveTo(SX,30);x.lineTo(SX,H-30);x.stroke();x.setLineDash([]);
+  // stub text
+  x.save();x.translate(SX+(W-SX)/2,H/2);x.rotate(-Math.PI/2);x.fillStyle='#fff';x.textAlign='center';x.font=F(900,22);x.fillText('No.',0,-92);x.font=F(900,86);x.fillText(tkNo(no).slice(1),0,-24);
+  x.font=F(900,24);x.fillText('フィルゾ LIVE',0,40);x.font=F(700,16);x.fillText('KEEP THIS STUB',0,80);x.restore();x.restore();
+  c.toBlob(b=>res({blob:b,url:URL.createObjectURL(b)}),'image/png')}catch(e){res(null)}})}
+async function showTicket(name,msg,no,ts){const ov=$('#tkOv'),when=new Date(ts||Date.now()).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase();
+  const t=await drawTicket(name,msg,no,when);if(!t)return;$('#tkImg').src=t.url;$('#tkNo').textContent=tkNo(no);ov.classList.add('open');ov._t=t;ov._n=no;try{strum()}catch(e){}
+  if(window.FZConfetti)FZConfetti(['#ff3131','#000','#fff'])}
+$('#tkOv').addEventListener('click',async e=>{const ov=$('#tkOv');if(e.target===ov||e.target.closest('[data-tkx]'))return ov.classList.remove('open');
+  const t=ov._t;if(!t)return;const fn=`fhirzo-live-ticket-${String(ov._n||'guest').padStart(4,'0')}.png`;
+  if(e.target.closest('#tkDl')){const a=document.createElement('a');a.href=t.url;a.download=fn;a.click()}
+  if(e.target.closest('#tkSh')){const file=new File([t.blob],fn,{type:'image/png'});
+    try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'My フィルゾ LIVE ticket',text:'I signed the guestbook at fhirzo.dpdns.org!'});return}}catch(err){return}
+    try{await navigator.clipboard.write([new ClipboardItem({'image/png':t.blob})]);$('#tkSh').textContent='COPIED ✓ — PASTE IT ANYWHERE'}catch(err){const a=document.createElement('a');a.href=t.url;a.download=fn;a.click()}}});
+
+/* ---------- sticker wall ---------- */
+const SW={list:[],ghost:null,kind:null,mine:[]};
+try{SW.mine=JSON.parse(localStorage.getItem('fz-mystk')||'[]').filter(s=>Date.now()-s.t<14*864e5)}catch(e){}
+function swPaint(){const box=$('#stks');if(!box||!window.FZStickers)return;const ids=new Set(SW.list.map(s=>String(s.id)));
+  const pend=SW.mine.filter(s=>!ids.has(String(s.id)));
+  box.innerHTML=SW.list.concat(pend.map(p=>({...p,pend:true}))).map(s=>`<div class="stk ${s.pend||s.approved===false?'pend':''} ${s.fresh?'new':''}" style="left:${(+s.x*100).toFixed(2)}%;top:${(+s.y*100).toFixed(2)}%;--r:${+s.rot||0}deg;--s:${+s.scale||1}">${FZStickers.svg(s.kind)}</div>`).join('');
+  $('#sempty').hidden=SW.list.length+pend.length>0}
+async function swLoad(){if(!sb)return;try{const r=await sb.from('stickers').select('id,kind,x,y,rot,scale,approved,ts').order('ts',{ascending:true}).limit(400);if(r.error)throw r.error;
+    SW.list=(r.data||[]).filter(s=>owner||s.approved);swPaint()}catch(e){$('#sempty').textContent='The sticker wall isn’t set up yet.'}}
+function swTray(){if(!window.FZStickers)return;$('#stray').innerHTML=FZStickers.kinds.map(k=>`<button type="button" data-k="${k}" title="${esc(FZStickers.name(k))}" aria-label="Sticker: ${esc(FZStickers.name(k))}">${FZStickers.svg(k)}</button>`).join('')}
+swTray();
+function swGhost(kind,fx,fy){const g=$('#sghost');SW.ghost={kind,x:fx,y:fy,rot:Math.round(Math.random()*40-20),scale:1};g.innerHTML=FZStickers.svg(kind);g.hidden=false;swGhostPaint();$('#sctl').hidden=false;$$('#stray button').forEach(b=>b.classList.toggle('on',b.dataset.k===kind))}
+function swGhostPaint(){const g=$('#sghost'),s=SW.ghost;if(!s)return;g.style.left=(s.x*100)+'%';g.style.top=(s.y*100)+'%';g.style.setProperty('--r',s.rot+'deg');g.style.setProperty('--s',s.scale)}
+function swCancel(){SW.ghost=null;$('#sghost').hidden=true;$('#sctl').hidden=true;$$('#stray button').forEach(b=>b.classList.remove('on'))}
+const wallXY=(e)=>{const r=$('#swall').getBoundingClientRect();return [Math.max(.03,Math.min(.97,(e.clientX-r.left)/r.width)),Math.max(.05,Math.min(.95,(e.clientY-r.top)/r.height)),e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom]};
+{let drag=null;
+  $('#stray').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-k]');if(!b)return;e.preventDefault();SW.kind=b.dataset.k;
+    const fl=document.createElement('div');fl.className='stk';fl.style.cssText=`position:fixed;left:${e.clientX}px;top:${e.clientY}px;width:80px;--r:-8deg;--s:1;z-index:99;pointer-events:none`;fl.innerHTML=FZStickers.svg(SW.kind);document.body.appendChild(fl);
+    drag={fl,moved:false,sx:e.clientX,sy:e.clientY};try{hat()}catch(err){}});
+  addEventListener('pointermove',e=>{if(!drag)return;if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>6)drag.moved=true;drag.fl.style.left=e.clientX+'px';drag.fl.style.top=e.clientY+'px'});
+  addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;d.fl.remove();const [x,y,inside]=wallXY(e);
+    if(d.moved&&inside)swGhost(SW.kind,x,y);else if(!d.moved){$$('#stray button').forEach(b=>b.classList.toggle('on',b.dataset.k===SW.kind));say($('#sMsg'),'Now tap the wall where you want it.')}});
+  let gd=null;$('#sghost').addEventListener('pointerdown',e=>{e.preventDefault();gd=true;$('#sghost').setPointerCapture(e.pointerId)});
+  $('#sghost').addEventListener('pointermove',e=>{if(!gd||!SW.ghost)return;const [x,y]=wallXY(e);SW.ghost.x=x;SW.ghost.y=y;swGhostPaint()});
+  $('#sghost').addEventListener('pointerup',()=>gd=null);
+  $('#swall').addEventListener('click',e=>{if(e.target.closest('#sghost')||!SW.kind||SW.ghost)return;const [x,y]=wallXY(e);swGhost(SW.kind,x,y);say($('#sMsg'),'')})}
+$$('[data-sr]').forEach(b=>b.onclick=()=>{if(!SW.ghost)return;SW.ghost.rot=Math.max(-60,Math.min(60,SW.ghost.rot+ +b.dataset.sr));swGhostPaint()});
+$$('[data-ss]').forEach(b=>b.onclick=()=>{if(!SW.ghost)return;SW.ghost.scale=Math.max(.5,Math.min(1.8,+(SW.ghost.scale+ +b.dataset.ss).toFixed(2)));swGhostPaint()});
+$('#sNo').onclick=()=>{swCancel();SW.kind=null;say($('#sMsg'),'')};
+$('#sGo').onclick=async()=>{const s=SW.ghost,m=$('#sMsg');if(!s)return;if(!sb)return say(m,'The wall isn’t connected yet.',1);$('#sGo').disabled=true;
+  try{const r=await sb.rpc('place_sticker',{p_kind:s.kind,p_x:s.x,p_y:s.y,p_rot:s.rot,p_scale:s.scale,p_vid:VID});if(r.error)throw r.error;
+    const mine={id:r.data,kind:s.kind,x:s.x,y:s.y,rot:s.rot,scale:s.scale,t:Date.now(),fresh:true};SW.mine.push(mine);try{localStorage.setItem('fz-mystk',JSON.stringify(SW.mine.map(({fresh,...o})=>o)))}catch(e){}
+    swCancel();swPaint();mine.fresh=false;try{kick();setTimeout(snare,120)}catch(e){}say(m,owner?'Stuck! Approve it in the dashboard to make it public.':'Stuck! 🎸 Everyone will see it once Fhirzo approves it.')}
+  catch(err){say(m,(err.message||'').replace(/^.*?:\s*/,'')||'Couldn’t stick that — try again later.',1)}$('#sGo').disabled=false};
+
 /* ---------- admin panel + login ---------- */
 const adm=$('#admin');
 function openAdmin(p){adm.classList.add('open');if(!owner)p='login';
@@ -1145,7 +1288,7 @@ if(location.hash==='#addphotos')location.replace('admin.html#photos');
 async function refreshAuth(){
   let em='';try{const r=await sb.auth.getSession();em=(r.data.session&&r.data.session.user.email)||''}catch(e){}
   owner=!!em&&!!OWNER_EMAIL&&em.toLowerCase()===OWNER_EMAIL.trim().toLowerCase();
-  document.body.classList.toggle('isowner',owner);renderNews();if(typeof renderPolls==='function'&&polls)renderPolls();
+  document.body.classList.toggle('isowner',owner);renderNews();if(owner&&typeof swLoad==='function')swLoad();if(typeof renderPolls==='function'&&polls)renderPolls();
   if(adm.classList.contains('open')&&$('#pLogin').classList.contains('on')&&owner)openAdmin('news');
 }
 $('#pLogin').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=$('#lMsg');if(!sb)return say(m,'The site’s database isn’t connected yet.',1);
@@ -1301,7 +1444,7 @@ renderNews();renderCats();renderAlbum();loadMalWatch();
   try{sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY)}catch(e){fail();return}
   sb.auth.onAuthStateChange(()=>{refreshAuth()});
   await refreshAuth();
-  const results=await Promise.allSettled([loadNews(),loadAlbum(),loadCfg(),loadGB(),loadPolls()]);
+  const results=await Promise.allSettled([loadNews(),loadAlbum(),loadCfg(),loadGB(),loadPolls(),swLoad()]);
   if(results[0].status==='rejected')$('#newsEmpty').textContent='News can’t be reached right now.';
   if(results[1].status==='rejected'){albumMsg='Album can’t be reached right now.';renderAlbum()}
 })().catch(()=>{});

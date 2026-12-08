@@ -653,13 +653,14 @@ body.isowner .lbedit{display:flex}
   <div class="panel">
     <button class="close" data-x aria-label="Close">×</button>
     <header><h2><img src="logo.png" alt="フィルゾ"><span>ADMIN</span></h2><nav class="ptabs" aria-label="Dashboard">
-      <button data-p="overview">🏠 OVERVIEW</button><button data-p="news">✏️ NEWS</button><button data-p="photos">📸 PHOTOS</button><button data-p="polls">📊 POLLS</button><button data-p="guestbook">💬 GUESTBOOK</button>
+      <button data-p="overview">🏠 OVERVIEW</button><button data-p="news">✏️ NEWS</button><button data-p="photos">📸 PHOTOS</button><button data-p="polls">📊 POLLS</button><button data-p="guestbook">💬 GUESTBOOK</button><button data-p="stickers">🖍️ STICKERS</button>
       <span class="sep"></span><button data-p="profile">👤 PROFILE</button><button data-p="socials">🔗 SOCIALS</button><button data-p="status">🎧 STATUS</button><button data-p="tiers">🏆 TIER LIST</button><button data-p="japan">🗾 JAPAN</button><button data-p="site">⚙️ SITE</button>
       <span class="sep"></span><button data-p="backup">💾 STORAGE &amp; BACKUP</button><button data-p="app">📲 APP</button>
       <span class="sep"></span><a href="tools.html">🧰 TOOLBOX</a><a href="index.html" target="_blank" rel="noopener">↗ VIEW SITE</a><button id="logout" type="button">⏻ LOG OUT</button></nav></header>
     <section class="pane" id="pOverview">
       <div class="ovgrid">
         <a class="ovc" data-go="guestbook"><b id="ovGB">–</b><span>GUESTBOOK WAITING</span><small>tap to review</small></a>
+        <a class="ovc" data-go="stickers"><b id="ovSK">–</b><span>STICKERS WAITING</span><small>tap to review</small></a>
         <div class="ovc"><b id="ovV">–</b><span>VISITORS TODAY</span><small id="ovV7"></small></div>
         <a class="ovc" data-go="backup"><b id="ovSt">–</b><span>STORAGE USED</span><span class="meter"><i id="ovStBar"></i></span><small id="ovSt2"></small></a>
         <a class="ovc" data-go="news"><b id="ovN">–</b><span>NEWS POSTS</span><small id="ovN2"></small></a>
@@ -682,6 +683,20 @@ body.isowner .lbedit{display:flex}
       <ul class="alist" id="agList"></ul>
     </section>
 
+    <section class="pane" id="pStickers">
+      <p class="hint" style="margin-top:0">New stickers stay hidden on the wall until you approve them. Each visitor can stick 5 a day.</p>
+      <div class="gbtools"><button type="button" class="chipb on" data-stf="wait">WAITING</button><button type="button" class="chipb" data-stf="shown">ON THE WALL</button><button type="button" class="btn red" id="stAll" style="margin-left:auto;min-height:38px;padding:8px 14px 6px">✓ APPROVE ALL WAITING</button></div>
+      <p class="msg" id="stMsg2"></p>
+      <div class="stgrid" id="stList"></div>
+    </section>
+<style>
+.stgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.stc{background:#1b1b1b;border:3px solid #000;padding:10px;display:flex;flex-direction:column;gap:8px;align-items:center;color:#fff}
+.stc svg{width:76px;height:76px;transform:rotate(var(--r))}
+.stc small{color:#aaa;font:700 11px Barlow;text-align:center}
+.stc .b{display:flex;gap:4px;width:100%}.stc .b button{flex:1;border:0;font:900 11px Barlow;padding:7px 0;background:#fff;color:#000}
+.stc .b .ok{background:#0a7a2f;color:#fff}.stc .b button:hover{filter:brightness(1.2)}
+</style>
     <section class="pane" id="pJapan">
       <p class="hint" style="margin-top:0">Your JLPT stats and trip fund on the Japan page. Pins, words, diary, countdowns and dream places are edited right on the Japan page while you’re logged in.</p>
       <form id="jpProf" class="card">
@@ -867,6 +882,7 @@ body.isowner .lbedit{display:flex}
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="share.js"></script>
+<script src="stickers.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1450,7 +1466,7 @@ renderNews();renderCats();renderAlbum();loadMalWatch();
 /* =====================================================================
    ADMIN DASHBOARD (admin.html only)
    ===================================================================== */
-const PANES={overview:'OVERVIEW',news:'NEWS',photos:'PHOTOS',polls:'POLLS',guestbook:'GUESTBOOK',profile:'PROFILE',socials:'SOCIALS',status:'STATUS',tiers:'TIER LIST',japan:'JAPAN',site:'SITE',backup:'STORAGE & BACKUP',app:'APP'};
+const PANES={overview:'OVERVIEW',news:'NEWS',photos:'PHOTOS',polls:'POLLS',guestbook:'GUESTBOOK',stickers:'STICKERS',profile:'PROFILE',socials:'SOCIALS',status:'STATUS',tiers:'TIER LIST',japan:'JAPAN',site:'SITE',backup:'STORAGE & BACKUP',app:'APP'};
 Object.entries(PANES).forEach(([k,t])=>{const el=document.getElementById('p'+k[0].toUpperCase()+k.slice(1));if(el&&!el.querySelector('.ph'))el.insertAdjacentHTML('afterbegin',`<h2 class="ph">${t}</h2>`)});
 {const l=$('#pLogin');if(l&&!l.querySelector('.ph'))l.insertAdjacentHTML('afterbegin','<h2 class="ph">LOG IN</h2>')}
 const fmtBytes=b=>b>=1073741824?(b/1073741824).toFixed(2)+' GB':b>=1048576?(b/1048576).toFixed(1)+' MB':Math.max(0,Math.round(b/1024))+' KB';
@@ -1462,7 +1478,7 @@ function adminRoute(){if(!owner){openAdmin('login');return}
   const p=h==='addphotos'?'photos':h;openAdmin(PANES[p]?p:'overview')}
 function fillNewsEdit(n){const f=$('#pNews');f.eid.value=n.id;f.ttl.value=n.title||'';f.tag.value=n.tag||'NEWS';f.date.value=n.date||today();f.body.value=n.body||'';newsImgsFill(n);$('#nSave').textContent='SAVE CHANGES';history.replaceState(null,'','#news');f.scrollIntoView({behavior:'smooth',block:'start'})}
 function admHook(p){if(owner&&p!=='login'&&!/^#news\/edit\//.test(location.hash))history.replaceState(null,'','#'+p);
-  if(p==='overview')ovLoad();if(p==='guestbook')agLoad();if(p==='japan')jpLoad();if(p==='backup')bkLoad();if(p==='app')appState();if(p==='news')admNewsRender();if(p==='photos')admPhotosRender();
+  if(p==='overview')ovLoad();if(p==='guestbook')agLoad();if(p==='stickers')stkLoad();if(p==='japan')jpLoad();if(p==='backup')bkLoad();if(p==='app')appState();if(p==='news')admNewsRender();if(p==='photos')admPhotosRender();
   scrollTo({top:0})}
 addEventListener('hashchange',()=>{routeTries=0;adminRoute()});
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();openAdmin(g.dataset.go)}});
@@ -1473,6 +1489,7 @@ function ovCounts(){$('#ovN').textContent=news.length;$('#ovN2').textContent=new
 async function ovLoad(){if(!sb)return;const t=dkey(new Date()),w=dkey(new Date(Date.now()-6*864e5));ovCounts();
   try{const [a,b]=await Promise.all([sb.from('visits').select('id',{count:'exact',head:true}).gte('ts',t+'T00:00:00'),sb.from('visits').select('id',{count:'exact',head:true}).gte('ts',w+'T00:00:00')]);
     $('#ovV').textContent=a.count??'–';$('#ovV7').textContent=(b.count??'–')+' in the last 7 days'}catch(e){}
+  try{const r=await sb.from('stickers').select('id',{count:'exact',head:true}).eq('approved',false);const n=r.count||0;$('#ovSK').textContent=r.error?'–':n;$('#ovSK').closest('.ovc').classList.toggle('alert',n>0);if(!r.error)tabBadge('stickers',n)}catch(e){}
   try{const r=await sb.from('guestbook').select('id',{count:'exact',head:true}).eq('approved',false);const n=r.count||0;$('#ovGB').textContent=n;$('#ovGB').closest('.ovc').classList.toggle('alert',n>0);gbBadge(n)}catch(e){}
   try{const r=await sb.rpc('storage_usage');if(r.error)throw r.error;const u=(r.data||[])[0]||{},pc=Math.min(100,(+u.bytes||0)/1073741824*100);
     $('#ovSt').textContent=pc.toFixed(pc<10?1:0)+'%';$('#ovSt2').textContent=fmtBytes(+u.bytes||0)+' of 1 GB · '+(+u.files||0)+' files';const bar=$('#ovStBar');bar.style.width=pc+'%';bar.classList.toggle('warn',pc>80)}
@@ -1481,6 +1498,17 @@ async function ovLoad(){if(!sb)return;const t=dkey(new Date()),w=dkey(new Date(D
     $('#ovSh').textContent=s&&s.built?n('news')+n('photos')+n('videos'):'–';$('#ovSh2').textContent=s&&s.built?`${n('news')} news · ${n('photos')} photos · ${n('videos')} videos`+(s.errors&&s.errors.length?' · ⚠ '+s.errors[0]:''):'Not built yet'}catch(e){}
   let lb='';try{lb=localStorage.getItem('fz-lastbackup')||''}catch(e){}
   $('#ovBackup').innerHTML=lb?`Last backup: <b>${esc(new Date(+lb).toLocaleDateString('en',{day:'numeric',month:'short',year:'numeric'}))}</b>.`:'You haven’t made a backup from this device yet — <a href="#backup" data-go="backup">make one</a>.'}
+function tabBadge(p,n){const b=$('.ptabs [data-p='+p+']');if(!b)return;let s=b.querySelector('.badge');if(!n){s&&s.remove();return}if(!s){s=document.createElement('span');s.className='badge';b.appendChild(s)}s.textContent=n}
+let stkRows=[],stkF='wait';
+async function stkLoad(){try{stkRows=chk(await sb.from('stickers').select('*').order('ts',{ascending:false}).limit(400))||[];stkRender();tabBadge('stickers',stkRows.filter(x=>!x.approved).length)}catch(e){say($('#stMsg2'),'Couldn’t load stickers — did you run jam-setup.sql? ('+errTxt(e)+')',1)}}
+function stkRender(){const L=stkRows.filter(x=>stkF==='wait'?!x.approved:x.approved);
+  $('#stList').innerHTML=L.map(x=>`<div class="stc" data-sid="${esc(x.id)}" style="--r:${+x.rot||0}deg">${window.FZStickers?FZStickers.svg(x.kind):esc(x.kind)}<small>${esc(window.FZStickers?FZStickers.name(x.kind):x.kind)} · ${esc(new Date(x.ts).toLocaleString('en',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</small>
+    <div class="b">${x.approved?'<button type="button" data-sa="0">HIDE</button>':'<button type="button" class="ok" data-sa="1">APPROVE</button>'}<button type="button" data-sdl>DELETE</button></div></div>`).join('')||`<p class="hint">${stkF==='wait'?'Nothing waiting — the wall is all caught up! 🖍️':'No stickers on the wall yet.'}</p>`}
+$$('[data-stf]').forEach(b=>b.onclick=()=>{stkF=b.dataset.stf;$$('[data-stf]').forEach(x=>x.classList.toggle('on',x===b));stkRender()});
+$('#stList').addEventListener('click',async e=>{const c=e.target.closest('[data-sid]');if(!c)return;const id=c.dataset.sid;
+  try{const a=e.target.closest('[data-sa]'),d=e.target.closest('[data-sdl]');if(a)chk(await sb.from('stickers').update({approved:a.dataset.sa==='1'}).eq('id',id));
+    else if(d){if(!d.dataset.sure){d.dataset.sure=1;d.textContent='SURE?';return}chk(await sb.from('stickers').delete().eq('id',id))}else return;await stkLoad()}catch(err){say($('#stMsg2'),errTxt(err),1)}});
+$('#stAll').onclick=async()=>{const ids=stkRows.filter(x=>!x.approved).map(x=>x.id);if(!ids.length)return;try{chk(await sb.from('stickers').update({approved:true}).in('id',ids));say($('#stMsg2'),ids.length+' sticker'+(ids.length>1?'s':'')+' approved.');await stkLoad()}catch(err){say($('#stMsg2'),errTxt(err),1)}};
 function gbBadge(n){const b=$('.ptabs [data-p=guestbook]');if(!b)return;let s=b.querySelector('.badge');if(!n){s&&s.remove();return}if(!s){s=document.createElement('span');s.className='badge';b.appendChild(s)}s.textContent=n}
 
 /* ---- news list ---- */
